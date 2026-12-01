@@ -1,8 +1,4 @@
--- AI-GENERATED REFERENCE DRAFT
--- Member 6: Admin table
--- Review and adapt against the group's approved ERD before use.
--- Assumptions: MySQL/MariaDB; account_status values follow the shared guide.
--- If admin login is not implemented, password_hash may be omitted.
+
 
 CREATE TABLE IF NOT EXISTS Admin (
     admin_id       INT AUTO_INCREMENT PRIMARY KEY,
