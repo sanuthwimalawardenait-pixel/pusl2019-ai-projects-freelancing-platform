@@ -1,11 +1,4 @@
--- AI-GENERATED REFERENCE DRAFT
--- Member 6: report generation procedure
--- Review table and column names against the group's approved ERD.
--- Assumptions: MySQL/MariaDB; uses views in 02_reporting_views.sql.
--- Report types: PROJECTS, PAYMENTS, FREELANCERS.
--- Dates filter project posted dates, payment dates, or latest freelancer
--- assignment start date, respectively. p_status applies to PROJECTS or
--- PAYMENTS only.
+
 
 DROP PROCEDURE IF EXISTS sp_generate_report;
 
