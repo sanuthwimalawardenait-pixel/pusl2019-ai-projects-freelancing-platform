@@ -1,10 +1,3 @@
--- AI-GENERATED REFERENCE DRAFT
--- Member 6: reporting views
--- Review table and column names against the group's approved ERD.
--- Assumptions: MySQL/MariaDB; names and key fields follow the supplied
--- member guides and Member 4 SQL. Client reviews are identified by
--- reviewer_type = 'Client'; only Completed payments count as paid.
-
 CREATE OR REPLACE VIEW vw_freelancer_project_summary AS
 SELECT
     f.freelancer_id,
