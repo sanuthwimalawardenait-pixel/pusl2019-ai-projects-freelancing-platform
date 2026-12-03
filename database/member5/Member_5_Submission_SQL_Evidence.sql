@@ -272,6 +272,11 @@ ORDER BY freelancer_id;
 
 -- No-review test: expected result = 0.00.
 SELECT fn_freelancer_average_rating(999) AS no_review_rating;
+-- Add foreign key to Review table
+ALTER TABLE Review
+ADD CONSTRAINT fk_review_assignment
+FOREIGN KEY (assignment_id)
+REFERENCES Project_Assignment(assignment_id);
 
 -- Negative test for rating constraint (expected to FAIL; run separately):
 -- INSERT INTO Review (assignment_id, reviewer_type, rating, comment_text)
