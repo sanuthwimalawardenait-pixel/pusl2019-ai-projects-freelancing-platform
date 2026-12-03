@@ -7,8 +7,10 @@
 --
 -- DEMO DATA: These sample assignments, payments and reviews are not real.
 -- WORKING ASSUMPTION: Platform fee is 10%; confirm with the group.
--- LIMITATION: Rating UDF currently averages CLIENT reviews per assignment.
--- It is not yet a global freelancer rating by freelancer_id.
+-- RATING UDF: Calculates the average CLIENT review rating across all
+-- assignments belonging to the supplied freelancer_id.
+-- INTEGRATION NOTE: Project_Assignment must contain freelancer_id and
+-- Review.assignment_id must reference Project_Assignment.assignment_id.
 
 USE ai_freelance_platform;
 
@@ -130,22 +132,27 @@ END //
 DELIMITER ;
 
 -- ============================================================
--- 5. UDF 2: Average client rating for an assignment (current version)
+-- 5. UDF 2: Average client rating across a freelancer's assignments
 -- ============================================================
+-- Uses freelancer_id, as required for a freelancer-wide rating.
+-- It averages only reviews submitted by Clients.
 DELIMITER //
 CREATE FUNCTION fn_freelancer_average_rating(
-    p_assignment_id INT
+    p_freelancer_id INT
 )
 RETURNS DECIMAL(3,2)
-DETERMINISTIC
+NOT DETERMINISTIC
+READS SQL DATA
 BEGIN
     DECLARE v_rating DECIMAL(3,2);
 
-    SELECT AVG(rating)
+    SELECT AVG(r.rating)
     INTO v_rating
-    FROM Review
-    WHERE assignment_id = p_assignment_id
-      AND reviewer_type = 'Client';
+    FROM Review r
+    INNER JOIN Project_Assignment pa
+        ON r.assignment_id = pa.assignment_id
+    WHERE pa.freelancer_id = p_freelancer_id
+      AND r.reviewer_type = 'Client';
 
     RETURN IFNULL(v_rating, 0.00);
 END //
@@ -255,8 +262,16 @@ SELECT
     fn_calculate_platform_fee(1000.00) AS platform_fee,
     1000.00 - fn_calculate_platform_fee(1000.00) AS freelancer_receives;
 
--- Rating UDF: demo assignment 1 client average is expected to be 5.00.
-SELECT fn_freelancer_average_rating(1) AS freelancer_rating;
+-- Rating UDF: expected averages from the current demo data:
+-- freelancer 201 = 5.00; freelancer 202 = 4.00; freelancer 203 = 5.00.
+SELECT freelancer_id,
+       fn_freelancer_average_rating(freelancer_id) AS average_rating
+FROM Project_Assignment
+GROUP BY freelancer_id
+ORDER BY freelancer_id;
+
+-- No-review test: expected result = 0.00.
+SELECT fn_freelancer_average_rating(999) AS no_review_rating;
 
 -- Negative test for rating constraint (expected to FAIL; run separately):
 -- INSERT INTO Review (assignment_id, reviewer_type, rating, comment_text)
@@ -268,6 +283,6 @@ SELECT fn_freelancer_average_rating(1) AS freelancer_rating;
 
 -- NOTE: Current test evidence showed assignment 1 has completed payments of
 -- 9,000 against an agreed amount of 8,000 (overpayment demo condition).
--- The current assignment-level rating UDF is not yet the final freelancer_id
--- based aggregate required for a true freelancer-wide rating.
+-- The rating UDF above is now freelancer_id-based and aggregates Client
+-- reviews across all assignments for that freelancer.
 -- END OF MEMBER 5 SQL EVIDENCE SCRIPT
