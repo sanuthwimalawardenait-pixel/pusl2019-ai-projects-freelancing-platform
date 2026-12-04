@@ -1,0 +1,96 @@
+{% extends "m3_base.html" %}
+{% from "m3_macros.html" import freelancer_picker, csrf with context %}
+{% block title %}My Skills{% endblock %}
+{% block content %}
+<h1>My AI Skills</h1>
+<p class="lead">List the AI skills you have so clients can find you for the right projects.</p>
+
+{{ freelancer_picker(freelancers, current_id) }}
+
+{% if not freelancer %}
+    <div class="card empty">Choose a freelancer above to manage their skills.</div>
+{% else %}
+    {% if freelancer.account_status != 'Active' %}
+        <div class="alert alert-warning">This account is {{ freelancer.account_status }}. Skills are shown but cannot be changed.</div>
+    {% endif %}
+
+    <h2>{{ freelancer.full_name }}'s skills <span class="muted">({{ my_skills|length }})</span></h2>
+    {% if not my_skills %}
+        <div class="card empty">No skills yet. Add some below.</div>
+    {% else %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Skill</th><th>Category</th><th>Level</th><th>Years</th><th>Added</th><th></th></tr></thead>
+                <tbody>
+                {% for s in my_skills %}
+                    <tr>
+                        <td>
+                            <strong>{{ s.skill_name }}</strong>
+                            {% if not s.is_active %}<span class="tag tag-off">retired</span>{% endif %}
+                        </td>
+                        <td>{{ s.category_name }}</td>
+                        {# the update form spans the level, years and button cells #}
+                        <td>
+                            <form method="post" id="upd-{{ s.skill_id }}">
+                                {{ csrf() }}
+                                <input type="hidden" name="action" value="update">
+                                <input type="hidden" name="skill_id" value="{{ s.skill_id }}">
+                            </form>
+                            <select name="level" form="upd-{{ s.skill_id }}">
+                                {% for lvl in levels %}
+                                    <option {{ 'selected' if lvl == s.proficiency_level else '' }}>{{ lvl }}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td style="width:90px">
+                            <input type="number" name="years" min="0" max="50" required value="{{ s.years_experience }}" form="upd-{{ s.skill_id }}">
+                        </td>
+                        <td class="muted">{{ s.added_at.strftime('%d %b %Y') }}</td>
+                        <td class="actions">
+                            <button class="btn btn-small btn-light" form="upd-{{ s.skill_id }}">Update</button>
+                            <form method="post" onsubmit="return confirm('Remove this skill?')">
+                                {{ csrf() }}
+                                <input type="hidden" name="action" value="remove">
+                                <input type="hidden" name="skill_id" value="{{ s.skill_id }}">
+                                <button class="btn btn-small btn-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    <h2>Add skills</h2>
+    <p class="muted">Tick every skill you want to add, set your level and years for each, then press Add selected skills.</p>
+    <form method="post">
+        {{ csrf() }}
+        <input type="hidden" name="action" value="add">
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th style="width:40px"></th><th>Skill</th><th>Category</th><th>Level</th><th>Years</th></tr></thead>
+                <tbody>
+                {% for s in all_skills %}
+                    <tr>
+                        <td><input type="checkbox" name="add" value="{{ s.skill_id }}" id="add-{{ s.skill_id }}"></td>
+                        <td>
+                            <label for="add-{{ s.skill_id }}" style="font-weight:500;margin:0">{{ s.skill_name }}</label>
+                            {% if s.skill_id in have_ids %}<span class="tag">already added</span>{% endif %}
+                        </td>
+                        <td class="muted">{{ s.category_name }}</td>
+                        <td style="width:170px">
+                            <select name="level_{{ s.skill_id }}">
+                                {% for lvl in levels %}<option>{{ lvl }}</option>{% endfor %}
+                            </select>
+                        </td>
+                        <td style="width:90px"><input type="number" name="years_{{ s.skill_id }}" min="0" max="50" value="0"></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p><button class="btn" type="submit">Add selected skills</button></p>
+    </form>
+{% endif %}
+{% endblock %}

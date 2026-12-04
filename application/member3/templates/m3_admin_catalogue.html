@@ -1,0 +1,101 @@
+{% extends "m3_base.html" %}
+{% from "m3_macros.html" import csrf with context %}
+{% block title %}Admin: Catalogue{% endblock %}
+
+{% macro category_select(selected=None, form_id='') %}
+<select name="category_id" required {% if form_id %}form="{{ form_id }}"{% endif %}>
+    <option value="">-- category --</option>
+    {% for c in all_categories %}
+        <option value="{{ c.category_id }}" {{ 'selected' if c.category_id == selected else '' }}>{{ c.category_name }}{% if not c.is_active %} (inactive){% endif %}</option>
+    {% endfor %}
+</select>
+{% endmacro %}
+
+{% block content %}
+<h1>Catalogue Administration</h1>
+<p class="lead">Add, edit, deactivate or delete AI categories, skills and services. Items in use cannot be deleted, only deactivated.</p>
+
+<div class="tabs">
+    {% for key, name in tabs.items() %}
+        <a href="{{ url_for('m3.admin_catalogue', tab=key) }}" class="{{ 'active' if key == tab else '' }}">{{ name }}</a>
+    {% endfor %}
+</div>
+
+<form method="post" class="card">
+    {{ csrf() }}
+    <input type="hidden" name="type" value="{{ tab }}">
+    <input type="hidden" name="action" value="save">
+    <h3>Add a new {{ tab }}</h3>
+    <div class="form-row">
+        <div><label>Name</label><input type="text" name="name" required maxlength="100"></div>
+        {% if tab != 'category' %}
+            <div><label>Category</label>{{ category_select() }}</div>
+        {% endif %}
+        <div style="flex:2 1 260px"><label>Description</label><input type="text" name="description" maxlength="255"></div>
+        {% if tab == 'service' %}
+            <div class="narrow"><label>Guide price (LKR)</label><input type="number" name="standard_rate" min="0" step="0.01"></div>
+        {% endif %}
+        <div class="narrow"><button class="btn" type="submit">Add</button></div>
+    </div>
+</form>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th><th>Name</th>
+            {% if tab != 'category' %}<th>Category</th>{% endif %}
+            <th>Description</th>
+            {% if tab == 'service' %}<th>Guide price</th>{% endif %}
+            <th>In use</th><th>Status</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in rows %}
+            {% set item_id = r[id_key] %}
+            {% set form_id = 'edit-' ~ tab ~ '-' ~ item_id %}
+            <tr class="{{ '' if r.is_active else 'inactive' }}">
+                <td>{{ item_id }}</td>
+                <td>
+                    <form method="post" id="{{ form_id }}">
+                        {{ csrf() }}
+                        <input type="hidden" name="type" value="{{ tab }}">
+                        <input type="hidden" name="action" value="save">
+                        <input type="hidden" name="id" value="{{ item_id }}">
+                    </form>
+                    <input type="text" name="name" value="{{ r[name_key] }}" required form="{{ form_id }}">
+                </td>
+                {% if tab != 'category' %}
+                    <td>{{ category_select(r.category_id, form_id) }}</td>
+                {% endif %}
+                <td><input type="text" name="description" value="{{ r.description or '' }}" form="{{ form_id }}"></td>
+                {% if tab == 'service' %}
+                    <td style="width:120px"><input type="number" name="standard_rate" min="0" step="0.01" value="{{ r.standard_rate if r.standard_rate is not none else '' }}" form="{{ form_id }}"></td>
+                {% endif %}
+                <td class="muted" style="white-space:nowrap">
+                    {% if tab == 'category' %}{{ r.skill_count }} skills, {{ r.service_count }} services{% else %}{{ r.freelancer_count }} freelancer(s){% endif %}
+                </td>
+                <td>{% if r.is_active %}<span class="tag tag-Expert">Active</span>{% else %}<span class="tag tag-off">Inactive</span>{% endif %}</td>
+                <td class="actions">
+                    <button class="btn btn-small btn-light" form="{{ form_id }}">Save</button>
+                    <form method="post">
+                        {{ csrf() }}
+                        <input type="hidden" name="type" value="{{ tab }}">
+                        <input type="hidden" name="id" value="{{ item_id }}">
+                        <input type="hidden" name="action" value="{{ 'deactivate' if r.is_active else 'activate' }}">
+                        <button class="btn btn-small btn-light">{{ 'Deactivate' if r.is_active else 'Activate' }}</button>
+                    </form>
+                    <form method="post" onsubmit="return confirm('Delete permanently? This only works if nothing uses it.')">
+                        {{ csrf() }}
+                        <input type="hidden" name="type" value="{{ tab }}">
+                        <input type="hidden" name="id" value="{{ item_id }}">
+                        <input type="hidden" name="action" value="delete">
+                        <button class="btn btn-small btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

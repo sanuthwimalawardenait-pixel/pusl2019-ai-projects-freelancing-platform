@@ -1,0 +1,81 @@
+{% extends "m3_base.html" %}
+{% block title %}AI Skills and Services Catalogue{% endblock %}
+{% block content %}
+<h1>AI Skills and Services Catalogue</h1>
+<p class="lead">Every skill freelancers can list and every service they can offer, grouped by AI area.</p>
+
+<form method="get" class="card">
+    <div class="form-row">
+        <div>
+            <label for="q">Keyword</label>
+            <input type="text" id="q" name="q" value="{{ keyword }}" placeholder="e.g. chatbot, vision, forecasting">
+        </div>
+        <div>
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="">All categories</option>
+                {% for c in categories %}
+                    <option value="{{ c.category_id }}" {{ 'selected' if c.category_id == category_id else '' }}>{{ c.category_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="narrow">
+            <label for="show">Show</label>
+            <select id="show" name="show">
+                <option value="all" {{ 'selected' if show == 'all' else '' }}>Both</option>
+                <option value="skills" {{ 'selected' if show == 'skills' else '' }}>Skills</option>
+                <option value="services" {{ 'selected' if show == 'services' else '' }}>Services</option>
+            </select>
+        </div>
+        <div class="buttons">
+            <button class="btn" type="submit">Filter</button>
+            <a class="btn btn-light" href="{{ url_for('m3.catalogue') }}">Clear</a>
+        </div>
+    </div>
+</form>
+
+<p class="muted">{{ skill_count }} skills and {{ service_count }} services found.</p>
+
+{% if not grouped %}
+    <div class="card empty">Nothing matches your filter. Try another keyword or category.</div>
+{% endif %}
+
+{% for category_name, items in grouped.items() %}
+    <div class="category-head">
+        <h2>{{ category_name }}</h2>
+        <span class="muted">{{ items.skills|length }} skills &middot; {{ items.services|length }} services</span>
+    </div>
+
+    {% if items.skills %}
+        <h3>Skills</h3>
+        <div class="grid">
+            {% for s in items.skills %}
+                <div class="item">
+                    <strong>{{ s.skill_name }}</strong>
+                    <p>{{ s.description or '' }}</p>
+                    <div class="meta">
+                        <span>{{ s.freelancer_count }} freelancer(s)</span>
+                        <a href="{{ url_for('m3.search', skills=s.skill_id) }}">Find &rarr;</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if items.services %}
+        <h3 style="margin-top:16px">Services</h3>
+        <div class="grid">
+            {% for sv in items.services %}
+                <div class="item">
+                    <strong>{{ sv.service_name }}</strong>
+                    <p>{{ sv.description or '' }}</p>
+                    <div class="meta">
+                        <span>{% if sv.standard_rate is not none %}Guide: LKR {{ "{:,.2f}".format(sv.standard_rate) }}{% else %}No guide price{% endif %}</span>
+                        <a href="{{ url_for('m3.search', service=sv.service_id) }}">{{ sv.freelancer_count }} offer it &rarr;</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{# m3_macros.html - reusable pieces.
+   freelancer_picker: DEMO_MODE only, choose which freelancer you act as
+   (login belongs to Member 1).
+   grouped_options: <optgroup> per category, <option> per item. Member 4's
+   requirement form can use:
+     {% from "m3_macros.html" import grouped_options %}
+     <select name="skill_id">{{ grouped_options(skills, 'skill_id', 'skill_name') }}</select>
+   with skills = catalogue_model.active_skills() #}
+
+{% macro freelancer_picker(freelancers, current_id) %}
+{% if DEMO_MODE %}
+<form method="get" class="picker">
+    <label for="freelancer_id">Acting as freelancer <span class="muted">(demo only, replaced by login)</span></label>
+    <select name="freelancer_id" id="freelancer_id" onchange="this.form.submit()">
+        <option value="">-- choose a freelancer --</option>
+        {% for f in freelancers %}
+            <option value="{{ f.freelancer_id }}" {{ 'selected' if f.freelancer_id == current_id else '' }}>
+                #{{ f.freelancer_id }} {{ f.full_name }}{% if f.account_status != 'Active' %} ({{ f.account_status }}){% endif %}
+            </option>
+        {% endfor %}
+    </select>
+    <noscript><button class="btn btn-small">Go</button></noscript>
+</form>
+{% endif %}
+{% endmacro %}
+
+{% macro grouped_options(rows, id_key, name_key, selected=None, placeholder='-- choose --') %}
+<option value="">{{ placeholder }}</option>
+{% for group, items in rows|groupby('category_name') %}
+    <optgroup label="{{ group }}">
+    {% for r in items %}
+        <option value="{{ r[id_key] }}" {{ 'selected' if r[id_key] == selected else '' }}>{{ r[name_key] }}</option>
+    {% endfor %}
+    </optgroup>
+{% endfor %}
+{% endmacro %}
+
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ csrf_token() }}">{% endmacro %}

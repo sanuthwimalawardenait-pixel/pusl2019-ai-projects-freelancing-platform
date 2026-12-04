@@ -1,0 +1,86 @@
+{% extends "m3_base.html" %}
+{% from "m3_macros.html" import grouped_options %}
+{% block title %}Find Freelancers{% endblock %}
+{% block content %}
+<h1>Find Freelancers</h1>
+<p class="lead">Search active freelancers by the AI skills they have and the services they offer.</p>
+
+<form method="get" class="card">
+    <div class="form-row">
+        <div style="flex:2 1 320px">
+            <label for="skills">Skills <span class="muted">(hold Ctrl / Cmd to pick several)</span></label>
+            <select id="skills" name="skills" multiple size="7">
+                {% for group, items in all_skills|groupby('category_name') %}
+                    <optgroup label="{{ group }}">
+                    {% for s in items %}
+                        <option value="{{ s.skill_id }}" {{ 'selected' if s.skill_id in skill_ids else '' }}>{{ s.skill_name }}</option>
+                    {% endfor %}
+                    </optgroup>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="match">Match</label>
+            <select id="match" name="match">
+                <option value="all" {{ 'selected' if match_all else '' }}>Has ALL selected skills</option>
+                <option value="any" {{ 'selected' if not match_all else '' }}>Has ANY selected skill</option>
+            </select>
+            <label for="level" style="margin-top:10px">Minimum level</label>
+            <select id="level" name="level">
+                <option value="">Any level</option>
+                {% for lvl in levels %}
+                    <option {{ 'selected' if lvl == min_level else '' }}>{{ lvl }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="service">Offers service</label>
+            <select id="service" name="service">{{ grouped_options(all_services, 'service_id', 'service_name', service_id, 'Any service') }}</select>
+            <label for="category" style="margin-top:10px">Works in category</label>
+            <select id="category" name="category">
+                <option value="">Any category</option>
+                {% for c in categories %}
+                    <option value="{{ c.category_id }}" {{ 'selected' if c.category_id == category_id else '' }}>{{ c.category_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <p style="margin:14px 0 0">
+        <button class="btn" type="submit">Search</button>
+        <a class="btn btn-light" href="{{ url_for('m3.search') }}">Clear</a>
+    </p>
+</form>
+
+{% if not searched %}
+    <div class="card empty">Pick at least one skill, service or category, then press Search.</div>
+{% elif not results %}
+    <div class="card empty">No active freelancers match all of these filters. Try "ANY" or a lower level.</div>
+{% else %}
+    <h2>{{ results|length }} freelancer(s) found</h2>
+    {% for f in results %}
+        <div class="card result">
+            <div>
+                <h3>{{ f.full_name }}</h3>
+                <span class="muted">Freelancer #{{ f.freelancer_id }}</span>
+            </div>
+            <div>
+                <label>Skills</label>
+                {% for s in f.skills %}
+                    <span class="tag tag-{{ s.proficiency_level }}" title="{{ s.category_name }}"
+                          {% if s.skill_id in skill_ids %}style="outline:2px solid #3b4cca"{% endif %}>
+                        {{ s.skill_name }} &middot; {{ s.proficiency_level }}, {{ s.years_experience }}y
+                    </span>
+                {% else %}<span class="muted">none listed</span>{% endfor %}
+            </div>
+            <div>
+                <label>Services</label>
+                {% for sv in f.services %}
+                    <span class="tag" {% if sv.service_id == service_id %}style="outline:2px solid #3b4cca"{% endif %}>
+                        {{ sv.service_name }} &middot; LKR {{ "{:,.0f}".format(sv.custom_rate) }} / {{ sv.delivery_days }}d
+                    </span>
+                {% else %}<span class="muted">none listed</span>{% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+{% endif %}
+{% endblock %}

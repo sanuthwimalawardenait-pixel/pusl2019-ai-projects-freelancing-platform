@@ -1,0 +1,87 @@
+{% extends "m3_base.html" %}
+{% from "m3_macros.html" import freelancer_picker, csrf with context %}
+{% block title %}My Services{% endblock %}
+{% block content %}
+<h1>My AI Services</h1>
+<p class="lead">Choose the services you sell, with your own price (LKR) and how many days you need to deliver.</p>
+
+{{ freelancer_picker(freelancers, current_id) }}
+
+{% if not freelancer %}
+    <div class="card empty">Choose a freelancer above to manage their services.</div>
+{% else %}
+    {% if freelancer.account_status != 'Active' %}
+        <div class="alert alert-warning">This account is {{ freelancer.account_status }}. Services are shown but cannot be changed.</div>
+    {% endif %}
+
+    <h2>{{ freelancer.full_name }}'s services <span class="muted">({{ my_services|length }})</span></h2>
+    {% if not my_services %}
+        <div class="card empty">No services yet. Add some below.</div>
+    {% else %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Service</th><th>Category</th><th>Guide price</th><th>My rate (LKR)</th><th>Days</th><th></th></tr></thead>
+                <tbody>
+                {% for s in my_services %}
+                    <tr>
+                        <td>
+                            <strong>{{ s.service_name }}</strong>
+                            {% if not s.is_active %}<span class="tag tag-off">retired</span>{% endif %}
+                        </td>
+                        <td>{{ s.category_name }}</td>
+                        <td class="muted">{{ "{:,.2f}".format(s.standard_rate) if s.standard_rate is not none else '-' }}</td>
+                        <td style="width:150px">
+                            <form method="post" id="upd-{{ s.service_id }}">
+                                {{ csrf() }}
+                                <input type="hidden" name="action" value="update">
+                                <input type="hidden" name="service_id" value="{{ s.service_id }}">
+                            </form>
+                            <input type="number" name="rate" min="0" step="0.01" required value="{{ s.custom_rate }}" form="upd-{{ s.service_id }}">
+                        </td>
+                        <td style="width:90px">
+                            <input type="number" name="days" min="1" max="365" required value="{{ s.delivery_days }}" form="upd-{{ s.service_id }}">
+                        </td>
+                        <td class="actions">
+                            <button class="btn btn-small btn-light" form="upd-{{ s.service_id }}">Update</button>
+                            <form method="post" onsubmit="return confirm('Remove this service?')">
+                                {{ csrf() }}
+                                <input type="hidden" name="action" value="remove">
+                                <input type="hidden" name="service_id" value="{{ s.service_id }}">
+                                <button class="btn btn-small btn-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    <h2>Add services</h2>
+    <p class="muted">The rate box starts at the guide price. Change it to your own price.</p>
+    <form method="post">
+        {{ csrf() }}
+        <input type="hidden" name="action" value="add">
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th style="width:40px"></th><th>Service</th><th>Category</th><th>My rate (LKR)</th><th>Days</th></tr></thead>
+                <tbody>
+                {% for s in all_services %}
+                    <tr>
+                        <td><input type="checkbox" name="add" value="{{ s.service_id }}" id="add-{{ s.service_id }}"></td>
+                        <td>
+                            <label for="add-{{ s.service_id }}" style="font-weight:500;margin:0">{{ s.service_name }}</label>
+                            {% if s.service_id in have_ids %}<span class="tag">already offered</span>{% endif %}
+                        </td>
+                        <td class="muted">{{ s.category_name }}</td>
+                        <td style="width:150px"><input type="number" name="rate_{{ s.service_id }}" min="0" step="0.01" value="{{ s.standard_rate if s.standard_rate is not none else '0' }}"></td>
+                        <td style="width:90px"><input type="number" name="days_{{ s.service_id }}" min="1" max="365" value="7"></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p><button class="btn" type="submit">Add selected services</button></p>
+    </form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{# m3_base.html - shared layout for Member 3 pages. When the group merges,
+   Member 6 can swap this for the platform-wide layout. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}AI Freelance Platform{% endblock %} | AI Freelance Platform</title>
+    <link rel="stylesheet" href="{{ url_for('m3.static', filename='m3_style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <div class="wrap topbar-inner">
+        <a class="brand" href="{{ url_for('m3.catalogue') }}"><span class="brand-mark">AI</span> Freelance Platform</a>
+        <nav>
+            {% for key, endpoint, label in [
+                ('catalogue', 'm3.catalogue', 'Catalogue'),
+                ('skills', 'm3.my_skills', 'My Skills'),
+                ('services', 'm3.my_services', 'My Services'),
+                ('search', 'm3.search', 'Find Freelancers'),
+                ('admin', 'm3.admin_catalogue', 'Admin: Catalogue')] %}
+                <a href="{{ url_for(endpoint) }}" class="{{ 'active' if key == active_nav else '' }}">{{ label }}</a>
+            {% endfor %}
+        </nav>
+    </div>
+</header>
+<main class="wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+    <div class="wrap">PUSL2019 Coursework C1 &middot; AI Skills and Services module (Member 3)</div>
+</footer>
+</body>
+</html>

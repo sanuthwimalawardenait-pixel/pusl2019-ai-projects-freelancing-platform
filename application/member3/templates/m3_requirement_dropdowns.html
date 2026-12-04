@@ -1,0 +1,34 @@
+{% extends "m3_base.html" %}
+{% from "m3_macros.html" import grouped_options %}
+{% block title %}Requirement drop-downs (for Member 4){% endblock %}
+{% block content %}
+<h1>Catalogue drop-downs for project requirements</h1>
+<p class="lead">This is what Member 4's "add project requirement" form gets from the catalogue. Deactivated items do not appear.</p>
+
+<div class="card">
+    <div class="form-row">
+        <div>
+            <label for="skill_id">Required skill</label>
+            <select id="skill_id" name="skill_id">{{ grouped_options(skills, 'skill_id', 'skill_name', None, '-- choose a skill --') }}</select>
+        </div>
+        <div>
+            <label for="service_id">Required service</label>
+            <select id="service_id" name="service_id">{{ grouped_options(services, 'service_id', 'service_name', None, '-- choose a service --') }}</select>
+        </div>
+    </div>
+</div>
+
+<h2>How to use it in another page</h2>
+<pre class="card" style="overflow:auto"># in the route (Python)
+import catalogue_model
+skills = catalogue_model.active_skills()       # only ACTIVE skills, grouped by category
+services = catalogue_model.active_services()
+
+&lt;!-- in the template (Jinja) --&gt;
+{{ '{%' }} from "m3_macros.html" import grouped_options {{ '%}' }}
+&lt;select name="skill_id"&gt;{{ '{{' }} grouped_options(skills, 'skill_id', 'skill_name') {{ '}}' }}&lt;/select&gt;
+&lt;select name="service_id"&gt;{{ '{{' }} grouped_options(services, 'service_id', 'service_name') {{ '}}' }}&lt;/select&gt;
+
+-- or in plain SQL: only list active items
+SELECT skill_id, skill_name FROM ai_skill WHERE is_active = 1 ORDER BY skill_name;</pre>
+{% endblock %}
