@@ -20,10 +20,15 @@ Dialect: MySQL / MariaDB (tested on MariaDB 10.11 via XAMPP). Database name: `ai
 3. `03_m3_catalogue_data.sql`
 4. `03_m3_test_queries.sql` and `03_m3_constraint_tests.sql` (run the constraint tests one statement at a time)
 
+## Web pages
+
+The Flask pages that use these tables (catalogue, my skills, my services, search, admin) are in
+`application/member3/`. See its README to run them.
+
 ## Dependencies on other members
 
 - Member 1: only `freelancer.freelancer_id INT` is referenced (FKs from both junction tables, ON DELETE CASCADE).
-- Member 4: `project_requirement.skill_id` / `service_id` should be INT FKs to `ai_skill` / `ai_service` with ON DELETE RESTRICT.
+- Member 4: `Project_Requirement.skill_id` / `service_id` reference `ai_skill` / `ai_service` (done in `database/member4/01_ddl.sql`). Requirement drop-downs should list only active items (`WHERE is_active = 1`).
 
 ## Rules
 
