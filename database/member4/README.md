@@ -1,0 +1,24 @@
+# Member 4 - Project, Requirements, Proposals and Assignments (database)
+
+Database: `ai_freelance_platform` (shared group database).
+
+## Tables owned
+`Project`, `Project_Requirement`, `Proposal`, `Project_Assignment`
+
+## SQL objects
+- Trigger 1 `trg_project_status_on_assignment` (03): after an assignment is inserted, the project becomes Assigned, the chosen proposal Accepted and other Pending proposals Rejected.
+- Stored Procedure 1 `sp_create_project` (02): validates the client, title, description, budget and deadline, then creates an Open project.
+- Guard triggers (04): block proposals on non-Open projects or by non-Active freelancers, and block invalid project status changes.
+
+## Run order
+1. Run the other members' scripts first (they own `client`, `freelancer`, `ai_skill`, `ai_service`).
+2. `01_ddl.sql`, `02_stored_procedure1.sql`, `03_trigger1.sql`, `04_guard_triggers.sql`, `05_sample_data.sql`
+3. `06_tests.sql` runs the test cases (it changes data; use a fresh database for clean screenshots).
+
+## Dependencies on other members
+- Foreign keys: `client(client_id)`, `freelancer(freelancer_id)`, `ai_skill(skill_id)`, `ai_service(service_id)` (lower-case names, matching Member 3).
+- `Project_Assignment.payment_progress_status` ENUM('Unpaid','Partially Paid','Paid') DEFAULT 'Unpaid' is used by Member 5's payment trigger.
+- `05_sample_data.sql` assumes client ids 1-4 and freelancer ids 1-6 exist (id 4 client and id 6 freelancer are Suspended) and some ai_skill/ai_service rows.
+
+## test_only/
+`00_member4_mock_prerequisites_TEST_ONLY.sql` creates stand-in tables and rows so this module can be tested alone. Do NOT run it in the integrated database.
