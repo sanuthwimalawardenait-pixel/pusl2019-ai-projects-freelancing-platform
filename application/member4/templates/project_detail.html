@@ -1,0 +1,64 @@
+{#
+    project_detail.html – Full project details with requirements.
+    Freelancers see a "Submit proposal" button for Open projects.
+#}
+{% extends "base.html" %}
+{% block title %}{{ project.title }} – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>{{ project.title }}</h1>
+
+<div class="card">
+    <div class="card-meta">
+        <span class="badge badge-{{ project.status|lower|replace(' ', '-') }}">{{ project.status }}</span>
+        <span>Client: {{ project.client_name }}</span>
+        <span>Budget: ${{ "%.2f"|format(project.budget) }}</span>
+        <span>Deadline: {{ project.deadline_date }}</span>
+        <span>Posted: {{ project.posted_date }}</span>
+    </div>
+    <p class="mt-2">{{ project.description }}</p>
+</div>
+
+{# Requirements #}
+<h2>Requirements</h2>
+{% if requirements %}
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Skill</th>
+                <th>Service</th>
+                <th>Minimum level</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in requirements %}
+            <tr>
+                <td>{{ r.skill_name or '—' }}</td>
+                <td>{{ r.service_name or '—' }}</td>
+                <td>{{ r.minimum_level or '—' }}</td>
+                <td>{{ r.notes or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted">No requirements listed for this project.</p>
+{% endif %}
+
+{# Actions #}
+<div class="actions mt-2">
+    {% if current_role == 'freelancer' and project.status == 'Open' %}
+        {% if already_proposed %}
+            <span class="text-muted">You have already submitted a proposal for this project.</span>
+        {% else %}
+            <a href="{{ url_for('submit_proposal', project_id=project.project_id) }}" class="btn btn-primary">Submit proposal</a>
+        {% endif %}
+    {% endif %}
+    <a href="{{ url_for('project_status', project_id=project.project_id) }}" class="btn btn-secondary">View status</a>
+    <a href="{{ url_for('browse_projects') }}" class="btn btn-secondary">Back to browse</a>
+</div>
+
+{% endblock %}

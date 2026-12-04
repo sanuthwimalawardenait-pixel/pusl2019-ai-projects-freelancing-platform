@@ -1,0 +1,61 @@
+{#
+    review_proposals.html – Client views all proposals for their project.
+    Shows freelancer name, amount, days, cover letter, status, submitted date.
+    "Select this freelancer" link for Pending proposals on Open projects.
+#}
+{% extends "base.html" %}
+{% block title %}Proposals – {{ project.title }} – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>Proposals for "{{ project.title }}"</h1>
+<p class="text-muted mb-2">
+    <span class="badge badge-{{ project.status|lower|replace(' ', '-') }}">{{ project.status }}</span>
+    Budget: ${{ "%.2f"|format(project.budget) }} · Deadline: {{ project.deadline_date }}
+</p>
+
+{% if proposals %}
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Freelancer</th>
+                <th>Amount</th>
+                <th>Days</th>
+                <th>Cover letter</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pr in proposals %}
+            <tr>
+                <td>{{ pr.freelancer_name }}</td>
+                <td>${{ "%.2f"|format(pr.proposed_amount) }}</td>
+                <td>{{ pr.estimated_days }}</td>
+                <td class="cover-letter">{{ pr.cover_letter }}</td>
+                <td><span class="badge badge-{{ pr.status|lower }}">{{ pr.status }}</span></td>
+                <td>{{ pr.submitted_date }}</td>
+                <td>
+                    {% if pr.status == 'Pending' and project.status == 'Open' %}
+                        <a href="{{ url_for('select_freelancer', project_id=project.project_id, proposal_id=pr.proposal_id) }}"
+                           class="btn btn-sm btn-success">Select this freelancer</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <div class="empty-state">
+        <p>No proposals have been submitted for this project yet.</p>
+    </div>
+{% endif %}
+
+<div class="mt-2">
+    <a href="{{ url_for('my_projects') }}" class="btn btn-secondary">Back to my projects</a>
+    <a href="{{ url_for('project_status', project_id=project.project_id) }}" class="btn btn-secondary">View status</a>
+</div>
+
+{% endblock %}

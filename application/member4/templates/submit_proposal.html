@@ -1,0 +1,55 @@
+{#
+    submit_proposal.html – Freelancer proposal form.
+    Cover letter, proposed amount, estimated days.
+#}
+{% extends "base.html" %}
+{% block title %}Submit proposal – {{ project.title }} – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>Submit proposal</h1>
+<p class="text-muted mb-2">
+    For: <strong>{{ project.title }}</strong>
+    · Budget: ${{ "%.2f"|format(project.budget) }}
+    · Deadline: {{ project.deadline_date }}
+</p>
+
+<div class="card">
+    <form method="POST" action="{{ url_for('submit_proposal', project_id=project.project_id) }}">
+
+        <div class="form-group {{ 'has-error' if errors.get('cover_letter') }}">
+            <label for="cover_letter">Cover letter</label>
+            <textarea name="cover_letter" id="cover_letter"
+                      placeholder="Explain why you are a good fit for this project…">{{ form.get('cover_letter', '') }}</textarea>
+            {% if errors.get('cover_letter') %}
+                <div class="error-text">{{ errors.cover_letter }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-row">
+            <div class="form-group {{ 'has-error' if errors.get('proposed_amount') }}">
+                <label for="proposed_amount">Proposed amount (USD)</label>
+                <input type="number" name="proposed_amount" id="proposed_amount" step="0.01" min="0.01"
+                       value="{{ form.get('proposed_amount', '') }}" placeholder="e.g. 2000.00">
+                {% if errors.get('proposed_amount') %}
+                    <div class="error-text">{{ errors.proposed_amount }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group {{ 'has-error' if errors.get('estimated_days') }}">
+                <label for="estimated_days">Estimated days</label>
+                <input type="number" name="estimated_days" id="estimated_days" min="1"
+                       value="{{ form.get('estimated_days', '') }}" placeholder="e.g. 30">
+                {% if errors.get('estimated_days') %}
+                    <div class="error-text">{{ errors.estimated_days }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Submit proposal</button>
+            <a href="{{ url_for('project_detail', project_id=project.project_id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

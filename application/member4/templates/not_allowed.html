@@ -1,0 +1,16 @@
+{#
+    not_allowed.html – Shown when a user tries to access a resource they don't own.
+#}
+{% extends "base.html" %}
+{% block title %}Not allowed – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<div class="not-allowed">
+    <h1>Not allowed</h1>
+    <p>You do not have permission to access this page.</p>
+    <div class="mt-2">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Go to home page</a>
+    </div>
+</div>
+
+{% endblock %}

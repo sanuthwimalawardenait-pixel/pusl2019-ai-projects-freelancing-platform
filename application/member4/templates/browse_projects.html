@@ -1,0 +1,90 @@
+{#
+    browse_projects.html – List Open projects with filters and sorting.
+    Visible to all logged-in users. Freelancers can click through to propose.
+#}
+{% extends "base.html" %}
+{% block title %}Browse projects – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>Browse open projects</h1>
+
+{# Filter bar #}
+<div class="filter-bar">
+    <form method="GET" action="{{ url_for('browse_projects') }}">
+        <div class="filter-field">
+            <label for="keyword">Keyword</label>
+            <input type="text" name="keyword" id="keyword"
+                   value="{{ filters.get('keyword', '') }}" placeholder="Search title…">
+        </div>
+
+        <div class="filter-field">
+            <label for="skill_id">Skill</label>
+            <select name="skill_id" id="skill_id">
+                <option value="">All skills</option>
+                {% for s in skills %}
+                    <option value="{{ s.skill_id }}" {{ 'selected' if filters.get('skill_id') == s.skill_id|string }}>{{ s.skill_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="service_id">Service</label>
+            <select name="service_id" id="service_id">
+                <option value="">All services</option>
+                {% for sv in services %}
+                    <option value="{{ sv.service_id }}" {{ 'selected' if filters.get('service_id') == sv.service_id|string }}>{{ sv.service_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="min_budget">Min budget</label>
+            <input type="number" name="min_budget" id="min_budget" step="0.01"
+                   value="{{ filters.get('min_budget', '') }}" placeholder="$0">
+        </div>
+
+        <div class="filter-field">
+            <label for="max_budget">Max budget</label>
+            <input type="number" name="max_budget" id="max_budget" step="0.01"
+                   value="{{ filters.get('max_budget', '') }}" placeholder="$∞">
+        </div>
+
+        <div class="filter-field">
+            <label for="sort">Sort by</label>
+            <select name="sort" id="sort">
+                <option value="newest" {{ 'selected' if filters.get('sort', 'newest') == 'newest' }}>Newest first</option>
+                <option value="budget_desc" {{ 'selected' if filters.get('sort') == 'budget_desc' }}>Budget: high to low</option>
+                <option value="budget_asc" {{ 'selected' if filters.get('sort') == 'budget_asc' }}>Budget: low to high</option>
+            </select>
+        </div>
+
+        <div class="filter-field" style="justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+            <a href="{{ url_for('browse_projects') }}" class="btn btn-secondary btn-sm mt-1">Clear</a>
+        </div>
+    </form>
+</div>
+
+{# Project list #}
+{% if projects %}
+    {% for p in projects %}
+    <div class="card">
+        <div class="card-title">
+            <a href="{{ url_for('project_detail', project_id=p.project_id) }}">{{ p.title }}</a>
+        </div>
+        <div class="card-meta">
+            <span>Budget: ${{ "%.2f"|format(p.budget) }}</span>
+            <span>Deadline: {{ p.deadline_date }}</span>
+            <span>Posted: {{ p.posted_date }}</span>
+            <span>{{ p.prop_count }} proposal{{ 's' if p.prop_count != 1 }}</span>
+            <span>{{ p.req_count }} requirement{{ 's' if p.req_count != 1 }}</span>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">
+        <p>No open projects match your filters. Try adjusting your search.</p>
+    </div>
+{% endif %}
+
+{% endblock %}

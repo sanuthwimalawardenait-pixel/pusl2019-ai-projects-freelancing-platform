@@ -1,0 +1,57 @@
+{#
+    switch_user.html – TEMPORARY LOGIN page.
+    "Act as" dropdown listing Clients and Freelancers.
+    PLACEHOLDER: Replace entirely when Members 1 & 2 provide real login.
+#}
+{% extends "base.html" %}
+{% block title %}Select user – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>Select a user to act as</h1>
+<p class="text-muted mb-2">This is a temporary login. Choose a client or freelancer to continue.</p>
+
+<div class="switch-user-grid">
+    {# Client selector #}
+    <div class="user-select-card">
+        <h2>Act as a client</h2>
+        <form method="POST" action="{{ url_for('switch_user') }}">
+            <input type="hidden" name="user_type" value="client">
+            <div class="form-group">
+                <label for="client_id">Client</label>
+                <select name="user_id" id="client_id" required>
+                    <option value="">— Choose a client —</option>
+                    {% for c in clients %}
+                        <option value="{{ c.client_id }}">
+                            {{ c.full_name }}
+                            {% if c.account_status == 'Suspended' %} (Suspended){% endif %}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Continue as client</button>
+        </form>
+    </div>
+
+    {# Freelancer selector #}
+    <div class="user-select-card">
+        <h2>Act as a freelancer</h2>
+        <form method="POST" action="{{ url_for('switch_user') }}">
+            <input type="hidden" name="user_type" value="freelancer">
+            <div class="form-group">
+                <label for="freelancer_id">Freelancer</label>
+                <select name="user_id" id="freelancer_id" required>
+                    <option value="">— Choose a freelancer —</option>
+                    {% for f in freelancers %}
+                        <option value="{{ f.freelancer_id }}">
+                            {{ f.full_name }}
+                            {% if f.account_status == 'Suspended' %} (Suspended){% endif %}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Continue as freelancer</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

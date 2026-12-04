@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Freelancing Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <span class="header-brand">AI Freelancing Platform</span>
+
+            {# Navigation – same on every page #}
+            {% if current_user_id %}
+            <nav>
+                {% if current_role == 'client' %}
+                    <a href="{{ url_for('my_projects') }}">My projects</a>
+                    <a href="{{ url_for('post_project') }}">Post project</a>
+                {% endif %}
+                <a href="{{ url_for('browse_projects') }}">Browse projects</a>
+                {% if current_role == 'freelancer' %}
+                    <a href="{{ url_for('my_assignments') }}">My assignments</a>
+                {% endif %}
+            </nav>
+            {% endif %}
+
+            {# Current user display #}
+            <div class="header-user">
+                {% if current_user_id %}
+                    <span>{{ current_user_name }}
+                        <span class="badge badge-{{ current_role }}">{{ current_role|title }}</span>
+                    </span>
+                    <!-- PLACEHOLDER: Replace with real logout when Members 1 & 2 provide auth -->
+                    <a href="{{ url_for('switch_user') }}">Switch user</a>
+                    <a href="{{ url_for('logout') }}">Log out</a>
+                {% else %}
+                    <a href="{{ url_for('switch_user') }}">Select user</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    {# Flash messages #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

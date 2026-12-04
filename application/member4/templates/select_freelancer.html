@@ -1,0 +1,65 @@
+{#
+    select_freelancer.html – Client selects a freelancer.
+    Form with agreed_amount (defaults to proposed_amount), start_date, end_date.
+#}
+{% extends "base.html" %}
+{% block title %}Select freelancer – {{ project.title }} – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>Select freelancer</h1>
+<p class="text-muted mb-2">
+    Project: <strong>{{ project.title }}</strong>
+    · <span class="badge badge-{{ project.status|lower|replace(' ', '-') }}">{{ project.status }}</span>
+</p>
+
+<div class="card">
+    <h2 style="margin-top:0">Proposal from {{ proposal.freelancer_name }}</h2>
+    <div class="card-meta">
+        <span>Proposed amount: ${{ "%.2f"|format(proposal.proposed_amount) }}</span>
+        <span>Estimated days: {{ proposal.estimated_days }}</span>
+        <span>Submitted: {{ proposal.submitted_date }}</span>
+    </div>
+    <p class="mt-1">{{ proposal.cover_letter }}</p>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0">Assignment details</h2>
+    <form method="POST" action="{{ url_for('select_freelancer', project_id=project.project_id, proposal_id=proposal.proposal_id) }}">
+
+        <div class="form-group {{ 'has-error' if errors.get('agreed_amount') }}">
+            <label for="agreed_amount">Agreed amount (USD)</label>
+            <input type="number" name="agreed_amount" id="agreed_amount" step="0.01" min="0.01"
+                   value="{{ form.get('agreed_amount', proposal.proposed_amount) }}">
+            {% if errors.get('agreed_amount') %}
+                <div class="error-text">{{ errors.agreed_amount }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-row">
+            <div class="form-group {{ 'has-error' if errors.get('start_date') }}">
+                <label for="start_date">Start date</label>
+                <input type="date" name="start_date" id="start_date"
+                       value="{{ form.get('start_date', '') }}">
+                {% if errors.get('start_date') %}
+                    <div class="error-text">{{ errors.start_date }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group {{ 'has-error' if errors.get('end_date') }}">
+                <label for="end_date">End date</label>
+                <input type="date" name="end_date" id="end_date"
+                       value="{{ form.get('end_date', '') }}">
+                {% if errors.get('end_date') %}
+                    <div class="error-text">{{ errors.end_date }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-success">Select freelancer</button>
+            <a href="{{ url_for('review_proposals', project_id=project.project_id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

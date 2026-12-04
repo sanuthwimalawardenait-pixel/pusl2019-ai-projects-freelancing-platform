@@ -1,0 +1,39 @@
+{#
+    my_assignments.html – Freelancer's assignments list.
+    Shows project title, agreed amount, dates, and assignment status.
+#}
+{% extends "base.html" %}
+{% block title %}My assignments – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>My assignments</h1>
+
+{% if assignments %}
+    {% for a in assignments %}
+    <div class="card">
+        <div class="card-title">
+            <a href="{{ url_for('project_status', project_id=a.project_id) }}">{{ a.project_title }}</a>
+        </div>
+        <div class="card-meta">
+            <span>Agreed amount: ${{ "%.2f"|format(a.agreed_amount) }}</span>
+            <span>Start: {{ a.start_date }}</span>
+            <span>End: {{ a.end_date }}</span>
+        </div>
+        <div class="card-meta">
+            <span>Assignment:
+                <span class="badge badge-{{ a.assignment_status|lower }}">{{ a.assignment_status }}</span>
+            </span>
+            <span>Project:
+                <span class="badge badge-{{ a.project_status|lower|replace(' ', '-') }}">{{ a.project_status }}</span>
+            </span>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">
+        <p>You have no assignments yet. Browse open projects and submit proposals to get started.</p>
+        <a href="{{ url_for('browse_projects') }}" class="btn btn-primary">Browse projects</a>
+    </div>
+{% endif %}
+
+{% endblock %}

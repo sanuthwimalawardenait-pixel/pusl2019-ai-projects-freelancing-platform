@@ -1,0 +1,41 @@
+{#
+    my_projects.html – Client's project list.
+    Shows status badge, requirement count, and proposal count.
+#}
+{% extends "base.html" %}
+{% block title %}My projects – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>My projects</h1>
+
+{% if projects %}
+    {% for p in projects %}
+    <div class="card">
+        <div class="card-title">
+            <a href="{{ url_for('project_status', project_id=p.project_id) }}">{{ p.title }}</a>
+        </div>
+        <div class="card-meta">
+            <span>Budget: ${{ "%.2f"|format(p.budget) }}</span>
+            <span>Deadline: {{ p.deadline_date }}</span>
+            <span>Posted: {{ p.posted_date }}</span>
+        </div>
+        <div class="card-meta">
+            <span class="badge badge-{{ p.status|lower|replace(' ', '-') }}">{{ p.status }}</span>
+            <span>{{ p.req_count }} requirement{{ 's' if p.req_count != 1 }}</span>
+            <span>{{ p.prop_count }} proposal{{ 's' if p.prop_count != 1 }}</span>
+        </div>
+        <div class="actions">
+            <a href="{{ url_for('requirements_editor', project_id=p.project_id) }}" class="btn btn-sm btn-secondary">Requirements</a>
+            <a href="{{ url_for('review_proposals', project_id=p.project_id) }}" class="btn btn-sm btn-secondary">Proposals</a>
+            <a href="{{ url_for('project_status', project_id=p.project_id) }}" class="btn btn-sm btn-secondary">Status</a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">
+        <p>You have no projects yet.</p>
+        <a href="{{ url_for('post_project') }}" class="btn btn-primary">Post your first project</a>
+    </div>
+{% endif %}
+
+{% endblock %}

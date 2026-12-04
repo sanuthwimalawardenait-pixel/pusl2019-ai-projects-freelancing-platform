@@ -1,0 +1,129 @@
+{#
+    project_status.html – Status timeline, assignment record, and transition buttons.
+    Open > Assigned > In Progress > Completed  (or Cancelled at allowed points).
+#}
+{% extends "base.html" %}
+{% block title %}Status – {{ project.title }} – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>{{ project.title }}</h1>
+
+<div class="card">
+    <div class="card-meta">
+        <span>Client: {{ project.client_name }}</span>
+        <span>Budget: ${{ "%.2f"|format(project.budget) }}</span>
+        <span>Deadline: {{ project.deadline_date }}</span>
+        <span>Posted: {{ project.posted_date }}</span>
+    </div>
+    <p class="mt-1">{{ project.description }}</p>
+</div>
+
+{# Status timeline #}
+<h2>Status timeline</h2>
+<div class="status-timeline">
+    {% set status_order = {'Open': 0, 'Assigned': 1, 'In Progress': 2, 'Completed': 3} %}
+    {% set current_index = status_order.get(project.status, -1) %}
+
+    {% for step in all_statuses %}
+        {% set step_index = loop.index0 %}
+
+        {# Connecting line before each step (except the first) #}
+        {% if not loop.first %}
+            <div class="status-line {{ 'reached' if step_index <= current_index and not cancelled }}"></div>
+        {% endif %}
+
+        <div class="status-step">
+            {% if cancelled and step == project.status %}
+                {# Won't happen since Cancelled isn't in all_statuses #}
+            {% elif cancelled and step_index > current_index %}
+                <div class="status-dot future">{{ step_index + 1 }}</div>
+            {% elif step_index < current_index %}
+                <div class="status-dot reached">✓</div>
+            {% elif step_index == current_index and not cancelled %}
+                <div class="status-dot current">●</div>
+            {% else %}
+                <div class="status-dot future">{{ step_index + 1 }}</div>
+            {% endif %}
+            <span class="status-label">{{ step }}</span>
+        </div>
+    {% endfor %}
+
+    {% if cancelled %}
+        <div class="status-line"></div>
+        <div class="status-step">
+            <div class="status-dot cancelled">✕</div>
+            <span class="status-label">Cancelled</span>
+        </div>
+    {% endif %}
+</div>
+
+<p class="mt-1">
+    Current status: <span class="badge badge-{{ project.status|lower|replace(' ', '-') }}">{{ project.status }}</span>
+</p>
+
+{# Assignment record #}
+{% if assignment %}
+<h2>Assignment</h2>
+<div class="card">
+    <div class="card-meta">
+        <span>Freelancer: <strong>{{ assignment.freelancer_name }}</strong></span>
+        <span>Agreed amount: ${{ "%.2f"|format(assignment.agreed_amount) }}</span>
+    </div>
+    <div class="card-meta">
+        <span>Start: {{ assignment.start_date }}</span>
+        <span>End: {{ assignment.end_date }}</span>
+        <span>Assignment status:
+            <span class="badge badge-{{ assignment.assignment_status|lower }}">{{ assignment.assignment_status }}</span>
+        </span>
+    </div>
+</div>
+{% endif %}
+
+{# Status change buttons – only for the owning client #}
+{% if is_owner and allowed_transitions %}
+<h2>Update status</h2>
+<div class="card">
+    <p class="text-muted mb-1">Move the project to its next stage:</p>
+    <form method="POST" action="{{ url_for('project_status', project_id=project.project_id) }}">
+        <div class="actions">
+            {% for next_status in allowed_transitions %}
+                {% if next_status == 'Cancelled' %}
+                    <button type="submit" name="new_status" value="{{ next_status }}"
+                            class="btn btn-danger"
+                            onclick="return confirm('Are you sure you want to cancel this project?')">
+                        Cancel project
+                    </button>
+                {% elif next_status == 'In Progress' %}
+                    <button type="submit" name="new_status" value="{{ next_status }}"
+                            class="btn btn-primary">
+                        Start work
+                    </button>
+                {% elif next_status == 'Completed' %}
+                    <button type="submit" name="new_status" value="{{ next_status }}"
+                            class="btn btn-success">
+                        Mark completed
+                    </button>
+                {% else %}
+                    <button type="submit" name="new_status" value="{{ next_status }}"
+                            class="btn btn-primary">
+                        {{ next_status }}
+                    </button>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </form>
+</div>
+{% endif %}
+
+{# Links #}
+<div class="actions mt-2">
+    {% if is_owner %}
+        <a href="{{ url_for('requirements_editor', project_id=project.project_id) }}" class="btn btn-secondary">Requirements</a>
+        <a href="{{ url_for('review_proposals', project_id=project.project_id) }}" class="btn btn-secondary">Proposals</a>
+        <a href="{{ url_for('my_projects') }}" class="btn btn-secondary">My projects</a>
+    {% else %}
+        <a href="{{ url_for('browse_projects') }}" class="btn btn-secondary">Browse projects</a>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{#
+    post_project.html – Client form to create a new project.
+    Calls sp_create_project via the backend.
+#}
+{% extends "base.html" %}
+{% block title %}Post project – AI Freelancing Platform{% endblock %}
+{% block content %}
+
+<h1>Post a new project</h1>
+
+<div class="card">
+    <form method="POST" action="{{ url_for('post_project') }}">
+
+        <div class="form-group {{ 'has-error' if errors.get('title') }}">
+            <label for="title">Project title</label>
+            <input type="text" name="title" id="title" maxlength="150"
+                   value="{{ form.get('title', '') }}" placeholder="e.g. Customer support chatbot">
+            {% if errors.get('title') %}
+                <div class="error-text">{{ errors.title }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group {{ 'has-error' if errors.get('description') }}">
+            <label for="description">Description</label>
+            <textarea name="description" id="description"
+                      placeholder="Describe the project scope, goals, and deliverables…">{{ form.get('description', '') }}</textarea>
+            {% if errors.get('description') %}
+                <div class="error-text">{{ errors.description }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-row">
+            <div class="form-group {{ 'has-error' if errors.get('budget') }}">
+                <label for="budget">Budget (USD)</label>
+                <input type="number" name="budget" id="budget" step="0.01" min="0.01"
+                       value="{{ form.get('budget', '') }}" placeholder="e.g. 2500.00">
+                {% if errors.get('budget') %}
+                    <div class="error-text">{{ errors.budget }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group {{ 'has-error' if errors.get('deadline') }}">
+                <label for="deadline">Deadline</label>
+                <input type="date" name="deadline" id="deadline"
+                       value="{{ form.get('deadline', '') }}">
+                {% if errors.get('deadline') %}
+                    <div class="error-text">{{ errors.deadline }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Post project</button>
+    </form>
+</div>
+
+{% endblock %}
