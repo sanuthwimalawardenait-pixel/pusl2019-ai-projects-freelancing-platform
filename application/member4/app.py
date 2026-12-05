@@ -272,6 +272,13 @@ def requirements_editor(project_id):
             # At least one of skill or service is required
             if not skill_id and not service_id:
                 flash("At least one of Skill or Service is required.", "error")
+            elif (skill_id and not db.query(
+                    "SELECT 1 FROM ai_skill WHERE skill_id = %s AND is_active = 1",
+                    (skill_id,), fetchone=True)) or (service_id and not db.query(
+                    "SELECT 1 FROM ai_service WHERE service_id = %s AND is_active = 1",
+                    (service_id,), fetchone=True)):
+                # Deactivated (or unknown) catalogue entries cannot be added to a project
+                flash("That skill or service is no longer available.", "error")
             else:
                 try:
                     # Insert new requirement
@@ -314,8 +321,8 @@ def requirements_editor(project_id):
     """, (project_id,), fetchall=True)
 
     # Load skill and service dropdowns
-    skills = db.query("SELECT skill_id, skill_name FROM ai_skill ORDER BY skill_name", fetchall=True)
-    services = db.query("SELECT service_id, service_name FROM ai_service ORDER BY service_name", fetchall=True)
+    skills = db.query("SELECT skill_id, skill_name FROM ai_skill WHERE is_active = 1 ORDER BY skill_name", fetchall=True)
+    services = db.query("SELECT service_id, service_name FROM ai_service WHERE is_active = 1 ORDER BY service_name", fetchall=True)
 
     return render_template("requirements_editor.html",
                            project=project, requirements=requirements,
@@ -393,8 +400,8 @@ def browse_projects():
     projects = db.query(sql, tuple(params), fetchall=True)
 
     # Load skill and service lists for filter dropdowns
-    skills = db.query("SELECT skill_id, skill_name FROM ai_skill ORDER BY skill_name", fetchall=True)
-    services = db.query("SELECT service_id, service_name FROM ai_service ORDER BY service_name", fetchall=True)
+    skills = db.query("SELECT skill_id, skill_name FROM ai_skill WHERE is_active = 1 ORDER BY skill_name", fetchall=True)
+    services = db.query("SELECT service_id, service_name FROM ai_service WHERE is_active = 1 ORDER BY service_name", fetchall=True)
 
     return render_template("browse_projects.html", projects=projects,
                            skills=skills, services=services, filters=request.args)
