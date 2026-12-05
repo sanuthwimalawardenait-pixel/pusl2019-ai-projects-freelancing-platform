@@ -1,14 +1,5 @@
-CREATE TABLE IF NOT EXISTS Admin (
-    admin_id       INT AUTO_INCREMENT PRIMARY KEY,
-    full_name      VARCHAR(100) NOT NULL,
-    email          VARCHAR(100) NOT NULL UNIQUE,
-    password_hash  VARCHAR(255) NULL,
-    admin_role     VARCHAR(30) NOT NULL,
-    created_date   DATE NOT NULL DEFAULT (CURRENT_DATE),
-    account_status VARCHAR(20) NOT NULL DEFAULT 'Active',
-
-    CONSTRAINT chk_admin_role
-        CHECK (admin_role IN ('Platform Admin', 'Support', 'Finance')),
-    CONSTRAINT chk_admin_status
-        CHECK (account_status IN ('Active', 'Suspended', 'Inactive'))
-);
+-- SUPERSEDED MEMBER 6 ADMIN DRAFT
+-- The current working Admin table draft is:
+-- database/member6/drafts/00_admin_table_mysql_draft.sql
+-- This file is retained as a pointer to avoid silently deleting repository
+-- history. Do not execute or use this older definition.
