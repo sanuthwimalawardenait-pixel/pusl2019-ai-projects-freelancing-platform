@@ -23,11 +23,13 @@ VALUES (5, 2, 'Fine', 2000.00, 30);
 INSERT INTO Proposal (project_id, freelancer_id, cover_letter, proposed_amount, estimated_days)
 VALUES (5, 2, 'Dup', 2000.00, 30);
 
-SELECT proposal_id FROM Proposal WHERE project_id = 5 AND freelancer_id = 2;
+SELECT proposal_id INTO @project5_freelancer2_proposal_id
+FROM Proposal
+WHERE project_id = 5 AND freelancer_id = 2 AND status = 'Pending';
 
 INSERT INTO Project_Assignment
   (project_id, freelancer_id, proposal_id, agreed_amount, start_date, end_date)
-VALUES (5, 2, 27, 2000.00, '2027-01-01', '2027-02-15');
+VALUES (5, 2, @project5_freelancer2_proposal_id, 2000.00, '2027-01-01', '2027-02-15');
 
 SELECT status FROM Project WHERE project_id = 5;
 
