@@ -1,3 +1,9 @@
+-- MEMBER 6 WORKING DRAFT ONLY — NOT INTEGRATION-TESTED
+-- Review table/column names and status values against the final group schema
+-- before execution. This draft assumes Freelancer, Proposal, Project,
+-- Project_Assignment, Payment, and Review columns that may not yet match the
+-- submitted MySQL/MariaDB files. Do not treat it as final SQL.
+
 CREATE OR REPLACE VIEW vw_freelancer_project_summary AS
 SELECT
     f.freelancer_id,
