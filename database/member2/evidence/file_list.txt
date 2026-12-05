@@ -3,7 +3,7 @@ EVIDENCE FILE LIST
 PUSL2019 Coursework C1 - AI Projects and Services Freelancing Platform
 
 Rule: only keep a line here if that screenshot really exists in the evidence folder.
-All screenshots are real, unedited output from the shared MySQL database (freelance_platform).
+All screenshots are real, unedited output from the shared MySQL database (ai_freelance_platform).
 
 ---------------------------------------------------------------------
 DATABASE STRUCTURE
