@@ -12,19 +12,17 @@ This repository stores SQL files; it is not itself a live database server. For t
 
 Use a clean test database for the first combined run. Run table definitions and sample data in this order:
 
-1. **Member 1:** final MySQL `freelancer` table SQL and its sample data. These files are not in the repo yet. The submitted Member 1 ZIP currently uses SQL Server syntax, so do not run it against this MySQL/MariaDB database.
-2. **Member 2:** `member2/01_ddl.sql`, then `member2/02_sample_data.sql`, then `member2/03_test_accounts.sql`. The last script sets the shared test password for sample client records.
-3. **Member 3:** `member3/03_m3_catalogue_schema.sql`, then `member3/03_m3_catalogue_data.sql`. The schema includes `ai_category`, `ai_skill`, `ai_service`, `freelancer_skill` and `freelancer_service`; it depends on Member 1's `freelancer` table.
-4. **Member 4:** `member4/01_ddl.sql`, `02_stored_procedure1.sql`, `03_trigger1.sql`, `04_guard_triggers.sql`, then `05_sample_data.sql`. It depends on Member 1's `freelancer`, Member 2's `client`, and Member 3's `ai_skill` and `ai_service`.
-5. **Member 5:** run only after the final Member 4 `Project_Assignment` exists. The current `member5/Member_5_Submission_SQL_Evidence.sql` is a reference/evidence script: it creates a separate demo `Project_Assignment` and uses demo IDs. Do not run it as-is in the combined database. Member 5's Payment/Review definitions and sample data need an integration version that references the real assignment rows.
+1. **Member 1:** review `integration_drafts/01_member1_mysql_schema_review.sql` as a MySQL/MariaDB port of the SQL Server schema Shenal sent. It creates `freelancer` and `freelancer_profile`, including a generated `full_name` column for Member 4's app. This is a Member 6 draft for Shenal to review; it is not his approved final SQL. His PHP app still uses SQL Server/SQLSRV and also needs conversion before it can connect to this database.
+2. **Member 2:** run `member2/01_ddl.sql`, then `integration_drafts/02_member2_full_name_compatibility.sql`, then `member2/02_sample_data.sql` and `member2/03_test_accounts.sql`. The compatibility migration adds the `client.full_name` generated column Member 4's current app selects.
+3. **Member 3:** run `member3/03_m3_catalogue_schema.sql`, then `member3/03_m3_catalogue_data.sql`. The schema includes `ai_category`, `ai_skill`, `ai_service`, `freelancer_skill` and `freelancer_service`; it depends on Member 1's `freelancer` table.
+4. **Member 4:** run `member4/01_ddl.sql`, `02_stored_procedure1.sql`, `03_trigger1.sql`, `04_guard_triggers.sql`, then `05_sample_data.sql`. It depends on Member 1's `freelancer`, Member 2's `client`, and Member 3's `ai_skill` and `ai_service`. Its `01_ddl.sql` drops and recreates Member 4's tables, so only run it against the clean integration database.
+5. **Member 5:** the current `member5/Member_5_Submission_SQL_Evidence.sql` is a reference/evidence script and must not be run as-is; it creates fake `Project_Assignment` rows. Review `integration_drafts/05_member5_integration_draft.sql` as a starting point that references Member 4's real assignments and sample project IDs. Chamath must confirm the platform-fee rate, overpayment rule, and review timing rule before this draft is treated as final.
 6. **Member 6:** run the final Admin and reporting SQL after the shared schema and Member 5 integration are settled.
 
 ## Test scripts
 
 Constraint and behavior tests may intentionally cause errors or change rows. Run them on a disposable test database, not during the initial table load or on the only copy of the group database. Member 4's `06_tests.sql` changes data; his `07_assignment_guard_test.sql` is intended to run after the Member 4 sample data.
 
-## Current integration blockers
+## Notes
 
-- Member 1's final MySQL-compatible SQL is still needed in the repository.
-- Member 5's current SQL file is not a combined-database load script; it contains demo parent rows that conflict with Member 4's real table.
-- Table and sample-data IDs must match the final files before combined tests and screenshots are captured.
+The scripts in `integration_drafts/` were prepared by Member 6 as integration support. Their module owners need to review them; they are not to be reported as authored by Members 1, 2, or 5. No database server or shared credentials are configured through this repository.
