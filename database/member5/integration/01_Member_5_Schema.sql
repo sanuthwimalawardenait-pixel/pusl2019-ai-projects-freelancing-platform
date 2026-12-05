@@ -110,7 +110,8 @@ DELIMITER ;
 
 
 DROP TRIGGER IF EXISTS trg_update_payment_status;
-DROP TRIGGER IF EXISTS trg_update_payment_status_after_update;\nDROP TRIGGER IF EXISTS trg_update_payment_status_after_delete;
+DROP TRIGGER IF EXISTS trg_update_payment_status_after_update;
+DROP TRIGGER IF EXISTS trg_update_payment_status_after_delete;
 DROP TRIGGER IF EXISTS trg_prevent_overpayment_insert;
 DROP TRIGGER IF EXISTS trg_prevent_overpayment_update;
 DROP TRIGGER IF EXISTS trg_review_only_completed;
