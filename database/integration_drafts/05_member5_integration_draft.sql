@@ -1,5 +1,0 @@
--- SUPERSEDED MEMBER 6 INTEGRATION DRAFT
--- Member 5's submitted SQL is now staged at:
--- database/member5/integration/01_Member_5_Schema.sql
--- Do not run this old draft alongside Member 5's canonical integration scripts.
--- Retained as a pointer for history; Member 5 must review and test the staged files.
