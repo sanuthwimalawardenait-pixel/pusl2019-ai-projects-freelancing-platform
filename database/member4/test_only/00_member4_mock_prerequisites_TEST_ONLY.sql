@@ -24,13 +24,15 @@ CREATE TABLE freelancer (
 CREATE TABLE ai_skill (
   skill_id    INT PRIMARY KEY AUTO_INCREMENT,
   skill_name  VARCHAR(100) NOT NULL,
-  category    VARCHAR(50)
+  category    VARCHAR(50),
+  is_active   TINYINT(1) NOT NULL DEFAULT 1
 );
 
 CREATE TABLE ai_service (
   service_id    INT PRIMARY KEY AUTO_INCREMENT,
   service_name  VARCHAR(100) NOT NULL,
-  category      VARCHAR(50)
+  category      VARCHAR(50),
+  is_active     TINYINT(1) NOT NULL DEFAULT 1
 );
 
 -- Stand-in sample rows (TEST ONLY)
