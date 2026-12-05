@@ -1,5 +1,0 @@
--- SUPERSEDED MEMBER 6 ADMIN DRAFT
--- The current working Admin table draft is:
--- database/member6/drafts/00_admin_table_mysql_draft.sql
--- This file is retained as a pointer to avoid silently deleting repository
--- history. Do not execute or use this older definition.
