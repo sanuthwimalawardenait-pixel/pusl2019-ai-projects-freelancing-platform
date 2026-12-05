@@ -1,12 +1,37 @@
 import os
 from decimal import Decimal, InvalidOperation
 from datetime import date
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, session
 import mysql.connector
 from mysql.connector import Error
 
 app=Flask(__name__)
 app.secret_key=os.getenv("SECRET_KEY","dev-key-change-me")
+
+ROLES=("Client","Freelancer")
+
+def current_role():
+    # DEMO ONLY: the role comes from a switch in the page header. It is not a real login.
+    return session.get("role","Client")
+
+@app.context_processor
+def inject_role():
+    return {"role":current_role(),"roles":ROLES}
+
+@app.route("/switch-role",methods=["POST"])
+def switch_role():
+    r=request.form.get("role")
+    if r in ROLES: session["role"]=r
+    nxt=request.form.get("next","/")
+    if not nxt.startswith("/") or nxt.startswith("//"): nxt="/"
+    return redirect(nxt)
+
+def friendly(e):
+    # 1644 = message raised by our SIGNAL triggers; 1452 = foreign key (assignment does not exist)
+    if getattr(e,"errno",None)==1644: return e.msg
+    if getattr(e,"errno",None)==1452: return "That assignment ID does not exist."
+    if "Duplicate entry" in str(e): return "This reviewer type already submitted a review for this assignment."
+    return str(e)
 
 def db():
     return mysql.connector.connect(host=os.getenv("DB_HOST","localhost"),
@@ -18,6 +43,9 @@ def home(): return render_template("home.html")
 
 @app.route("/payments/new",methods=["GET","POST"])
 def new_payment():
+    if current_role()!="Client":
+        flash("Only a Client can record a payment (demo role switch).","error")
+        return redirect(url_for("payment_history"))
     if request.method=="POST":
         try:
             aid=int(request.form["assignment_id"]); amount=Decimal(request.form["amount_paid"])
@@ -30,14 +58,27 @@ def new_payment():
             conn.commit(); cur.close(); conn.close()
             flash("Payment record saved.","success"); return redirect(url_for("payment_history"))
         except (ValueError,InvalidOperation) as e: flash(str(e),"error")
-        except Error as e: flash(f"Database error: {e}. Check XAMPP MySQL and your table.","error")
+        except Error as e: flash(f"Payment not saved: {friendly(e)}","error")
     return render_template("payment_form.html",today=str(date.today()))
+
+@app.route("/api/fee")
+def api_fee():
+    # The platform fee is calculated by the database function fn_calculate_platform_fee.
+    try:
+        amount=Decimal(request.args.get("amount","0") or "0")
+        if amount<0: raise ValueError("Amount cannot be negative")
+        conn=db(); cur=conn.cursor()
+        cur.execute("SELECT fn_calculate_platform_fee(%s)",(str(amount),))
+        fee=cur.fetchone()[0]; cur.close(); conn.close()
+        return {"fee":f"{Decimal(str(fee)):.2f}"}
+    except (ValueError,InvalidOperation) as e: return {"error":str(e)},400
+    except Error as e: return {"error":friendly(e)},400
 
 @app.route("/payments")
 def payment_history():
     try:
         conn=db(); cur=conn.cursor(dictionary=True)
-        cur.execute("SELECT * FROM Payment ORDER BY payment_id DESC"); rows=cur.fetchall()
+        cur.execute("SELECT p.*,fn_calculate_platform_fee(p.amount_paid) AS platform_fee FROM Payment p ORDER BY p.payment_id DESC"); rows=cur.fetchall()
         cur.close(); conn.close()
     except Error as e: flash(f"Could not load payments: {e}","error"); rows=[]
     return render_template("payment_history.html",payments=rows)
@@ -46,7 +87,7 @@ def payment_history():
 def new_review():
     if request.method=="POST":
         try:
-            aid=int(request.form["assignment_id"]); rating=int(request.form["rating"]); typ=request.form["reviewer_type"]
+            aid=int(request.form["assignment_id"]); rating=int(request.form["rating"]); typ=current_role()
             if aid<=0: raise ValueError("Assignment ID must be positive.")
             if rating not in range(1,6): raise ValueError("Rating must be from 1 to 5.")
             if typ not in ("Client","Freelancer"): raise ValueError("Select Client or Freelancer.")
@@ -56,9 +97,7 @@ def new_review():
             conn.commit(); cur.close(); conn.close()
             flash("Review submitted.","success"); return redirect(url_for("review_list"))
         except ValueError as e: flash(str(e),"error")
-        except Error as e:
-            msg="This reviewer type already submitted a review for this assignment." if "Duplicate entry" in str(e) else str(e)
-            flash(f"Could not save review: {msg}","error")
+        except Error as e: flash(f"Could not save review: {friendly(e)}","error")
     return render_template("review_form.html")
 
 @app.route("/reviews")
@@ -74,7 +113,17 @@ def review_list():
 def ratings():
     try:
         conn=db(); cur=conn.cursor(dictionary=True)
-        cur.execute("SELECT assignment_id,ROUND(AVG(rating),2) average_rating,COUNT(*) review_count FROM Review WHERE reviewer_type='Client' GROUP BY assignment_id ORDER BY assignment_id")
+        cur.execute("""
+            SELECT pa.freelancer_id,
+                   fn_freelancer_average_rating(pa.freelancer_id) AS average_rating,
+                   COUNT(r.review_id) AS review_count
+            FROM Project_Assignment pa
+            LEFT JOIN Review r
+              ON r.assignment_id = pa.assignment_id
+             AND r.reviewer_type = 'Client'
+            GROUP BY pa.freelancer_id
+            ORDER BY pa.freelancer_id
+        """)
         rows=cur.fetchall(); cur.close(); conn.close()
     except Error as e: flash(f"Could not calculate ratings: {e}","error"); rows=[]
     return render_template("ratings.html",ratings=rows)
