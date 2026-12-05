@@ -1,5 +1,6 @@
--- MEMBER 6 ADMIN TABLE - MySQL/MariaDB DRAFT DDL
--- Table design finalized against the Member 6 guide.
+-- MEMBER 6 ADMIN TABLE - MySQL/MariaDB WORKING DRAFT
+-- Current working version for review against the Member 6 requirements.
+-- Not yet tested against the group's final integrated database.
 -- This dialect is provisional until the group resolves the SQL Server/MySQL mismatch.
 -- Generate password_hash with PHP password_hash(); never insert a plain-text password.
 
