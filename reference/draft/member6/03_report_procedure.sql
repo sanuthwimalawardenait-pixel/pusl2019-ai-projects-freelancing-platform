@@ -1,4 +1,7 @@
-
+-- MEMBER 6 WORKING DRAFT ONLY — NOT INTEGRATION-TESTED
+-- Depends on vw_project_payment_summary and vw_freelancer_project_summary
+-- from 02_reporting_views.sql. Confirm the final group schema and status
+-- values before execution. Do not treat this as final SQL.
 
 DROP PROCEDURE IF EXISTS sp_generate_report;
 
