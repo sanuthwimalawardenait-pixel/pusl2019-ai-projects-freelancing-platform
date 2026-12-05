@@ -5,4 +5,4 @@
 
 These scripts are Member 6 work-in-progress and have not been run against the final combined database. Confirm table names, column names, status values, and assignment/payment rules against the approved group SQL before using them. Keep real test output and screenshots separate from draft files.
 
-The older files in `reference/draft/member6/` are retained as pointers or historical references; the current working SQL is in this folder.
+This is the only working location for Member 6's SQL drafts.
