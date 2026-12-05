@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Client Registration</h2>
+<form method="post">
+  <label>First name * <input name="first_name" required></label>
+  <label>Last name * <input name="last_name" required></label>
+  <label>Email * <input type="email" name="email" required></label>
+  <label>Password * (8+ characters) <input type="password" name="password" required></label>
+  <label>Phone <input name="phone"></label>
+  <label>Country <input name="country"></label>
+  <label>Organization
+    <select name="organization_id">
+      <option value="">None (individual client)</option>
+      {% for o in orgs %}
+        <option value="{{ o.organization_id }}">{{ o.organization_name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Register</button>
+</form>
+{% endblock %}

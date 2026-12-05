@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Profile</h2>
+<form method="post">
+  <label>First name * <input name="first_name" value="{{ client.first_name }}" required></label>
+  <label>Last name * <input name="last_name" value="{{ client.last_name }}" required></label>
+  <label>Email (cannot be changed) <input value="{{ client.email }}" disabled></label>
+  <label>Phone <input name="phone" value="{{ client.phone or '' }}"></label>
+  <label>Country <input name="country" value="{{ client.country or '' }}"></label>
+  <button type="submit">Save profile</button>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ "Edit my organization" if org else "Create my organization" }}</h2>
+<form method="post">
+  <label>Organization name * <input name="organization_name" value="{{ org.organization_name if org else '' }}" required></label>
+  <label>Industry <input name="industry" value="{{ (org.industry or '') if org else '' }}"></label>
+  <label>Website <input name="website" value="{{ (org.website or '') if org else '' }}"></label>
+  <label>Country <input name="country" value="{{ (org.country or '') if org else '' }}"></label>
+  <label>Contact email <input name="contact_email" value="{{ (org.contact_email or '') if org else '' }}"></label>
+  <button type="submit">Save organization</button>
+</form>
+{% endblock %}

@@ -3,7 +3,7 @@ EVIDENCE FILE LIST
 PUSL2019 Coursework C1 - AI Projects and Services Freelancing Platform
 
 Rule: only keep a line here if that screenshot really exists in the evidence folder.
-All screenshots are real, unedited output from the shared MySQL database (ai_freelance_platform).
+All screenshots are real, unedited output from the shared MySQL database (ai_freelance_platform) and the running application.
 
 ---------------------------------------------------------------------
 DATABASE STRUCTURE
@@ -20,7 +20,7 @@ M2_Fig05_Organization_data.png : SELECT * FROM organization - 10 sample organiza
 M2_Fig06_Client_data.png : SELECT * FROM client - 10 sample clients (individuals, organization-linked, and Active/Suspended/Inactive accounts)
 
 ---------------------------------------------------------------------
-CONSTRAINT TESTS
+CONSTRAINT TESTS (DATABASE)
 ---------------------------------------------------------------------
 M2_Fig07_Test_duplicate_email.png : Test M2-T3 - inserting an existing email is rejected (UNIQUE, error 1062)
 M2_Fig08_Test_invalid_organization.png : Test M2-T4 - organization_id 999 is rejected (foreign key, error 1452)
@@ -29,9 +29,20 @@ M2_Fig10_Test_individual_client.png : Test M2-T1 - individual client inserted wi
 M2_Fig11_Test_invalid_org_email.png : Extra test - invalid organization contact_email is rejected (CHECK, error 3819)
 
 ---------------------------------------------------------------------
+USER INTERFACE AND APPLICATION TESTS
+---------------------------------------------------------------------
+M2_Fig13_UI_registration.png : Client registration page
+M2_Fig14_UI_login.png : Client login page
+M2_Fig15_UI_profile.png : Client profile page after saving an edit (Test M2-T5)
+M2_Fig16_UI_organization_form.png : Organization form page
+M2_Fig18_UI_duplicate_email.png : Test M2-T3 in the application - registering an existing email shows an error message
+M2_Fig19_Test_profile_update_db.png : Test M2-T5 - SELECT showing the edited phone and country saved in the database
+M2_Fig20_UI_suspended_blocked.png : Test M2-T7 (partial) - Suspended client is blocked when clicking Post a new project
+
+---------------------------------------------------------------------
 STILL TO ADD LATER (move a line up here only after the screenshot exists)
 ---------------------------------------------------------------------
-M2_Fig12_Join_clients_projects.png : JOIN query - clients with organization and project count
-UI screenshots : registration, login, profile, organization form, dashboard with several projects for one client
+M2_Fig12_Join_clients_projects.png : JOIN query - clients with organization and project count (needs Member 4's Project table)
+M2_Fig17_UI_dashboard.png : Client dashboard with several projects for one client (needs Member 4's sample projects)
 Test-case table with actual results
 GitHub commit history (filtered to my account)

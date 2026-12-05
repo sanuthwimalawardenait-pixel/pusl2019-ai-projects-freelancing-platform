@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AI Projects and Services Freelancing Platform</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 16px; }
+    nav { background: #f0f0f0; padding: 10px; margin-bottom: 16px; }
+    nav a { margin-right: 14px; }
+    .flash { background: #fff3cd; border: 1px solid #e0c97a; padding: 8px; margin: 8px 0; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ccc; padding: 6px; text-align: left; }
+    label { display: block; margin-top: 10px; }
+    input, select { padding: 5px; width: 300px; }
+    button { margin-top: 14px; padding: 7px 14px; }
+  </style>
+</head>
+<body>
+  <nav>
+    {% if session.client_id %}
+      <a href="/dashboard">Dashboard</a>
+      <a href="/profile">Profile</a>
+      <a href="/organization">Organization</a>
+      <a href="/logout">Logout</a>
+    {% else %}
+      <a href="/register">Register</a>
+      <a href="/login">Login</a>
+    {% endif %}
+  </nav>
+  {% with messages = get_flashed_messages() %}
+    {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>

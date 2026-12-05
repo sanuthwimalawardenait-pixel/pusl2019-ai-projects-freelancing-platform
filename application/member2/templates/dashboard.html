@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome, {{ client.first_name }} {{ client.last_name }}</h2>
+<p>Email: {{ client.email }} | Type: {{ client.client_type }} |
+   Organization: {{ client.organization_name or "None" }} | Status: {{ client.account_status }}</p>
+
+<h3>My Projects</h3>
+<table>
+  <tr><th>Title</th><th>Budget</th><th>Status</th></tr>
+  {% for p in projects %}
+    <tr><td>{{ p.title }}</td><td>{{ p.budget }}</td><td>{{ p.status }}</td></tr>
+  {% else %}
+    <tr><td colspan="3">No projects yet.</td></tr>
+  {% endfor %}
+</table>
+<p><a href="/post-project"><button>Post a new project</button></a></p>
+{% endblock %}
