@@ -48,5 +48,6 @@ The screens use a temporary "act as" user selector until the integrated login fr
 | M4_Fig25_GitHub_commits.png | GitHub commit history showing Member 4's contribution |
 
 ## Notes
+- Fig10 and Fig11 (Trigger 1 before/after) use **Project 10**: an assignment was inserted manually for project 10 (freelancer 5, proposal 18). The test evidence in `fig24/` (tests M4-T6 and M4-T12) uses **Project 5**, taken from `06_tests.sql`. Both show the same trigger behaviour on different projects.
 - All screenshots are real output from the scripts and application in this repository. None are edited or mocked up.
 - File names match the list in `docs/member4/MEMBER4_File_Index.docx`.
