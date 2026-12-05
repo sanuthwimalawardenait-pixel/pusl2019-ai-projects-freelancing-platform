@@ -17,7 +17,7 @@ Use a clean test database for the first combined run. Run table definitions and 
 3. **Member 3:** run `member3/03_m3_catalogue_schema.sql`, then `member3/03_m3_catalogue_data.sql`. The schema includes `ai_category`, `ai_skill`, `ai_service`, `freelancer_skill` and `freelancer_service`; it depends on Member 1's `freelancer` table.
 4. **Member 4:** run `member4/01_ddl.sql`, `02_stored_procedure1.sql`, `03_trigger1.sql`, `04_guard_triggers.sql`, then `05_sample_data.sql`. It depends on Member 1's `freelancer`, Member 2's `client`, and Member 3's `ai_skill` and `ai_service`. Its `01_ddl.sql` drops and recreates Member 4's tables, so only run it against the clean integration database.
 5. **Member 5:** the current `member5/Member_5_Submission_SQL_Evidence.sql` is a reference/evidence script and must not be run as-is; it creates fake `Project_Assignment` rows. Review `integration_drafts/05_member5_integration_draft.sql` as a starting point that references Member 4's real assignments and sample project IDs. Chamath must confirm the platform-fee rate, overpayment rule, and review timing rule before this draft is treated as final.
-6. **Member 6:** run the final Admin and reporting SQL after the shared schema and Member 5 integration are settled.
+6. **Member 6:** review the working drafts in [database/member6/drafts/](member6/drafts/) against the final shared schema. They are not integration-tested or final; do not run them until table names, columns, and rules are confirmed.
 
 ## Test scripts
 
