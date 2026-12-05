@@ -1,3 +1,0 @@
--- HISTORICAL PATH POINTER
--- Current working SQL: database/member6/drafts/02_reporting_views.sql
--- Review that draft against the final group schema before execution.
