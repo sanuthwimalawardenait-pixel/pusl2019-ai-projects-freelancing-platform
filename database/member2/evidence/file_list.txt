@@ -1,0 +1,37 @@
+MEMBER 2 - CLIENT AND ORGANIZATION MANAGEMENT
+EVIDENCE FILE LIST
+PUSL2019 Coursework C1 - AI Projects and Services Freelancing Platform
+
+Rule: only keep a line here if that screenshot really exists in the evidence folder.
+All screenshots are real, unedited output from the shared MySQL database (freelance_platform).
+
+---------------------------------------------------------------------
+DATABASE STRUCTURE
+---------------------------------------------------------------------
+M2_Fig01_Organization_create.png : SHOW CREATE TABLE organization - CREATE TABLE with primary key, UNIQUE, NOT NULL, DEFAULT and email CHECK
+M2_Fig02_Client_create.png : SHOW CREATE TABLE client - CREATE TABLE with primary key, UNIQUE, CHECK constraints and foreign key to organization
+M2_Fig03_Organization_structure.png : DESCRIBE organization - columns, data types and keys
+M2_Fig04_Client_structure.png : DESCRIBE client - columns, data types, PRI/UNI keys and the organization_id foreign key column
+
+---------------------------------------------------------------------
+SAMPLE DATA
+---------------------------------------------------------------------
+M2_Fig05_Organization_data.png : SELECT * FROM organization - 10 sample organizations
+M2_Fig06_Client_data.png : SELECT * FROM client - 10 sample clients (individuals, organization-linked, and Active/Suspended/Inactive accounts)
+
+---------------------------------------------------------------------
+CONSTRAINT TESTS
+---------------------------------------------------------------------
+M2_Fig07_Test_duplicate_email.png : Test M2-T3 - inserting an existing email is rejected (UNIQUE, error 1062)
+M2_Fig08_Test_invalid_organization.png : Test M2-T4 - organization_id 999 is rejected (foreign key, error 1452)
+M2_Fig09_Test_invalid_client_type.png : Test M2-T8 - client_type 'Other' is rejected (CHECK, error 3819)
+M2_Fig10_Test_individual_client.png : Test M2-T1 - individual client inserted with NULL organization_id (succeeds)
+M2_Fig11_Test_invalid_org_email.png : Extra test - invalid organization contact_email is rejected (CHECK, error 3819)
+
+---------------------------------------------------------------------
+STILL TO ADD LATER (move a line up here only after the screenshot exists)
+---------------------------------------------------------------------
+M2_Fig12_Join_clients_projects.png : JOIN query - clients with organization and project count
+UI screenshots : registration, login, profile, organization form, dashboard with several projects for one client
+Test-case table with actual results
+GitHub commit history (filtered to my account)
