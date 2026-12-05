@@ -51,3 +51,41 @@ BEGIN
   END IF;
 END$$
 DELIMITER ;
+
+DROP TRIGGER IF EXISTS trg_assignment_guard;
+
+DELIMITER $$
+CREATE TRIGGER trg_assignment_guard
+BEFORE INSERT ON Project_Assignment
+FOR EACH ROW
+BEGIN
+  DECLARE v_project_status VARCHAR(20);
+  DECLARE v_matching_pending_proposal INT DEFAULT 0;
+
+  SELECT status INTO v_project_status
+  FROM Project
+  WHERE project_id = NEW.project_id;
+
+  IF v_project_status IS NULL THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Project does not exist';
+  END IF;
+
+  IF v_project_status <> 'Open' THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Assignment requires an Open project';
+  END IF;
+
+  SELECT COUNT(*) INTO v_matching_pending_proposal
+  FROM Proposal
+  WHERE proposal_id = NEW.proposal_id
+    AND project_id = NEW.project_id
+    AND freelancer_id = NEW.freelancer_id
+    AND status = 'Pending';
+
+  IF v_matching_pending_proposal <> 1 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Assignment must match a Pending proposal for this project and freelancer';
+  END IF;
+END$$
+DELIMITER ;
