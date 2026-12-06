@@ -1,7 +1,7 @@
 """
 app.py - Flask application for Member 3: AI Skills and Services Management.
 
-Run on its own:  flask --app app run --debug   ->  http://127.0.0.1:5000
+Run on its own:  flask --app app run --debug --port 5003   ->  http://127.0.0.1:5003
 In the combined group app, only these lines are needed:
     from m3_routes import m3
     import db as m3_db
@@ -33,4 +33,4 @@ def home():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5003)  # distinct port per module so all can run together

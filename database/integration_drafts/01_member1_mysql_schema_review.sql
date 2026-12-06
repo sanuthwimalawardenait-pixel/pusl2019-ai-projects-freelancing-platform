@@ -58,6 +58,9 @@ FROM (
   UNION ALL SELECT 'Ayesha','Khan','ayesha@gmail.com','$2y$12$DZiB6kCWItfHndbrbIfTXepWK48yIGeo0qW/lFd8VB63NU16IXCkC','0788888888','Pakistan'
   UNION ALL SELECT 'Ravi','Kumar','ravi@gmail.com','$2y$12$DZiB6kCWItfHndbrbIfTXepWK48yIGeo0qW/lFd8VB63NU16IXCkC','0799999999','India'
   UNION ALL SELECT 'Chris','Taylor','chris@gmail.com','$2y$12$DZiB6kCWItfHndbrbIfTXepWK48yIGeo0qW/lFd8VB63NU16IXCkC','0700000000','United Kingdom'
+  -- Freelancers 11 and 12 match Member 3's catalogue data, which links skills/services to ids 1-12.
+  UNION ALL SELECT 'Chathuri','Dissanayake','chathuri.d@example.lk','$2y$12$DZiB6kCWItfHndbrbIfTXepWK48yIGeo0qW/lFd8VB63NU16IXCkC','0712121212','Sri Lanka'
+  UNION ALL SELECT 'Yasiru','Karunaratne','yasiru.k@example.lk','$2y$12$DZiB6kCWItfHndbrbIfTXepWK48yIGeo0qW/lFd8VB63NU16IXCkC','0713131313','Sri Lanka'
 ) AS s
 WHERE NOT EXISTS (
   SELECT 1 FROM freelancer f WHERE f.email = s.email
@@ -77,6 +80,8 @@ FROM (
   UNION ALL SELECT 'ayesha@gmail.com','Digital Marketer','Digital Marketing Specialist',5,28.00,'Portfolio H','Available'
   UNION ALL SELECT 'ravi@gmail.com','Software Engineer','Enterprise Application Developer',7,35.00,'Portfolio I','Busy'
   UNION ALL SELECT 'chris@gmail.com','Data Analyst','Business Intelligence and Analytics',3,24.00,'Portfolio J','Available'
+  UNION ALL SELECT 'chathuri.d@example.lk','Speech and Vision Engineer','OCR and speech transcription projects',3,26.00,'Portfolio K','Available'
+  UNION ALL SELECT 'yasiru.k@example.lk','Junior ML Developer','Entry-level machine learning and data work',1,10.00,'Portfolio L','Available'
 ) AS s
 JOIN freelancer f ON f.email = s.email
 WHERE NOT EXISTS (

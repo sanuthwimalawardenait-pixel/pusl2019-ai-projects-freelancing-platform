@@ -37,8 +37,8 @@ tests/m3_app_checks.py  36 automatic checks of every page and action
    - `python -m venv venv` then activate it (`venv\Scripts\activate` on Windows, `source venv/bin/activate` on Linux/Mac)
    - `pip install -r requirements.txt`
    - copy `.env.example` to `.env` and set your database user and password
-   - `flask --app app run --debug`
-3. Open http://127.0.0.1:5000 (it goes to `/catalogue/`).
+   - `flask --app app run --debug --port 5003`
+3. Open http://127.0.0.1:5003 (it goes to `/catalogue/`).
 
 Demo tips: freelancer #8 Hiruni has 2 skills (good for adding more); #9 Amaya is Suspended (shows the blocked-account case).
 

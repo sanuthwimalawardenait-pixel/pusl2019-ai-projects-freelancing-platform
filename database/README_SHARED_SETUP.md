@@ -8,6 +8,16 @@ Use the shared database name `ai_freelance_platform` on MySQL/MariaDB. Run `00_c
 
 This repository stores SQL files; it is not itself a live database server. For the database to be shared, everyone must connect to the same MySQL/MariaDB server using credentials shared securely outside GitHub. Never commit passwords or a populated `.env` file.
 
+## One-step install
+
+`full_install.sql` contains every file below in the right order. On an empty MySQL 8 server run:
+
+```
+mysql -u root -p < database/full_install.sql
+```
+
+It is generated: after changing any member's SQL file, rebuild it with `sh database/build_full_install.sh` and commit both. On 6 Dec 2026 it loaded with no errors on an empty MySQL 8.0 database. Member 6's tests are in `member6/05_member6_tests.sql`.
+
 ## Planned integrated load order
 
 Use a clean test database for the first combined run. Run table definitions and sample data in this order:
@@ -17,7 +27,7 @@ Use a clean test database for the first combined run. Run table definitions and 
 3. **Member 3:** run `member3/03_m3_catalogue_schema.sql`, then `member3/03_m3_catalogue_data.sql`. The schema includes `ai_category`, `ai_skill`, `ai_service`, `freelancer_skill` and `freelancer_service`; it depends on Member 1's `freelancer` table.
 4. **Member 4:** run `member4/01_ddl.sql`, `02_stored_procedure1.sql`, `03_trigger1.sql`, `04_guard_triggers.sql`, then `05_sample_data.sql`. It depends on Member 1's `freelancer`, Member 2's `client`, and Member 3's `ai_skill` and `ai_service`. Its `01_ddl.sql` drops and recreates Member 4's tables, so only run it against the clean integration database.
 5. **Member 5:** after Member 4's real `Project_Assignment` and sample data are loaded, review the scripts in [member5/integration/](member5/integration/). Run `01_Member_5_Schema.sql`, then `02_Member_5_Sample_Data.sql`, then `03_Member_5_Tests.sql` on a disposable test database. Member 6 corrected a literal newline syntax typo in the submitted schema file while staging it; Member 5 should review this edit. The optional `00_RESET...` deletes Member 5 data and should only be run when both tables exist and their rows can be discarded. The sample-data script also deletes Payment/Review rows and resets assignment payment statuses. Confirm the fee rate, overpayment rule, and review timing before finalizing.
-6. **Member 6:** run the Member 6 files in [database/member6/](member6/) against the approved shared schema. They match the current repository names but still need a real combined-database run.
+6. **Member 6:** run `member6/01_admin_table.sql`, `02_reporting_views.sql`, `03_report_procedure.sql` and `04_admin_sample_data.sql`. `05_member6_tests.sql` is the test script; run it on a disposable copy.
 
 ## Readiness and remaining owner actions
 
