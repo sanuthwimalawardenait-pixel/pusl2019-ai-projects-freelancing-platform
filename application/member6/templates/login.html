@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Administrator sign in{% endblock %}
+{% block content %}
+<section class="login-card">
+  <p class="eyebrow">Administration</p>
+  <h1>Sign in</h1>
+  <p class="muted">Use an active administrator account for this platform.</p>
+  <form method="post" action="{{ url_for('login_post') }}" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Email<input type="email" name="email" required autocomplete="username"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <button type="submit">Sign in</button>
+  </form>
+</section>
+{% endblock %}

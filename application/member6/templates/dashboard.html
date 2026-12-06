@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Admin overview{% endblock %}
+{% block content %}
+<p class="eyebrow">Platform administration</p><h1>Overview</h1>
+<p class="muted">Current counts from the shared platform database.</p>
+<section class="cards">
+{% for label, key in [('Freelancers','freelancers'),('Clients','clients'),('Projects','projects'),('Proposals','proposals'),('Assignments','assignments'),('Payments','payments')] %}
+  <article class="stat"><span>{{ label }}</span><strong>{{ counts[key] }}</strong></article>
+{% endfor %}
+</section>
+<article class="panel total"><span>Completed payments recorded</span><strong>LKR {{ '%.2f'|format(counts.completed_payment_total) }}</strong></article>
+<section class="panel"><h2>Recent projects</h2>
+{% if recent %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Project</th><th>Status</th><th>Posted</th></tr></thead><tbody>
+{% for row in recent %}<tr><td>{{ row.project_id }}</td><td>{{ row.title }}</td><td><span class="badge">{{ row.status }}</span></td><td>{{ row.posted_date }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">No projects are recorded yet.</p>{% endif %}</section>
+{% endblock %}

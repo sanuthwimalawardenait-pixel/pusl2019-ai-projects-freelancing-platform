@@ -17,7 +17,7 @@ Use a clean test database for the first combined run. Run table definitions and 
 3. **Member 3:** run `member3/03_m3_catalogue_schema.sql`, then `member3/03_m3_catalogue_data.sql`. The schema includes `ai_category`, `ai_skill`, `ai_service`, `freelancer_skill` and `freelancer_service`; it depends on Member 1's `freelancer` table.
 4. **Member 4:** run `member4/01_ddl.sql`, `02_stored_procedure1.sql`, `03_trigger1.sql`, `04_guard_triggers.sql`, then `05_sample_data.sql`. It depends on Member 1's `freelancer`, Member 2's `client`, and Member 3's `ai_skill` and `ai_service`. Its `01_ddl.sql` drops and recreates Member 4's tables, so only run it against the clean integration database.
 5. **Member 5:** after Member 4's real `Project_Assignment` and sample data are loaded, review the scripts in [member5/integration/](member5/integration/). Run `01_Member_5_Schema.sql`, then `02_Member_5_Sample_Data.sql`, then `03_Member_5_Tests.sql` on a disposable test database. Member 6 corrected a literal newline syntax typo in the submitted schema file while staging it; Member 5 should review this edit. The optional `00_RESET...` deletes Member 5 data and should only be run when both tables exist and their rows can be discarded. The sample-data script also deletes Payment/Review rows and resets assignment payment statuses. Confirm the fee rate, overpayment rule, and review timing before finalizing.
-6. **Member 6:** review the working drafts in [database/member6/drafts/](member6/drafts/) against the final shared schema. They are not integration-tested or final; do not run them until table names, columns, and rules are confirmed.
+6. **Member 6:** run the Member 6 files in [database/member6/](member6/) against the approved shared schema. They match the current repository names but still need a real combined-database run.
 
 ## Readiness and remaining owner actions
 
@@ -30,7 +30,7 @@ This status is based on files currently in the repository. It does not mean the 
 | **Member 3 – Chandimal** | Catalogue schema/data and application files are present. | Re-run module checks after Member 1's freelancer schema is approved and loaded. |
 | **Member 4 – Umal** | Project/assignment SQL and application files are present. | Verify the required Member 1/2/3 columns, then run the project flow against the combined database. |
 | **Member 5 – Chamath** | Payment/review SQL, app, docs and evidence are present; the integration schema includes a staging correction. | Review that correction, confirm the payment/review rules with the group, then test against Member 4's final assignment table. |
-| **Member 6 – Sanuth** | Admin and reporting SQL are drafts. | Align them to the approved combined schema, run them, and capture real test evidence. |
+| **Member 6 – Sanuth** | Admin table, two reporting views, report procedure and Flask screens are prepared in numbered files. | Run them on the approved combined schema, resolve any runtime conflicts, then capture real evidence. |
 | **Group** | No successful combined database run is recorded here. | Load modules in order on a disposable database, resolve conflicts with the owners, and capture integration evidence. |
 
 ## Test scripts
