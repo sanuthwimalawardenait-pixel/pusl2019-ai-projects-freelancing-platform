@@ -28,3 +28,6 @@ Taken on 6 Dec 2026 from a MySQL 8.0 database loaded from `database/full_install
 | M6_Fig17d_tests.png | Tests M6-T6 (invalid input) and M6-T7 (projects by status) |
 | M6_Fig17e_tests.png | Test M6-T2 (suspended freelancer blocked) |
 | M6_Fig18_UI_suspended_admin.png | Suspended admin refused at sign-in |
+| M6_Fig19_combined_ERD.png | Combined ER diagram, all 16 entities (rendered from `docs/member6/combined_erd.md`) |
+| M6_Fig20_database_diagram.png | Implemented database diagram, generated from the live schema (`docs/member6/database_diagram.md`) |
+| M6_Fig21_GitHub_commit_history.png | Commit history of `member6-sql-and-fixes`, opened logged-out on 6 Dec 2026 (shows the repository is public) |

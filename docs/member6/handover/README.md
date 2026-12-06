@@ -72,6 +72,6 @@ Your test file was run on the combined database, and every check passes. Review 
 
 ## Member 6: Administration, reporting and the report
 
-- [ ] Take Fig19–21 (ER diagram, database diagram and commit history on GitHub).
+- [x] Fig19–21 taken on 6 Dec: `M6_Fig19_combined_ERD.png`, `M6_Fig20_database_diagram.png`, `M6_Fig21_GitHub_commit_history.png` (the commit page opened logged-out, so the repository is public).
 - [ ] Merge `member6-sql-and-fixes` into `main` once the group has reviewed it.
 - [ ] Compile the report: all six technical summaries, captions for every figure, the AI declaration, the presentation link, and the public repository link checked from a logged-out browser.
