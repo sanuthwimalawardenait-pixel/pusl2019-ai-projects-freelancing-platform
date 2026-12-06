@@ -54,7 +54,7 @@ class PrefixLinks:
     """Add the mount path to links a member wrote as "/page" instead of url_for().
 
     shortcut: rewrites href/action/src, fetch() paths and redirect targets in the HTML text;
-    remove once members 2 and 5 build their links with url_for().
+    remove once member 2 builds their links with url_for().
     """
 
     def __init__(self, app, prefix):
@@ -100,7 +100,7 @@ def build():
     mounts = {}
     for prefix, folder, *_ in MODULES:
         member_app = load_member_app(folder)
-        needs_rewrite = folder in ("member2", "member5")  # they use hard-coded "/page" links
+        needs_rewrite = folder == "member2"  # still uses hard-coded "/page" links
         mounts[prefix] = PrefixLinks(member_app, prefix) if needs_rewrite else member_app
     return DispatcherMiddleware(home, mounts)
 

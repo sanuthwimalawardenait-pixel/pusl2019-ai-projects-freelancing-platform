@@ -61,7 +61,7 @@ Your app works at `/projects/` (demo user switch, my projects, browse, my assign
 
 Your test file was run on the combined database, and every check passes. Review rows went from 4 to 10, because Member 4's `07_review_test_data.sql` adds 3 Completed assignments. Your pages work at `/payments/`.
 
-- [ ] Apply [`patches/member5_links_and_review_message.patch`](patches/member5_links_and_review_message.patch). It does two things:
+- [x] Applied by Member 5 on 6 Dec; `run.py` no longer rewrites their links. [`patches/member5_links_and_review_message.patch`](patches/member5_links_and_review_message.patch). It does two things:
   1. It builds links, the fee lookup (`/api/fee`) and the role-switch redirect with `url_for()`, so they work under `/payments/`.
   2. In the review trigger, it gives a missing assignment the clear message "Review rejected: assignment not found".
 - [ ] If you apply the SQL part, ask Member 6 to rebuild `full_install.sql` with `database/build_full_install.sh`.
