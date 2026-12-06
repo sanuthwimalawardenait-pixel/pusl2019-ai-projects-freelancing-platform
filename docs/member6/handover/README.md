@@ -51,15 +51,15 @@ All 12 of your constraint tests are rejected as expected on the combined databas
 
 Your app works at `/projects/` (demo user switch, my projects, browse, my assignments). On the shared database, `06_tests.sql` and `07_assignment_guard_test.sql` both give the results you expect.
 
-Done by Member 6 as integration edits on 7 Dec. Please review both, and tell Member 6 if you want any of it changed:
-- [ ] **`06_tests.sql`**. The test fix is applied, with a note at the top of the file. It used to expect freelancer 6 to be Suspended and hard-coded proposal 27; it now suspends freelancer 6 inside a rolled-back transaction and looks the proposal ID up.
-- [ ] **3 more Completed assignments: 1, 2 and 10.** They are in [`database/integration_drafts/03_member4_more_completed_assignments.sql`](../../../database/integration_drafts/03_member4_more_completed_assignments.sql), and `full_install.sql` runs it straight after your sample data. Their projects (2, 3 and 15) are now Completed, and their dates moved to 15 Nov – 5 Dec. This gives Member 5 the 10 reviews the brief needs. Your own `05_sample_data.sql` is unchanged. If you agree, you can move the change into your own file and delete the draft.
+- [ ] **`06_tests.sql`**: Member 6 applied the test fix on 7 Dec (note at the top of the file). It now suspends freelancer 6 inside a rolled-back transaction and looks the proposal ID up. Please review it.
+- [x] **Completed assignments for Member 5's reviews**: your own `07_review_test_data.sql` (assignments 1, 4 and 7) is now in `full_install.sql`, and Member 6's draft was removed. Reviews: 10.
+- [ ] Your README's step 3 now describes `07_assignment_guard_test.sql` as "integration data for Member 5's review tests"; that description belongs to `07_review_test_data.sql`. Please fix the wording.
 - [ ] `06_tests.sql` keeps the test rows it creates. Run it on a copy, not on the shared database everyone uses.
 - [ ] Still yours (see "Everyone"): screenshots from the shared database, your commits, and your part of the presentation.
 
 ## Member 5: Payments and Reviews
 
-Your test file was run on the combined database, and every check passes. Review rows went from 4 to 10, because Member 4's draft adds 3 Completed assignments. Your pages work at `/payments/`.
+Your test file was run on the combined database, and every check passes. Review rows went from 4 to 10, because Member 4's `07_review_test_data.sql` adds 3 Completed assignments. Your pages work at `/payments/`.
 
 - [ ] Apply [`patches/member5_links_and_review_message.patch`](patches/member5_links_and_review_message.patch). It does two things:
   1. It builds links, the fee lookup (`/api/fee`) and the role-switch redirect with `url_for()`, so they work under `/payments/`.

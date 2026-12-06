@@ -94,13 +94,13 @@ Actual results below are from running `05_member6_tests.sql` after `full_install
 
 | ID | Scenario | Expected | Actual |
 |---|---|---|---|
-| M6-T1 | Dashboard counts vs `SELECT COUNT(*)` | Same numbers | 12 freelancers, 10 clients, 15 projects, 26 proposals, 10 assignments, 26 payments, 22,520.00 completed; the dashboard screenshot shows the same numbers. PASS |
+| M6-T1 | Dashboard counts vs `SELECT COUNT(*)` | Same numbers | 12 freelancers, 10 clients, 15 projects, 26 proposals, 10 assignments, 26 payments, 24,550.00 completed; the dashboard screenshot shows the same numbers. PASS |
 | M6-T2 | Suspend freelancer 12, then submit a proposal | Status updated; proposal blocked | Blocked with "Freelancer account is not Active"; status restored. PASS |
 | M6-T3 | View 1 vs hand count for two freelancers | Rows match | Freelancers 1 and 2 match on proposals, assignments, agreed amount and rating. PASS |
-| M6-T4 | View 2 for partially paid projects | Paid and outstanding match Payment rows | Projects 6, 9 and 12 match. PASS |
+| M6-T4 | View 2 for partially paid projects | Paid and outstanding match Payment rows | Projects 3, 9 and 13 match. PASS |
 | M6-T5 | SP 2 valid runs | Correct rows | PROJECTS/Completed: 5 rows; PAYMENTS 2026/Completed: 19 rows; FREELANCERS: 12 rows. PASS |
 | M6-T6 | SP 2 no data and invalid input | Empty result; invalid input rejected | Future range returns 0 rows; all 5 invalid inputs rejected with a clear message. PASS |
-| M6-T7 | Projects filtered by status | Correct filtered list | Open 5, Completed 5, Assigned 3, In Progress 1, Cancelled 1, the same as the projects page. PASS |
+| M6-T7 | Projects filtered by status | Correct filtered list | Open 5, Completed 5, In Progress 3, Assigned 1, Cancelled 1, the same as the projects page. PASS |
 | M6-T8 | Combined script on an empty database | No errors; all FKs valid | `full_install.sql` loaded with no errors; 19 foreign keys listed |
 
 ## 14. Individual contribution

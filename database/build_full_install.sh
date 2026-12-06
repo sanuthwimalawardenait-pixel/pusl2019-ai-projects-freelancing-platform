@@ -20,7 +20,7 @@ member4/02_stored_procedure1.sql
 member4/03_trigger1.sql
 member4/04_guard_triggers.sql
 member4/05_sample_data.sql
-integration_drafts/03_member4_more_completed_assignments.sql
+member4/07_review_test_data.sql
 member5/integration/01_Member_5_Schema.sql
 member5/integration/02_Member_5_Sample_Data.sql
 member6/01_admin_table.sql
