@@ -1,0 +1,50 @@
+MEMBER 5 - PAYMENT AND REVIEW MANAGEMENT - PRESENTATION (about 2 minutes, face visible)
+
+BEFORE YOU START
+- Camera on, face visible. Share your screen.
+- XAMPP: Apache and MySQL running. Group database loaded from database/full_install.sql.
+- Tab 1: phpMyAdmin > ai_freelance_platform > SQL tab, with 04_Member_5_Presentation_Demo.sql pasted in (do not press Go yet).
+- Tab 2: the Flask app at http://127.0.0.1:5005 (Demo role = Client).
+- The demo SQL ends with ROLLBACK, so you can run it as many times as you like. Nothing is saved.
+
+-----------------------------------------------------------------------------------------------
+0:00 - 0:20  INTRODUCTION (face to camera)
+"Hello, I am Chamath, Member 5. My part is Payment and Review Management. I own two tables,
+Payment and Review. Both link to Member 4's Project_Assignment table with a foreign key.
+The database itself enforces the rules, using triggers and two functions."
+
+0:20 - 0:35  THE TWO TABLES (Tab 1, open the Payment and Review structure, or screenshots 07 and 08)
+"A payment has an amount, a status (Pending, Completed, Failed or Refunded), a method and a reference.
+A review has a rating from 1 to 5, and each assignment can have one Client review and one Freelancer review."
+
+0:35 - 1:10  PAYMENTS (Tab 1, press Go, point at the STEP 1, 2 and 3 boxes)
+"Here is an Active assignment. Step 1 shows its agreed amount and what is already paid.
+In Step 2 the client pays half of what is still owed. The trigger keeps the status Partially Paid,
+and my first function, fn_calculate_platform_fee, shows the 10 percent platform fee and what the
+freelancer receives.
+In Step 3 the client pays the rest. Now the completed total equals the agreed amount, so the trigger
+changes the status to Paid by itself. If anyone tried to pay more than the agreed amount, another
+trigger would reject it."
+
+1:10 - 1:35  REVIEWS AND RATING (same result page, STEP 4 and STEP 5)
+"Step 4 shows my second function, fn_freelancer_average_rating, for this freelancer: 4.00.
+The work is now finished, so the client leaves a 5-star review. Reviews are only allowed on Completed
+assignments; a trigger checks that. Step 5 shows the average has gone up to 4.50.
+At the end everything is rolled back, so the demo does not change our shared data."
+
+1:35 - 1:50  THE APP (Tab 2, click Record Payment, type 1000, then Ratings)
+"The Flask module uses the same database. The fee here comes from the same SQL function, and the
+rating page calls the rating function. The role switch at the top is labelled Demo role; it uses
+session role and user_id until the group's real login is connected."
+
+1:50 - 2:00  CLOSE (face to camera)
+"All my tests run on the shared database: valid payments and reviews are accepted and invalid ones,
+like a rating of 6 or a negative amount, are rejected. Thank you."
+
+-----------------------------------------------------------------------------------------------
+IF A MARKER ASKS
+- Why reject overpayment? The group agreed: a Completed payment may not make the total above the agreed amount.
+- Why only Completed assignments can be reviewed? You can only judge finished work.
+- What does the fee function return for 1,000? 100.00 (10 percent, agreed by the group).
+- Is the login real? No. It is labelled Demo role and uses session["role"] and session["user_id"],
+  so the group login can plug in later without changing my pages.
