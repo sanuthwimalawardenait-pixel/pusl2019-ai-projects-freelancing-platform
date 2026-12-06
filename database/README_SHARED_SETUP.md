@@ -29,19 +29,14 @@ Use a clean test database for the first combined run. Run table definitions and 
 5. **Member 5:** after Member 4's real `Project_Assignment` and sample data are loaded, review the scripts in [member5/integration/](member5/integration/). Run `01_Member_5_Schema.sql`, then `02_Member_5_Sample_Data.sql`, then `03_Member_5_Tests.sql` on a disposable test database. Member 6 corrected a literal newline syntax typo in the submitted schema file while staging it; Member 5 should review this edit. The optional `00_RESET...` deletes Member 5 data and should only be run when both tables exist and their rows can be discarded. The sample-data script also deletes Payment/Review rows and resets assignment payment statuses. Confirm the fee rate, overpayment rule, and review timing before finalizing.
 6. **Member 6:** run `member6/01_admin_table.sql`, `02_reporting_views.sql`, `03_report_procedure.sql` and `04_admin_sample_data.sql`. `05_member6_tests.sql` is the test script; run it on a disposable copy.
 
-## Readiness and remaining owner actions
+## Readiness
 
-This status is based on files currently in the repository. It does not mean the scripts have passed a combined database run.
+On 7 Dec 2026 `full_install.sql` loaded with no errors on an empty MySQL 8.0 database. On that database:
+- Member 3's constraint tests and Member 6's tests pass.
+- Member 5's tests pass, except the review count: 4 reviews, 10 needed.
+- Member 4's `06_tests.sql` needs the draft fix described in the handover.
 
-| Owner | Current files/status | Remaining action |
-| --- | --- | --- |
-| **Member 1 – Shenal** | Only the Member 6 MySQL port draft is in the database folder. | Review/replace it with approved MySQL SQL, confirm its columns with Members 3 and 4, and make the app use the agreed database. |
-| **Member 2 – Pavindu** | Client/organization DDL, sample data and test-account files are present. | Confirm the `client.full_name` compatibility column and verify the module after the shared schema is loaded. |
-| **Member 3 – Chandimal** | Catalogue schema/data and application files are present. | Re-run module checks after Member 1's freelancer schema is approved and loaded. |
-| **Member 4 – Umal** | Project/assignment SQL and application files are present. | Verify the required Member 1/2/3 columns, then run the project flow against the combined database. |
-| **Member 5 – Chamath** | Payment/review SQL, app, docs and evidence are present; the integration schema includes a staging correction. | Review that correction, confirm the payment/review rules with the group, then test against Member 4's final assignment table. |
-| **Member 6 – Sanuth** | Admin/reporting SQL, Flask screens and a technical summary are prepared. | Run them on the approved combined schema, resolve runtime conflicts, then capture real evidence. |
-| **Group** | No successful combined database run is recorded here. | Load modules in order on a disposable database, resolve conflicts with the owners, and capture integration evidence. |
+What each member still has to do, with optional draft fixes, is in [docs/member6/handover/](../docs/member6/handover/README.md).
 
 ## Test scripts
 

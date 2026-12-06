@@ -1,0 +1,58 @@
+diff --git a/application/member5/app.py b/application/member5/app.py
+index b9bb498..99967d4 100644
+--- a/application/member5/app.py
++++ b/application/member5/app.py
+@@ -22,8 +22,8 @@ def inject_role():
+ def switch_role():
+     r=request.form.get("role")
+     if r in ROLES: session["role"]=r
+-    nxt=request.form.get("next","/")
+-    if not nxt.startswith("/") or nxt.startswith("//"): nxt="/"
++    nxt=request.form.get("next") or url_for("home")
++    if not nxt.startswith("/") or nxt.startswith("//"): nxt=url_for("home")
+     return redirect(nxt)
+ 
+ def friendly(e):
+diff --git a/application/member5/templates/base.html b/application/member5/templates/base.html
+index d0a6ebe..f6ef46b 100644
+--- a/application/member5/templates/base.html
++++ b/application/member5/templates/base.html
+@@ -1 +1 @@
+-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Payment & Reviews{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body><header><b>Freelance Platform <small>Payment & Reviews</small></b><nav><a href="/">Home</a>{% if role=='Client' %}<a href="/payments/new">Record Payment</a>{% endif %}<a href="/payments">Payment History</a><a href="/reviews/new">Submit Review</a><a href="/reviews">Reviews</a><a href="/ratings">Ratings</a></nav><form class="roleform" method="post" action="/switch-role"><input type="hidden" name="next" value="{{ request.path }}"><label>Demo role:</label><select name="role" onchange="this.form.submit()">{% for r in roles %}<option {% if r==role %}selected{% endif %}>{{r}}</option>{% endfor %}</select></form></header><main>{% with msgs=get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="alert {{c}}">{{m}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}<p class="note">Demo only: this system records payment information; it does not process real money. The role switch is for testing and is not a real login.</p></main></body></html>
+\ No newline at end of file
++<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Payment & Reviews{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body><header><b>Freelance Platform <small>Payment & Reviews</small></b><nav><a href="{{ url_for('home') }}">Home</a>{% if role=='Client' %}<a href="{{ url_for('new_payment') }}">Record Payment</a>{% endif %}<a href="{{ url_for('payment_history') }}">Payment History</a><a href="{{ url_for('new_review') }}">Submit Review</a><a href="{{ url_for('review_list') }}">Reviews</a><a href="{{ url_for('ratings') }}">Ratings</a></nav><form class="roleform" method="post" action="{{ url_for('switch_role') }}"><input type="hidden" name="next" value="{{ request.script_root }}{{ request.path }}"><label>Demo role:</label><select name="role" onchange="this.form.submit()">{% for r in roles %}<option {% if r==role %}selected{% endif %}>{{r}}</option>{% endfor %}</select></form></header><main>{% with msgs=get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="alert {{c}}">{{m}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}<p class="note">Demo only: this system records payment information; it does not process real money. The role switch is for testing and is not a real login.</p></main></body></html>
+\ No newline at end of file
+diff --git a/application/member5/templates/home.html b/application/member5/templates/home.html
+index 1f279e6..810a83d 100644
+--- a/application/member5/templates/home.html
++++ b/application/member5/templates/home.html
+@@ -1 +1 @@
+-{% extends "base.html" %}{% block content %}<section class="hero"><small>MEMBER 5 MODULE</small><h1>Payment & Review Management</h1><p>Record payments, view payment history, collect reviews and display ratings.</p></section><section class="cards">{% if role=='Client' %}<a href="/payments/new"><h2>＋</h2><b>Record a Payment</b><p>Add a payment record for an assignment.</p></a>{% endif %}<a href="/payments"><h2>▤</h2><b>Payment History</b><p>View payment records and statuses.</p></a><a href="/reviews/new"><h2>★</h2><b>Submit a Review</b><p>Rate an assignment from 1 to 5.</p></a><a href="/ratings"><h2>☆</h2><b>Rating Summary</b><p>View average client ratings by freelancer.</p></a></section>{% endblock %}
+\ No newline at end of file
++{% extends "base.html" %}{% block content %}<section class="hero"><small>MEMBER 5 MODULE</small><h1>Payment & Review Management</h1><p>Record payments, view payment history, collect reviews and display ratings.</p></section><section class="cards">{% if role=='Client' %}<a href="{{ url_for('new_payment') }}"><h2>＋</h2><b>Record a Payment</b><p>Add a payment record for an assignment.</p></a>{% endif %}<a href="{{ url_for('payment_history') }}"><h2>▤</h2><b>Payment History</b><p>View payment records and statuses.</p></a><a href="{{ url_for('new_review') }}"><h2>★</h2><b>Submit a Review</b><p>Rate an assignment from 1 to 5.</p></a><a href="{{ url_for('ratings') }}"><h2>☆</h2><b>Rating Summary</b><p>View average client ratings by freelancer.</p></a></section>{% endblock %}
+\ No newline at end of file
+diff --git a/application/member5/templates/payment_form.html b/application/member5/templates/payment_form.html
+index 13615d7..1086417 100644
+--- a/application/member5/templates/payment_form.html
++++ b/application/member5/templates/payment_form.html
+@@ -1 +1 @@
+-{% extends "base.html" %}{% block content %}<section class="panel"><h1>Record Payment</h1><form method="post" onsubmit="return check()"><label>Assignment ID *</label><input id="aid" name="assignment_id" type="number" min="1" required><label>Amount paid (LKR) *</label><input id="amt" name="amount_paid" type="number" min=".01" step=".01" required><p id="fee">Platform fee: LKR 0.00 (calculated by the database, 10% working assumption)</p><label>Payment date *</label><input name="payment_date" type="date" value="{{today}}" required><label>Status *</label><select name="payment_status"><option>Pending</option><option>Completed</option><option>Failed</option><option>Refunded</option></select><label>Payment method</label><select name="payment_method"><option value="">Select method</option><option>Bank Transfer</option><option>Card</option><option>Cash</option><option>Other</option></select><label>Reference number</label><input name="reference_no" maxlength="60"><button>Save Payment Record</button></form></section><script>let feeTimer;amt.addEventListener('input',()=>{clearTimeout(feeTimer);feeTimer=setTimeout(async()=>{try{const r=await fetch('/api/fee?amount='+encodeURIComponent(amt.value||0));const j=await r.json();fee.textContent=j.fee!==undefined?'Platform fee: LKR '+j.fee+' (calculated by the database, 10% working assumption)':'Platform fee: '+(j.error||'could not be calculated')}catch(e){fee.textContent='Platform fee could not be calculated.'}},250)});function check(){if(Number(aid.value)<=0||Number(amt.value)<=0){alert('Enter a positive assignment ID and amount.');return false}return true}</script>{% endblock %}
+\ No newline at end of file
++{% extends "base.html" %}{% block content %}<section class="panel"><h1>Record Payment</h1><form method="post" onsubmit="return check()"><label>Assignment ID *</label><input id="aid" name="assignment_id" type="number" min="1" required><label>Amount paid (LKR) *</label><input id="amt" name="amount_paid" type="number" min=".01" step=".01" required><p id="fee">Platform fee: LKR 0.00 (calculated by the database, 10% working assumption)</p><label>Payment date *</label><input name="payment_date" type="date" value="{{today}}" required><label>Status *</label><select name="payment_status"><option>Pending</option><option>Completed</option><option>Failed</option><option>Refunded</option></select><label>Payment method</label><select name="payment_method"><option value="">Select method</option><option>Bank Transfer</option><option>Card</option><option>Cash</option><option>Other</option></select><label>Reference number</label><input name="reference_no" maxlength="60"><button>Save Payment Record</button></form></section><script>let feeTimer;amt.addEventListener('input',()=>{clearTimeout(feeTimer);feeTimer=setTimeout(async()=>{try{const r=await fetch('{{ url_for('api_fee') }}?amount='+encodeURIComponent(amt.value||0));const j=await r.json();fee.textContent=j.fee!==undefined?'Platform fee: LKR '+j.fee+' (calculated by the database, 10% working assumption)':'Platform fee: '+(j.error||'could not be calculated')}catch(e){fee.textContent='Platform fee could not be calculated.'}},250)});function check(){if(Number(aid.value)<=0||Number(amt.value)<=0){alert('Enter a positive assignment ID and amount.');return false}return true}</script>{% endblock %}
+\ No newline at end of file
+diff --git a/database/member5/integration/01_Member_5_Schema.sql b/database/member5/integration/01_Member_5_Schema.sql
+index f5ce24f..c88fee8 100644
+--- a/database/member5/integration/01_Member_5_Schema.sql
++++ b/database/member5/integration/01_Member_5_Schema.sql
+@@ -256,7 +256,10 @@ BEGIN
+     SELECT assignment_status INTO v_status
+     FROM Project_Assignment WHERE assignment_id = NEW.assignment_id;
+ 
+-    IF v_status IS NULL OR v_status <> 'Completed' THEN
++    IF v_status IS NULL THEN
++        SIGNAL SQLSTATE '45000'
++        SET MESSAGE_TEXT = 'Review rejected: assignment not found';
++    ELSEIF v_status <> 'Completed' THEN
+         SIGNAL SQLSTATE '45000'
+         SET MESSAGE_TEXT = 'Review rejected: the assignment must be Completed before it can be reviewed';
+     END IF;

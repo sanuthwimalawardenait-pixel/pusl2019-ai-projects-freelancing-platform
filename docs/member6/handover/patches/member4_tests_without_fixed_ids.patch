@@ -1,0 +1,33 @@
+diff --git a/database/member4/06_tests.sql b/database/member4/06_tests.sql
+index 04ec637..8cc8d58 100644
+--- a/database/member4/06_tests.sql
++++ b/database/member4/06_tests.sql
+@@ -14,8 +14,13 @@ VALUES (1, 3, NULL, 'Intermediate'), (1, NULL, 3, 'Intermediate');
+ 
+ SELECT * FROM Project_Requirement WHERE project_id = 1;
+ 
++-- Suspended freelancer is blocked. The shared data has no suspended freelancer, so
++-- suspend freelancer 6 inside a transaction and roll back afterwards.
++START TRANSACTION;
++UPDATE freelancer SET account_status = 'Suspended' WHERE freelancer_id = 6;
+ INSERT INTO Proposal (project_id, freelancer_id, cover_letter, proposed_amount, estimated_days)
+ VALUES (5, 6, 'X', 100, 10);
++ROLLBACK;
+ 
+ INSERT INTO Proposal (project_id, freelancer_id, cover_letter, proposed_amount, estimated_days)
+ VALUES (5, 2, 'Fine', 2000.00, 30);
+@@ -23,11 +28,12 @@ VALUES (5, 2, 'Fine', 2000.00, 30);
+ INSERT INTO Proposal (project_id, freelancer_id, cover_letter, proposed_amount, estimated_days)
+ VALUES (5, 2, 'Dup', 2000.00, 30);
+ 
+-SELECT proposal_id FROM Proposal WHERE project_id = 5 AND freelancer_id = 2;
++SELECT proposal_id INTO @p FROM Proposal WHERE project_id = 5 AND freelancer_id = 2;
++SELECT @p AS proposal_id;
+ 
+ INSERT INTO Project_Assignment
+   (project_id, freelancer_id, proposal_id, agreed_amount, start_date, end_date)
+-VALUES (5, 2, 27, 2000.00, '2027-01-01', '2027-02-15');
++VALUES (5, 2, @p, 2000.00, '2027-01-01', '2027-02-15');
+ 
+ SELECT status FROM Project WHERE project_id = 5;
+ 
