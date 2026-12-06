@@ -1,21 +1,40 @@
 # PUSL2019 Freelancing Platform
 
-Group coursework repository for the PUSL2019 freelancing platform.
+Group coursework repository for the PUSL2019 AI Projects and Services Freelancing Platform: one shared MySQL database and one combined Flask application.
+
+## Run it
+
+1. Create the whole database in one step (MySQL 8.0):
+
+   ```bash
+   mysql -u root -p < database/full_install.sql
+   ```
+
+2. Start the combined application. The steps are in [application/integrated/README.md](application/integrated/README.md).
+3. Open http://127.0.0.1:5000
 
 ## Where things are
 
-- Member SQL: [database](database/), organized by member.
-- Member applications: [application](application/), organized by member.
-- Technical summaries and supporting documents: [docs](docs/).
-- SQL and application evidence: [screenshots](screenshots/).
-- Shared database instructions: [database/README_SHARED_SETUP.md](database/README_SHARED_SETUP.md).
+| Folder | Contents |
+|---|---|
+| [database/](database/) | Each member's SQL, plus [full_install.sql](database/full_install.sql) (all of it in load order; rebuild it with [build_full_install.sh](database/build_full_install.sh)). Setup notes: [README_SHARED_SETUP.md](database/README_SHARED_SETUP.md). |
+| [application/](application/) | Each member's Flask module in `memberN/`, and the combined app in [integrated/](application/integrated/). |
+| [docs/](docs/) | Technical summaries and design documents, by member. |
+| [screenshots/](screenshots/) | Evidence screenshots, by member (Member 2's are in `database/member2/evidence/`). |
+| [docs/member6/handover/](docs/member6/handover/) | Remaining work per member, with optional draft fixes. |
 
-## Important before running SQL
+| Member | Module | SQL | App path in the combined app |
+|---|---|---|---|
+| 1 | Freelancer Management | draft port in `database/integration_drafts/` (needs Member 1's approval) | none yet |
+| 2 | Client Management | `database/member2/` | `/clients/` |
+| 3 | AI Skills and Services | `database/member3/` | `/skills/` |
+| 4 | Projects and Proposals | `database/member4/` | `/projects/` |
+| 5 | Payments and Reviews | `database/member5/integration/` | `/payments/` |
+| 6 | Administration and Reporting | `database/member6/` | `/admin/` |
 
-The repository contains member submissions, evidence scripts, and drafts. They are not all one ready-to-run installation. Follow the shared setup guide and use a disposable database for integration. In particular, review files under `database/integration_drafts/` before treating them as final. Do not load both a member's evidence/demo SQL and an integration draft for the same module.
+## Notes
 
-The repository does not host a live shared MySQL/MariaDB server. A shared database requires a separately hosted server and credentials shared securely outside GitHub.
-
-## Contributions and drafts
-
-Each member's original work should remain credited to its author. Integration edits and draft ports are labeled separately so they are not mistaken for another member's final submission.
+- Files under `test_only/` and `test_only_mock/` are for separate test databases only. Never run them on the shared database.
+- Some member scripts delete or change sample data. Read each folder's README before running them on a database other people use.
+- Each member's original work stays credited to its author. Integration files (`full_install.sql`, `integration_drafts/`, `application/integrated/`) are by Member 6 and say so in their headers.
+- No passwords or keys are stored in the repository. Set the database password in the `DB_PASSWORD` environment variable.

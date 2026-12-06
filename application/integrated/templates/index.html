@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Projects and Services Freelancing Platform</title>
+  <style>
+    body{margin:0;font:16px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:#f3f4f8;color:#1d2433}
+    header{background:#1b2338;color:#fff;padding:18px 32px;font-weight:700;font-size:18px}
+    main{max-width:960px;margin:32px auto;padding:0 24px}
+    h1{font-size:28px;margin:0 0 6px}.lead{color:#5b6478;margin:0 0 24px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+    a.card{display:block;background:#fff;border:1px solid #e1e4ec;border-radius:10px;padding:20px;text-decoration:none;color:inherit}
+    a.card:hover,a.card:focus{border-color:#4150c8;outline:none}
+    .owner{font-size:13px;color:#4150c8;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+    .card h2{font-size:19px;margin:6px 0}.card p{margin:0;color:#5b6478;font-size:14px}
+    .note{margin-top:28px;color:#5b6478;font-size:14px}
+  </style>
+</head>
+<body>
+<header>AI Projects and Services Freelancing Platform</header>
+<main>
+  <h1>Platform modules</h1>
+  <p class="lead">One application and one shared database. Choose a module to continue.</p>
+  <div class="grid">
+    {% for prefix, folder, title, owner, access in modules %}
+    <a class="card" href="{{ prefix }}/">
+      <div class="owner">{{ owner }}</div>
+      <h2>{{ title }}</h2>
+      <p>{{ access }}</p>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="note">Freelancer Management (Member 1) has no application in the repository yet.
+    Each module still has its own sign-in or demo user switch; a single shared login is not implemented.
+    Payments are recorded in the database, not processed.</p>
+</main>
+</body>
+</html>
