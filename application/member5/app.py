@@ -10,20 +10,29 @@ app.secret_key=os.getenv("SECRET_KEY","dev-key-change-me")
 
 ROLES=("Client","Freelancer")
 
+# LOGIN (agreed with the group leader until the group has a real login):
+# the module reads session["role"] and session["user_id"]. When the group login is added, it only has to
+# set these two keys after a real sign-in. Until then the "Demo role" switch in the top bar sets them.
 def current_role():
-    # DEMO ONLY: the role comes from a switch in the page header. It is not a real login.
     return session.get("role","Client")
+
+def current_user_id():
+    return session.get("user_id")
 
 @app.context_processor
 def inject_role():
-    return {"role":current_role(),"roles":ROLES}
+    return {"role":current_role(),"user_id":current_user_id(),"roles":ROLES}
 
 @app.route("/switch-role",methods=["POST"])
 def switch_role():
+    # DEMO ONLY: not a real login. It sets the same session keys the real login will set.
     r=request.form.get("role")
     if r in ROLES: session["role"]=r
-    nxt=request.form.get("next","/")
-    if not nxt.startswith("/") or nxt.startswith("//"): nxt="/"
+    uid=(request.form.get("user_id") or "").strip()
+    if uid.isdigit() and int(uid)>0: session["user_id"]=int(uid)
+    elif uid=="": session.pop("user_id",None)
+    nxt=request.form.get("next") or url_for("home")
+    if not nxt.startswith("/") or nxt.startswith("//"): nxt=url_for("home")
     return redirect(nxt)
 
 def friendly(e):

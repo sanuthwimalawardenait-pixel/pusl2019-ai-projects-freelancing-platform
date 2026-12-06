@@ -27,4 +27,12 @@ This folder contains the Flask application for the Payment and Review module. Th
 
 Configure the database connection with `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` environment variables. Do not commit passwords or populated environment files.
 
-The submitted app includes dashboard, payment, review, and ratings pages. It has not been re-run against the final combined database after staging. The current 10% platform fee is a working assumption; confirm it with the group before final integration. This module records payment information and does not transfer money. Authentication and final schema integration still need to be confirmed against the group's combined database.
+The app includes dashboard, payment, review and ratings pages. It was run against the shared database built from `database/full_install.sql` on 6 Dec 2026, and every page opened without a database error (12 of 12 app checks; see `database/member5/automation/`). The 10% platform fee was agreed by the group. This module records payment information and does not transfer money.
+
+## Login session
+
+As agreed with the group leader until the group has a real login, the pages read `session["role"]` (`Client` or `Freelancer`) and `session["user_id"]`. A switch labelled **Demo role**, with a User ID box in the top bar, sets these two keys for testing. It is not real authentication. When the group login is added, it only has to set the same two keys after sign-in.
+
+## Combined app
+
+All links, the fee lookup and the role-switch redirect use `url_for()` (Member 6's patch `docs/member6/handover/patches/member5_links_and_review_message.patch`, merged with the session change above). So the module works under `/payments/` in `application/integrated/` without any link rewriting. All 7 pages and `/payments/api/fee` were checked there on 6 Dec 2026.
