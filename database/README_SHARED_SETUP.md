@@ -19,6 +19,20 @@ Use a clean test database for the first combined run. Run table definitions and 
 5. **Member 5:** after Member 4's real `Project_Assignment` and sample data are loaded, review the scripts in [member5/integration/](member5/integration/). Run `01_Member_5_Schema.sql`, then `02_Member_5_Sample_Data.sql`, then `03_Member_5_Tests.sql` on a disposable test database. Member 6 corrected a literal newline syntax typo in the submitted schema file while staging it; Member 5 should review this edit. The optional `00_RESET...` deletes Member 5 data and should only be run when both tables exist and their rows can be discarded. The sample-data script also deletes Payment/Review rows and resets assignment payment statuses. Confirm the fee rate, overpayment rule, and review timing before finalizing.
 6. **Member 6:** review the working drafts in [database/member6/drafts/](member6/drafts/) against the final shared schema. They are not integration-tested or final; do not run them until table names, columns, and rules are confirmed.
 
+## Readiness and remaining owner actions
+
+This status is based on files currently in the repository. It does not mean the scripts have passed a combined database run.
+
+| Owner | Current files/status | Remaining action |
+| --- | --- | --- |
+| **Member 1 – Shenal** | Only the Member 6 MySQL port draft is in the database folder. | Review/replace it with approved MySQL SQL, confirm its columns with Members 3 and 4, and make the app use the agreed database. |
+| **Member 2 – Pavindu** | Client/organization DDL, sample data and test-account files are present. | Confirm the `client.full_name` compatibility column and verify the module after the shared schema is loaded. |
+| **Member 3 – Chandimal** | Catalogue schema/data and application files are present. | Re-run module checks after Member 1's freelancer schema is approved and loaded. |
+| **Member 4 – Umal** | Project/assignment SQL and application files are present. | Verify the required Member 1/2/3 columns, then run the project flow against the combined database. |
+| **Member 5 – Chamath** | Payment/review SQL, app, docs and evidence are present; the integration schema includes a staging correction. | Review that correction, confirm the payment/review rules with the group, then test against Member 4's final assignment table. |
+| **Member 6 – Sanuth** | Admin and reporting SQL are drafts. | Align them to the approved combined schema, run them, and capture real test evidence. |
+| **Group** | No successful combined database run is recorded here. | Load modules in order on a disposable database, resolve conflicts with the owners, and capture integration evidence. |
+
 ## Test scripts
 
 Constraint and behavior tests may intentionally cause errors or change rows. Run them on a disposable test database, not during the initial table load or on the only copy of the group database. Member 4's `06_tests.sql` changes data; his `07_assignment_guard_test.sql` is intended to run after the Member 4 sample data.
