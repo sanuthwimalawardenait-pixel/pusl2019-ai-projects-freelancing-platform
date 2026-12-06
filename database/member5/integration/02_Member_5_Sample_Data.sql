@@ -22,6 +22,14 @@
 -- payment_progress_status back to 'Unpaid' on every assignment before it recalculates it.
 -- Only run it when it is OK to reset that data. Run the WHOLE file in one go (temporary table).
 
+-- ************************************************************************************************
+-- !!! WARNING - SHARED GROUP DATABASE !!!
+-- This file DELETES ALL ROWS in Payment and Review and sets payment_progress_status back to
+-- 'Unpaid' on EVERY assignment before recalculating it. Any payment or review typed in by another
+-- member is lost. BEFORE running it on the group database: tell the whole group, get a yes,
+-- and take a backup (phpMyAdmin > Export) of the Payment, Review and Project_Assignment tables.
+-- ************************************************************************************************
+
 -- If the group database has a different name, change this USE line.
 USE ai_freelance_platform;
 

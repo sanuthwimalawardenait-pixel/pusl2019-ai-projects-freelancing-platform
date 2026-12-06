@@ -58,7 +58,7 @@ SELECT fn_freelancer_average_rating((SELECT MAX(freelancer_id) + 1000 FROM Proje
 -- B4. Foreign keys exist. Expected: 2 rows (fk_payment_assignment, fk_review_assignment)
 SELECT TABLE_NAME, CONSTRAINT_NAME, REFERENCED_TABLE_NAME
 FROM information_schema.KEY_COLUMN_USAGE
-WHERE TABLE_SCHEMA = DATABASE()
+WHERE TABLE_SCHEMA = 'ai_freelance_platform'   -- named, not DATABASE(): phpMyAdmin switches to information_schema
   AND CONSTRAINT_NAME IN ('fk_payment_assignment', 'fk_review_assignment');
 
 -- B5. Sample sizes. Expected: payment_rows >= 10, review_rows >= 10, refunded_rows >= 1
@@ -80,7 +80,7 @@ SELECT (SELECT COUNT(*) FROM Payment) AS payment_rows, (SELECT COUNT(*) FROM Rev
 -- SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Cancelled');
 -- INSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Client', 4, 'Test');
 
--- [TEST C4] Review for an assignment ID that does not exist. Expected: rejected
+-- [TEST C4] Review for an assignment ID that does not exist. Expected: 'Review rejected: assignment not found'
 -- SET @a = (SELECT MAX(assignment_id) + 1000 FROM Project_Assignment);
 -- INSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Client', 4, 'Test');
 
@@ -113,6 +113,14 @@ SELECT (SELECT COUNT(*) FROM Payment) AS payment_rows, (SELECT COUNT(*) FROM Rev
 -- SELECT assignment_id, payment_progress_status FROM Project_Assignment WHERE assignment_id = @a;
 -- ROLLBACK;
 
+-- [TEST D1b] Deleting a Completed payment recalculates payment_progress_status. Expected: Paid before, Partially Paid after the delete, then rolled back
+-- START TRANSACTION;
+-- SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed');
+-- SELECT assignment_id, payment_progress_status AS status_before FROM Project_Assignment WHERE assignment_id = @a;
+-- DELETE FROM Payment WHERE assignment_id = @a AND payment_status = 'Completed' ORDER BY payment_id DESC LIMIT 1;
+-- SELECT assignment_id, payment_progress_status AS status_after FROM Project_Assignment WHERE assignment_id = @a;
+-- ROLLBACK;
+
 -- [TEST D2] Pending payment is not counted. Expected: accepted, status unchanged
 -- START TRANSACTION;
 -- SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Active');
@@ -128,4 +136,5 @@ SELECT (SELECT COUNT(*) FROM Payment) AS payment_rows, (SELECT COUNT(*) FROM Rev
 -- INSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Freelancer', 5, 'Clear instructions');
 -- SELECT review_id, assignment_id, reviewer_type, rating FROM Review WHERE assignment_id = @a;
 -- ROLLBACK;
+
 -- END OF FILE 03

@@ -882,7 +882,7 @@ USE ai_freelance_platform;  -- keep the database selected for the next file
 -- Both foreign keys (Payment -> Project_Assignment and Review -> Project_Assignment) are
 -- defined ONCE, inside the CREATE TABLE statements below. They are not added anywhere else.
 --
--- WORKING ASSUMPTIONS (not yet agreed with the group - they are written in the report):
+-- RULES (A1 and A3 agreed by the group on 6 Dec 2026; the others are written in the report):
 --   A1. Platform fee is 10% (fn_calculate_platform_fee).
 --   A2. Only Completed payments count toward the paid total.
 --   A3. Overpayment rule: a Completed payment that would push the Completed total above
@@ -936,7 +936,7 @@ CREATE TABLE IF NOT EXISTS Review (
 ) ENGINE=InnoDB;
 
 -- ============================================================
--- 3. UDF 1: platform fee (10% working assumption)
+-- 3. UDF 1: platform fee (10%, agreed by the group)
 -- ============================================================
 DELIMITER //
 CREATE FUNCTION fn_calculate_platform_fee(
@@ -1062,7 +1062,7 @@ END //
 DELIMITER ;
 
 -- ============================================================
--- 6. Triggers: reject overpayments (assumption A3)
+-- 6. Triggers: reject overpayments (rule A3, agreed by the group)
 -- ============================================================
 DELIMITER //
 CREATE TRIGGER trg_prevent_overpayment_insert
@@ -1113,7 +1113,7 @@ END //
 DELIMITER ;
 
 -- ============================================================
--- 7. Trigger: reviews only for Completed assignments (assumption A4)
+-- 7. Trigger: reviews only for Completed assignments (rule A4)
 -- ============================================================
 DELIMITER //
 CREATE TRIGGER trg_review_only_completed
@@ -1125,7 +1125,10 @@ BEGIN
     SELECT assignment_status INTO v_status
     FROM Project_Assignment WHERE assignment_id = NEW.assignment_id;
 
-    IF v_status IS NULL OR v_status <> 'Completed' THEN
+    IF v_status IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Review rejected: assignment not found';
+    ELSEIF v_status <> 'Completed' THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Review rejected: the assignment must be Completed before it can be reviewed';
     END IF;
@@ -1173,6 +1176,14 @@ USE ai_freelance_platform;  -- keep the database selected for the next file
 -- WARNING: this file first DELETES all rows in Payment and Review (demo data only) and sets
 -- payment_progress_status back to 'Unpaid' on every assignment before it recalculates it.
 -- Only run it when it is OK to reset that data. Run the WHOLE file in one go (temporary table).
+
+-- ************************************************************************************************
+-- !!! WARNING - SHARED GROUP DATABASE !!!
+-- This file DELETES ALL ROWS in Payment and Review and sets payment_progress_status back to
+-- 'Unpaid' on EVERY assignment before recalculating it. Any payment or review typed in by another
+-- member is lost. BEFORE running it on the group database: tell the whole group, get a yes,
+-- and take a backup (phpMyAdmin > Export) of the Payment, Review and Project_Assignment tables.
+-- ************************************************************************************************
 
 -- If the group database has a different name, change this USE line.
 USE ai_freelance_platform;
