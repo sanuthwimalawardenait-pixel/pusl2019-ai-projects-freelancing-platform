@@ -49,19 +49,17 @@ All 12 of your constraint tests are rejected as expected on the combined databas
 
 ## Member 4: Projects and Proposals
 
-Your app works at `/projects/` (demo user switch, my projects, browse, my assignments). `07_assignment_guard_test.sql` passes.
+Your app works at `/projects/` (demo user switch, my projects, browse, my assignments). On the shared database, `06_tests.sql` and `07_assignment_guard_test.sql` both give the results you expect.
 
-- [ ] `06_tests.sql` only works on your mock database:
-  - It expects freelancer 6 to be Suspended. In the shared data freelancer 6 is Active.
-  - It hard-codes proposal 27. In the shared data, 27 is a different proposal.
-
-  On the shared database the assignment test fails as a result. Apply [`patches/member4_tests_without_fixed_ids.patch`](patches/member4_tests_without_fixed_ids.patch): it suspends freelancer 6 inside a transaction and rolls it back, and it looks the proposal ID up instead of fixing it. With the patch, every result matches what you expect.
+Done by Member 6 as integration edits on 7 Dec. Please review both, and tell Member 6 if you want any of it changed:
+- [ ] **`06_tests.sql`**. The test fix is applied, with a note at the top of the file. It used to expect freelancer 6 to be Suspended and hard-coded proposal 27; it now suspends freelancer 6 inside a rolled-back transaction and looks the proposal ID up.
+- [ ] **3 more Completed assignments: 1, 2 and 10.** They are in [`database/integration_drafts/03_member4_more_completed_assignments.sql`](../../../database/integration_drafts/03_member4_more_completed_assignments.sql), and `full_install.sql` runs it straight after your sample data. Their projects (2, 3 and 15) are now Completed, and their dates moved to 15 Nov – 5 Dec. This gives Member 5 the 10 reviews the brief needs. Your own `05_sample_data.sql` is unchanged. If you agree, you can move the change into your own file and delete the draft.
 - [ ] `06_tests.sql` keeps the test rows it creates. Run it on a copy, not on the shared database everyone uses.
-- [ ] **Group decision, needed by Member 5:** reviews are only allowed on Completed assignments, and the shared data has only 2 (3 and 9). That gives 4 reviews, but the brief needs 10+. Please mark at least 3 more sample assignments Completed in `05_sample_data.sql` after the group agrees. Then tell Members 5 and 6, because their sample data and dashboard numbers change too.
+- [ ] Still yours (see "Everyone"): screenshots from the shared database, your commits, and your part of the presentation.
 
 ## Member 5: Payments and Reviews
 
-Your test file was run on the combined database. Every check passes except the review count (B5: 4 reviews, 10 needed; see Member 4 above). Your pages work at `/payments/`.
+Your test file was run on the combined database, and every check passes. Review rows went from 4 to 10, because Member 4's draft adds 3 Completed assignments. Your pages work at `/payments/`.
 
 - [ ] Apply [`patches/member5_links_and_review_message.patch`](patches/member5_links_and_review_message.patch). It does two things:
   1. It builds links, the fee lookup (`/api/fee`) and the role-switch redirect with `url_for()`, so they work under `/payments/`.

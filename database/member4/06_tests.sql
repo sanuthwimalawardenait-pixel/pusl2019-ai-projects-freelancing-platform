@@ -1,4 +1,7 @@
 USE ai_freelance_platform;
+-- Integration edit by Member 6 (7 Dec 2026, drafted with AI assistance, Claude): the suspended-freelancer
+-- test now suspends freelancer 6 inside a rolled-back transaction, and the assignment test looks up its
+-- proposal ID instead of using 27, so the file also works on the shared database. Member 4 to review.
 
 CALL sp_create_project(1, 'Test valid project', 'Valid desc', 1000.00, DATE_ADD(CURDATE(), INTERVAL 30 DAY), @new_id);
 SELECT @new_id;
@@ -14,8 +17,13 @@ VALUES (1, 3, NULL, 'Intermediate'), (1, NULL, 3, 'Intermediate');
 
 SELECT * FROM Project_Requirement WHERE project_id = 1;
 
+-- Suspended freelancer is blocked. The shared data has no suspended freelancer, so
+-- suspend freelancer 6 inside a transaction and roll back afterwards.
+START TRANSACTION;
+UPDATE freelancer SET account_status = 'Suspended' WHERE freelancer_id = 6;
 INSERT INTO Proposal (project_id, freelancer_id, cover_letter, proposed_amount, estimated_days)
 VALUES (5, 6, 'X', 100, 10);
+ROLLBACK;
 
 INSERT INTO Proposal (project_id, freelancer_id, cover_letter, proposed_amount, estimated_days)
 VALUES (5, 2, 'Fine', 2000.00, 30);
@@ -23,11 +31,12 @@ VALUES (5, 2, 'Fine', 2000.00, 30);
 INSERT INTO Proposal (project_id, freelancer_id, cover_letter, proposed_amount, estimated_days)
 VALUES (5, 2, 'Dup', 2000.00, 30);
 
-SELECT proposal_id FROM Proposal WHERE project_id = 5 AND freelancer_id = 2;
+SELECT proposal_id INTO @p FROM Proposal WHERE project_id = 5 AND freelancer_id = 2;
+SELECT @p AS proposal_id;
 
 INSERT INTO Project_Assignment
   (project_id, freelancer_id, proposal_id, agreed_amount, start_date, end_date)
-VALUES (5, 2, 27, 2000.00, '2027-01-01', '2027-02-15');
+VALUES (5, 2, @p, 2000.00, '2027-01-01', '2027-02-15');
 
 SELECT status FROM Project WHERE project_id = 5;
 
