@@ -1,0 +1,7 @@
++------------+-----------------------+-----------------------+--------------+
+| TABLE_NAME | CONSTRAINT_NAME       | REFERENCED_TABLE_NAME | check_result |
++------------+-----------------------+-----------------------+--------------+
+| Payment    | fk_payment_assignment | Project_Assignment    | OK           |
+| Review     | fk_review_assignment  | Project_Assignment    | OK           |
++------------+-----------------------+-----------------------+--------------+
+

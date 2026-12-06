@@ -1,0 +1,8 @@
+-- TEST A2: Reviews on non-Completed assignments (must be 0 rows)
+-- SQL run:
+SELECT r.review_id, r.assignment_id, pa.assignment_status
+FROM Review r
+JOIN Project_Assignment pa ON pa.assignment_id = r.assignment_id
+WHERE pa.assignment_status <> 'Completed';
+
+-- RESULT:

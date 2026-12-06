@@ -1,0 +1,32 @@
+*************************** 1. row ***************************
+       Table: Payment
+Create Table: CREATE TABLE `Payment` (
+  `payment_id` int(11) NOT NULL AUTO_INCREMENT,
+  `assignment_id` int(11) NOT NULL,
+  `amount_paid` decimal(12,2) NOT NULL,
+  `payment_date` date NOT NULL DEFAULT curdate(),
+  `payment_status` varchar(20) NOT NULL DEFAULT 'Pending',
+  `payment_method` varchar(30) DEFAULT NULL,
+  `reference_no` varchar(60) DEFAULT NULL,
+  PRIMARY KEY (`payment_id`),
+  KEY `fk_payment_assignment` (`assignment_id`),
+  CONSTRAINT `fk_payment_assignment` FOREIGN KEY (`assignment_id`) REFERENCES `Project_Assignment` (`assignment_id`),
+  CONSTRAINT `chk_payment_amount` CHECK (`amount_paid` > 0),
+  CONSTRAINT `chk_payment_status` CHECK (`payment_status` in ('Pending','Completed','Failed','Refunded'))
+) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+*************************** 1. row ***************************
+       Table: Review
+Create Table: CREATE TABLE `Review` (
+  `review_id` int(11) NOT NULL AUTO_INCREMENT,
+  `assignment_id` int(11) NOT NULL,
+  `reviewer_type` varchar(20) NOT NULL,
+  `rating` int(11) NOT NULL,
+  `comment_text` text DEFAULT NULL,
+  `review_date` date NOT NULL DEFAULT curdate(),
+  PRIMARY KEY (`review_id`),
+  UNIQUE KEY `uq_assignment_reviewer` (`assignment_id`,`reviewer_type`),
+  CONSTRAINT `fk_review_assignment` FOREIGN KEY (`assignment_id`) REFERENCES `Project_Assignment` (`assignment_id`),
+  CONSTRAINT `chk_review_rating` CHECK (`rating` between 1 and 5),
+  CONSTRAINT `chk_reviewer_type` CHECK (`reviewer_type` in ('Client','Freelancer'))
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+

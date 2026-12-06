@@ -1,0 +1,12 @@
+-- TEST B2: Fee UDF with 1,000.00
+-- SQL run:
+SELECT 1000.00 AS payment_amount,
+       fn_calculate_platform_fee(1000.00) AS platform_fee,
+       1000.00 - fn_calculate_platform_fee(1000.00) AS freelancer_receives;
+
+-- RESULT:
++----------------+--------------+---------------------+
+| payment_amount | platform_fee | freelancer_receives |
++----------------+--------------+---------------------+
+|        1000.00 |       100.00 |              900.00 |
++----------------+--------------+---------------------+

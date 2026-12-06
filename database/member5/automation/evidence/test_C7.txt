@@ -1,0 +1,11 @@
+-- TEST C7: Negative payment rejected
+-- SQL run:
+SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Active');
+INSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, -500.00, 'Pending');
+
+-- RESULT:
+--------------
+INSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, -500.00, 'Pending')
+--------------
+
+ERROR 4025 (23000) at line 3: CONSTRAINT `chk_payment_amount` failed for `m5_verify_test`.`Payment`

@@ -1,0 +1,9 @@
+-- TEST A1: Completed payments above agreed amount (must be 0 rows)
+-- SQL run:
+SELECT pa.assignment_id, pa.agreed_amount, SUM(p.amount_paid) AS completed_total
+FROM Project_Assignment pa
+JOIN Payment p ON p.assignment_id = pa.assignment_id AND p.payment_status = 'Completed'
+GROUP BY pa.assignment_id, pa.agreed_amount
+HAVING SUM(p.amount_paid) > pa.agreed_amount;
+
+-- RESULT:

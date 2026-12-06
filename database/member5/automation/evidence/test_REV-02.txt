@@ -1,0 +1,10 @@
+-- TEST REV-02: Rating 0 rejected
+-- SQL run:
+INSERT INTO Review (assignment_id, reviewer_type, rating) VALUES ((SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed'), 'Freelancer', 0);
+
+-- RESULT:
+--------------
+INSERT INTO Review (assignment_id, reviewer_type, rating) VALUES ((SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed'), 'Freelancer', 0)
+--------------
+
+ERROR 4025 (23000) at line 2: CONSTRAINT `chk_review_rating` failed for `m5_verify_test`.`Review`

@@ -1,0 +1,10 @@
+-- TEST B3b: Rating UDF, unknown freelancer
+-- SQL run:
+SELECT fn_freelancer_average_rating((SELECT MAX(freelancer_id) + 1000 FROM Project_Assignment)) AS unknown_freelancer_rating;
+
+-- RESULT:
++---------------------------+
+| unknown_freelancer_rating |
++---------------------------+
+|                      0.00 |
++---------------------------+

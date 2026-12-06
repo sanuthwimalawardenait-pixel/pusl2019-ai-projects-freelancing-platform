@@ -1,0 +1,10 @@
+-- TEST PAY-06: Default payment status is Pending
+-- SQL run:
+START TRANSACTION; SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Active'); INSERT INTO Payment (assignment_id, amount_paid) VALUES (@a, 1.00); SELECT payment_status FROM Payment WHERE payment_id = LAST_INSERT_ID(); ROLLBACK;
+
+-- RESULT:
++----------------+
+| payment_status |
++----------------+
+| Pending        |
++----------------+

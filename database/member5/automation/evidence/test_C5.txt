@@ -1,0 +1,11 @@
+-- TEST C5: Duplicate Client review rejected
+-- SQL run:
+SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed');
+INSERT INTO Review (assignment_id, reviewer_type, rating) VALUES (@a, 'Client', 5);
+
+-- RESULT:
+--------------
+INSERT INTO Review (assignment_id, reviewer_type, rating) VALUES (@a, 'Client', 5)
+--------------
+
+ERROR 1062 (23000) at line 3: Duplicate entry '3-Client' for key 'uq_assignment_reviewer'

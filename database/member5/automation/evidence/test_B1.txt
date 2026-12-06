@@ -1,0 +1,28 @@
+-- TEST B1: Payment progress per assignment
+-- SQL run:
+SELECT pa.assignment_id, pa.assignment_status, pa.agreed_amount,
+       COALESCE(SUM(CASE WHEN p.payment_status = 'Completed' THEN p.amount_paid END), 0) AS total_paid,
+       pa.payment_progress_status
+FROM Project_Assignment pa
+LEFT JOIN Payment p ON p.assignment_id = pa.assignment_id
+GROUP BY pa.assignment_id, pa.assignment_status, pa.agreed_amount, pa.payment_progress_status
+ORDER BY pa.assignment_id;
+
+-- RESULT:
++---------------+-------------------+---------------+------------+-------------------------+
+| assignment_id | assignment_status | agreed_amount | total_paid | payment_progress_status |
++---------------+-------------------+---------------+------------+-------------------------+
+|             1 | Active            |       4100.00 |    1230.00 | Partially Paid          |
+|             2 | Active            |       3700.00 |    1110.00 | Partially Paid          |
+|             3 | Completed         |       1700.00 |    1700.00 | Paid                    |
+|             4 | Active            |       5400.00 |    1620.00 | Partially Paid          |
+|             5 | Cancelled         |       4600.00 |       0.00 | Unpaid                  |
+|             6 | Active            |       2800.00 |     840.00 | Partially Paid          |
+|             7 | Active            |       5000.00 |    1500.00 | Partially Paid          |
+|             8 | Active            |       3200.00 |     960.00 | Partially Paid          |
+|             9 | Completed         |       4300.00 |    4300.00 | Paid                    |
+|            10 | Active            |       3800.00 |    1140.00 | Partially Paid          |
+|            11 | Completed         |       2500.00 |    2500.00 | Paid                    |
+|            12 | Completed         |       3600.00 |    3600.00 | Paid                    |
+|            13 | Completed         |       1900.00 |    1900.00 | Paid                    |
++---------------+-------------------+---------------+------------+-------------------------+

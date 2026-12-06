@@ -1,0 +1,20 @@
+-- TEST D1b: Delete recalculates payment status
+-- SQL run:
+START TRANSACTION;
+SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed');
+SELECT assignment_id, payment_progress_status AS status_before FROM Project_Assignment WHERE assignment_id = @a;
+DELETE FROM Payment WHERE assignment_id = @a AND payment_status = 'Completed' ORDER BY payment_id DESC LIMIT 1;
+SELECT assignment_id, payment_progress_status AS status_after FROM Project_Assignment WHERE assignment_id = @a;
+ROLLBACK;
+
+-- RESULT:
++---------------+---------------+
+| assignment_id | status_before |
++---------------+---------------+
+|             3 | Paid          |
++---------------+---------------+
++---------------+----------------+
+| assignment_id | status_after   |
++---------------+----------------+
+|             3 | Partially Paid |
++---------------+----------------+

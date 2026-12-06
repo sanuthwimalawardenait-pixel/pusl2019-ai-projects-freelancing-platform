@@ -1,0 +1,10 @@
+-- TEST REV-04: Reviewer type 'Admin' rejected
+-- SQL run:
+INSERT INTO Review (assignment_id, reviewer_type, rating) VALUES ((SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed'), 'Admin', 4);
+
+-- RESULT:
+--------------
+INSERT INTO Review (assignment_id, reviewer_type, rating) VALUES ((SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed'), 'Admin', 4)
+--------------
+
+ERROR 4025 (23000) at line 2: CONSTRAINT `chk_reviewer_type` failed for `m5_verify_test`.`Review`

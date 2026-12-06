@@ -1,0 +1,12 @@
+-- TEST B3: Rating UDF = plain average
+-- SQL run:
+SET @f = (SELECT freelancer_id FROM Project_Assignment WHERE assignment_status = 'Completed' ORDER BY assignment_id LIMIT 1);
+SELECT @f AS freelancer_id, fn_freelancer_average_rating(@f) AS udf_result,
+       (SELECT ROUND(AVG(r.rating), 2) FROM Review r JOIN Project_Assignment pa ON pa.assignment_id = r.assignment_id WHERE pa.freelancer_id = @f AND r.reviewer_type = 'Client') AS plain_average;
+
+-- RESULT:
++---------------+------------+---------------+
+| freelancer_id | udf_result | plain_average |
++---------------+------------+---------------+
+|             3 |       4.00 |          4.00 |
++---------------+------------+---------------+

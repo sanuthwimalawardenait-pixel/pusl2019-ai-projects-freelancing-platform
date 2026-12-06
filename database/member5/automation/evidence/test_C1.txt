@@ -1,0 +1,11 @@
+-- TEST C1: Overpayment rejected
+-- SQL run:
+SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed');
+INSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, 1000.00, 'Completed');
+
+-- RESULT:
+--------------
+INSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, 1000.00, 'Completed')
+--------------
+
+ERROR 1644 (45000) at line 3: Overpayment rejected: completed payments would exceed the agreed amount

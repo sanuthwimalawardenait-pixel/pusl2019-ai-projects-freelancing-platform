@@ -1,0 +1,11 @@
+-- TEST C8: Invalid payment status rejected
+-- SQL run:
+SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Active');
+INSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, 100.00, 'Processing');
+
+-- RESULT:
+--------------
+INSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, 100.00, 'Processing')
+--------------
+
+ERROR 4025 (23000) at line 3: CONSTRAINT `chk_payment_status` failed for `m5_verify_test`.`Payment`

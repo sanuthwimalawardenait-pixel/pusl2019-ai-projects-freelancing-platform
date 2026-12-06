@@ -1,0 +1,10 @@
+-- TEST UDF-04: Fee UDF with 0.00
+-- SQL run:
+SELECT fn_calculate_platform_fee(0.00);
+
+-- RESULT:
++---------------------------------+
+| fn_calculate_platform_fee(0.00) |
++---------------------------------+
+|                            0.00 |
++---------------------------------+

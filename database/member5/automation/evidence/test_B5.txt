@@ -1,0 +1,11 @@
+-- TEST B5: Sample sizes (10+ / 10+ / 1+)
+-- SQL run:
+SELECT (SELECT COUNT(*) FROM Payment) AS payment_rows, (SELECT COUNT(*) FROM Review) AS review_rows,
+       (SELECT COUNT(*) FROM Payment WHERE payment_status = 'Refunded') AS refunded_rows;
+
+-- RESULT:
++--------------+-------------+---------------+
+| payment_rows | review_rows | refunded_rows |
++--------------+-------------+---------------+
+|           32 |          10 |             1 |
++--------------+-------------+---------------+

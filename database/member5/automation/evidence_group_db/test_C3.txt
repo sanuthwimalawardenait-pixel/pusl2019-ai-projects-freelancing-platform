@@ -1,0 +1,11 @@
+-- TEST C3: Review on Cancelled assignment rejected
+-- SQL run:
+SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Cancelled');
+INSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Client', 4, 'Test');
+
+-- RESULT:
+--------------
+INSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Client', 4, 'Test')
+--------------
+
+ERROR 1644 (45000) at line 3: Review rejected: the assignment must be Completed before it can be reviewed

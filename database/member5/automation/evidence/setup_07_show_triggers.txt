@@ -1,0 +1,11 @@
++----------------------------------------+--------+--------+----------+
+| TRIGGER_NAME                           | event  | timing | on_table |
++----------------------------------------+--------+--------+----------+
+| trg_prevent_overpayment_insert         | INSERT | BEFORE | Payment  |
+| trg_prevent_overpayment_update         | UPDATE | BEFORE | Payment  |
+| trg_update_payment_status              | INSERT | AFTER  | Payment  |
+| trg_update_payment_status_after_delete | DELETE | AFTER  | Payment  |
+| trg_update_payment_status_after_update | UPDATE | AFTER  | Payment  |
+| trg_review_only_completed              | INSERT | BEFORE | Review   |
++----------------------------------------+--------+--------+----------+
+

@@ -1,0 +1,238 @@
+{
+  "run_at": "2026-12-06T21:29:08",
+  "scope": "GROUP database",
+  "server": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "test_database": "ai_freelance_platform",
+  "all_passed": true,
+  "rows_unchanged_by_tests": true,
+  "setup": [
+    {
+      "step": "prerequisites",
+      "assignment_status_counts": {
+        "Active": 4,
+        "Cancelled": 1,
+        "Completed": 5
+      }
+    },
+    {
+      "step": "backup",
+      "file": "/home/claude/pusl2019-ai-projects-freelancing-platform/database/member5/automation/backups/backup_ai_freelance_platform_20261206_212908.sql"
+    },
+    {
+      "step": "sample_data_02",
+      "group_agreed": "Group leader: sample data file fine on a fresh install; Umal (Member 4) added and agreed 07_review_test_data.sql"
+    }
+  ],
+  "results": [
+    {
+      "id": "TRG-01",
+      "title": "All 6 triggers exist",
+      "passed": true,
+      "observed": "6 triggers: trg_prevent_overpayment_insert, trg_prevent_overpayment_update, trg_update_payment_status, trg_update_payment_status_after_delete, trg_update_payment_status_after_update, trg_review_only_completed",
+      "output": "+----------------------------------------+--------+--------+----------+\n| TRIGGER_NAME                           | event  | timing | on_table |\n+----------------------------------------+--------+--------+----------+\n| trg_prevent_overpayment_insert         | INSERT | BEFORE | Payment  |\n| trg_prevent_overpayment_update         | UPDATE | BEFORE | Payment  |\n| trg_update_payment_status              | INSERT | AFTER  | Payment  |\n| trg_update_payment_status_after_delete | DELETE | AFTER  | Payment  |\n| trg_update_payment_status_after_update | UPDATE | AFTER  | Payment  |\n| trg_review_only_completed              | INSERT | BEFORE | Review   |\n+----------------------------------------+--------+--------+----------+"
+    },
+    {
+      "id": "A1",
+      "title": "Completed payments above agreed amount (must be 0 rows)",
+      "passed": true,
+      "observed": "0 rows returned",
+      "output": ""
+    },
+    {
+      "id": "A2",
+      "title": "Reviews on non-Completed assignments (must be 0 rows)",
+      "passed": true,
+      "observed": "0 rows returned",
+      "output": ""
+    },
+    {
+      "id": "B1",
+      "title": "Payment progress per assignment",
+      "passed": true,
+      "observed": "10 assignments checked; Completed=Paid, Active=Partially Paid, Cancelled=Unpaid",
+      "output": "+---------------+-------------------+---------------+------------+-------------------------+\n| assignment_id | assignment_status | agreed_amount | total_paid | payment_progress_status |\n+---------------+-------------------+---------------+------------+-------------------------+\n|             1 | Completed         |       4100.00 |    4100.00 | Paid                    |\n|             2 | Active            |       3700.00 |    1110.00 | Partially Paid          |\n|             3 | Completed         |       1700.00 |    1700.00 | Paid                    |\n|             4 | Completed         |       5400.00 |    5400.00 | Paid                    |\n|             5 | Cancelled         |       4600.00 |       0.00 | Unpaid                  |\n|             6 | Active            |       2800.00 |     840.00 | Partially Paid          |\n|             7 | Completed         |       5000.00 |    5000.00 | Paid                    |\n|             8 | Active            |       3200.00 |     960.00 | Partially Paid          |\n|             9 | Completed         |       4300.00 |    4300.00 | Paid                    |\n|            10 | Active            |       3800.00 |    1140.00 | Partially Paid          |\n+---------------+-------------------+---------------+------------+-------------------------+"
+    },
+    {
+      "id": "B2",
+      "title": "Fee UDF with 1,000.00",
+      "passed": true,
+      "observed": "platform_fee 100.00, freelancer_receives 900.00",
+      "output": "+----------------+--------------+---------------------+\n| payment_amount | platform_fee | freelancer_receives |\n+----------------+--------------+---------------------+\n|        1000.00 |       100.00 |              900.00 |\n+----------------+--------------+---------------------+"
+    },
+    {
+      "id": "B3",
+      "title": "Rating UDF = plain average",
+      "passed": true,
+      "observed": "freelancer 1: udf_result 3.00 = plain_average 3.00",
+      "output": "+---------------+------------+---------------+\n| freelancer_id | udf_result | plain_average |\n+---------------+------------+---------------+\n|             1 |       3.00 |          3.00 |\n+---------------+------------+---------------+"
+    },
+    {
+      "id": "B3b",
+      "title": "Rating UDF, unknown freelancer",
+      "passed": true,
+      "observed": "unknown freelancer rating = 0.00",
+      "output": "+---------------------------+\n| unknown_freelancer_rating |\n+---------------------------+\n|                      0.00 |\n+---------------------------+"
+    },
+    {
+      "id": "B4",
+      "title": "Foreign keys exist",
+      "passed": true,
+      "observed": "2 rows: fk_payment_assignment, fk_review_assignment",
+      "output": "+------------+-----------------------+-----------------------+\n| TABLE_NAME | CONSTRAINT_NAME       | REFERENCED_TABLE_NAME |\n+------------+-----------------------+-----------------------+\n| Payment    | fk_payment_assignment | Project_Assignment    |\n| Review     | fk_review_assignment  | Project_Assignment    |\n+------------+-----------------------+-----------------------+"
+    },
+    {
+      "id": "B5",
+      "title": "Sample sizes (10+ / 10+ / 1+)",
+      "passed": true,
+      "observed": "payment_rows 26, review_rows 10, refunded_rows 1",
+      "output": "+--------------+-------------+---------------+\n| payment_rows | review_rows | refunded_rows |\n+--------------+-------------+---------------+\n|           26 |          10 |             1 |\n+--------------+-------------+---------------+"
+    },
+    {
+      "id": "C1",
+      "title": "Overpayment rejected",
+      "passed": true,
+      "observed": "ERROR 1644 (45000) at line 3: Overpayment rejected: completed payments would exceed the agreed amount",
+      "output": "--------------\nINSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, 1000.00, 'Completed')\n--------------\n\nERROR 1644 (45000) at line 3: Overpayment rejected: completed payments would exceed the agreed amount"
+    },
+    {
+      "id": "C2",
+      "title": "Review on Active assignment rejected",
+      "passed": true,
+      "observed": "ERROR 1644 (45000) at line 3: Review rejected: the assignment must be Completed before it can be reviewed",
+      "output": "--------------\nINSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Client', 4, 'Test')\n--------------\n\nERROR 1644 (45000) at line 3: Review rejected: the assignment must be Completed before it can be reviewed"
+    },
+    {
+      "id": "C3",
+      "title": "Review on Cancelled assignment rejected",
+      "passed": true,
+      "observed": "ERROR 1644 (45000) at line 3: Review rejected: the assignment must be Completed before it can be reviewed",
+      "output": "--------------\nINSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Client', 4, 'Test')\n--------------\n\nERROR 1644 (45000) at line 3: Review rejected: the assignment must be Completed before it can be reviewed"
+    },
+    {
+      "id": "C4",
+      "title": "Review for unknown assignment rejected",
+      "passed": true,
+      "observed": "ERROR 1644 (45000) at line 3: Review rejected: assignment not found",
+      "output": "--------------\nINSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Client', 4, 'Test')\n--------------\n\nERROR 1644 (45000) at line 3: Review rejected: assignment not found"
+    },
+    {
+      "id": "C5",
+      "title": "Duplicate Client review rejected",
+      "passed": true,
+      "observed": "ERROR 1062 (23000) at line 3: Duplicate entry '1-Client' for key 'uq_assignment_reviewer'",
+      "output": "--------------\nINSERT INTO Review (assignment_id, reviewer_type, rating) VALUES (@a, 'Client', 5)\n--------------\n\nERROR 1062 (23000) at line 3: Duplicate entry '1-Client' for key 'uq_assignment_reviewer'"
+    },
+    {
+      "id": "C6",
+      "title": "Rating 6 rejected",
+      "passed": true,
+      "observed": "ERROR 4025 (23000) at line 3: CONSTRAINT `chk_review_rating` failed for `ai_freelance_platform`.`Review`",
+      "output": "--------------\nINSERT INTO Review (assignment_id, reviewer_type, rating) VALUES (@a, 'Freelancer', 6)\n--------------\n\nERROR 4025 (23000) at line 3: CONSTRAINT `chk_review_rating` failed for `ai_freelance_platform`.`Review`"
+    },
+    {
+      "id": "C7",
+      "title": "Negative payment rejected",
+      "passed": true,
+      "observed": "ERROR 4025 (23000) at line 3: CONSTRAINT `chk_payment_amount` failed for `ai_freelance_platform`.`Payment`",
+      "output": "--------------\nINSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, -500.00, 'Pending')\n--------------\n\nERROR 4025 (23000) at line 3: CONSTRAINT `chk_payment_amount` failed for `ai_freelance_platform`.`Payment`"
+    },
+    {
+      "id": "C8",
+      "title": "Invalid payment status rejected",
+      "passed": true,
+      "observed": "ERROR 4025 (23000) at line 3: CONSTRAINT `chk_payment_status` failed for `ai_freelance_platform`.`Payment`",
+      "output": "--------------\nINSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, 100.00, 'Processing')\n--------------\n\nERROR 4025 (23000) at line 3: CONSTRAINT `chk_payment_status` failed for `ai_freelance_platform`.`Payment`"
+    },
+    {
+      "id": "C9",
+      "title": "Fee UDF negative amount rejected",
+      "passed": true,
+      "observed": "ERROR 1644 (45000) at line 2: Amount cannot be negative",
+      "output": "ERROR 1644 (45000) at line 2: Amount cannot be negative"
+    },
+    {
+      "id": "D1",
+      "title": "Valid Completed payment accepted",
+      "passed": true,
+      "observed": "accepted; status Partially Paid; rolled back",
+      "output": "+---------------+-------------------------+\n| assignment_id | payment_progress_status |\n+---------------+-------------------------+\n|             2 | Partially Paid          |\n+---------------+-------------------------+"
+    },
+    {
+      "id": "D1b",
+      "title": "Delete recalculates payment status",
+      "passed": true,
+      "observed": "before delete: Paid, after delete: Partially Paid; rolled back",
+      "output": "+---------------+---------------+\n| assignment_id | status_before |\n+---------------+---------------+\n|             1 | Paid          |\n+---------------+---------------+\n+---------------+----------------+\n| assignment_id | status_after   |\n+---------------+----------------+\n|             1 | Partially Paid |\n+---------------+----------------+"
+    },
+    {
+      "id": "D2",
+      "title": "Pending payment not counted",
+      "passed": true,
+      "observed": "accepted; status Partially Paid; rolled back",
+      "output": "+---------------+-------------------------+\n| assignment_id | payment_progress_status |\n+---------------+-------------------------+\n|             2 | Partially Paid          |\n+---------------+-------------------------+"
+    },
+    {
+      "id": "D3",
+      "title": "Review allowed after completion",
+      "passed": true,
+      "observed": "accepted: review rows Client, Freelancer; rolled back",
+      "output": "+-----------+---------------+---------------+--------+\n| review_id | assignment_id | reviewer_type | rating |\n+-----------+---------------+---------------+--------+\n|        16 |             2 | Client        |      4 |\n|        17 |             2 | Freelancer    |      5 |\n+-----------+---------------+---------------+--------+"
+    },
+    {
+      "id": "PAY-02",
+      "title": "Zero payment amount rejected",
+      "passed": true,
+      "observed": "ERROR 4025 (23000) at line 2: CONSTRAINT `chk_payment_amount` failed for `ai_freelance_platform`.`Payment`",
+      "output": "--------------\nINSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES ((SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Active'), 0, 'Pending')\n--------------\n\nERROR 4025 (23000) at line 2: CONSTRAINT `chk_payment_amount` failed for `ai_freelance_platform`.`Payment`"
+    },
+    {
+      "id": "PAY-06",
+      "title": "Default payment status is Pending",
+      "passed": true,
+      "observed": "default payment_status = Pending; rolled back",
+      "output": "+----------------+\n| payment_status |\n+----------------+\n| Pending        |\n+----------------+"
+    },
+    {
+      "id": "REV-02",
+      "title": "Rating 0 rejected",
+      "passed": true,
+      "observed": "ERROR 4025 (23000) at line 2: CONSTRAINT `chk_review_rating` failed for `ai_freelance_platform`.`Review`",
+      "output": "--------------\nINSERT INTO Review (assignment_id, reviewer_type, rating) VALUES ((SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed'), 'Freelancer', 0)\n--------------\n\nERROR 4025 (23000) at line 2: CONSTRAINT `chk_review_rating` failed for `ai_freelance_platform`.`Review`"
+    },
+    {
+      "id": "REV-04",
+      "title": "Reviewer type 'Admin' rejected",
+      "passed": true,
+      "observed": "ERROR 4025 (23000) at line 2: CONSTRAINT `chk_reviewer_type` failed for `ai_freelance_platform`.`Review`",
+      "output": "--------------\nINSERT INTO Review (assignment_id, reviewer_type, rating) VALUES ((SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed'), 'Admin', 4)\n--------------\n\nERROR 4025 (23000) at line 2: CONSTRAINT `chk_reviewer_type` failed for `ai_freelance_platform`.`Review`"
+    },
+    {
+      "id": "UDF-02",
+      "title": "Fee UDF with 5,000.00",
+      "passed": true,
+      "observed": "result 500.00 (expected 500.00)",
+      "output": "+------------------------------------+\n| fn_calculate_platform_fee(5000.00) |\n+------------------------------------+\n|                             500.00 |\n+------------------------------------+"
+    },
+    {
+      "id": "UDF-03",
+      "title": "Fee UDF with 10,000.00",
+      "passed": true,
+      "observed": "result 1000.00 (expected 1000.00)",
+      "output": "+-------------------------------------+\n| fn_calculate_platform_fee(10000.00) |\n+-------------------------------------+\n|                             1000.00 |\n+-------------------------------------+"
+    },
+    {
+      "id": "UDF-04",
+      "title": "Fee UDF with 0.00",
+      "passed": true,
+      "observed": "result 0.00 (expected 0.00)",
+      "output": "+---------------------------------+\n| fn_calculate_platform_fee(0.00) |\n+---------------------------------+\n|                            0.00 |\n+---------------------------------+"
+    },
+    {
+      "id": "UDF-06",
+      "title": "Rating UDF, a second freelancer with Completed work",
+      "passed": true,
+      "observed": "freelancer 3: udf_result 4.00 = plain_average 4.00",
+      "output": "+---------------+------------+---------------+\n| freelancer_id | udf_result | plain_average |\n+---------------+------------+---------------+\n|             3 |       4.00 |          4.00 |\n+---------------+------------+---------------+"
+    }
+  ]
+}

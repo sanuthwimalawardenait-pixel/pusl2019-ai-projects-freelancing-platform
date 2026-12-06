@@ -1,0 +1,17 @@
+-- TEST D3: Review allowed after completion
+-- SQL run:
+START TRANSACTION;
+SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Active');
+UPDATE Project_Assignment SET assignment_status = 'Completed' WHERE assignment_id = @a;
+INSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Client', 4, 'Good delivery');
+INSERT INTO Review (assignment_id, reviewer_type, rating, comment_text) VALUES (@a, 'Freelancer', 5, 'Clear instructions');
+SELECT review_id, assignment_id, reviewer_type, rating FROM Review WHERE assignment_id = @a;
+ROLLBACK;
+
+-- RESULT:
++-----------+---------------+---------------+--------+
+| review_id | assignment_id | reviewer_type | rating |
++-----------+---------------+---------------+--------+
+|        16 |             2 | Client        |      4 |
+|        17 |             2 | Freelancer    |      5 |
++-----------+---------------+---------------+--------+

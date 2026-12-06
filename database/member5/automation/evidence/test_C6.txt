@@ -1,0 +1,11 @@
+-- TEST C6: Rating 6 rejected
+-- SQL run:
+SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Completed');
+INSERT INTO Review (assignment_id, reviewer_type, rating) VALUES (@a, 'Freelancer', 6);
+
+-- RESULT:
+--------------
+INSERT INTO Review (assignment_id, reviewer_type, rating) VALUES (@a, 'Freelancer', 6)
+--------------
+
+ERROR 4025 (23000) at line 3: CONSTRAINT `chk_review_rating` failed for `m5_verify_test`.`Review`

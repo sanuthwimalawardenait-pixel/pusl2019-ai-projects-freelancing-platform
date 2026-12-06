@@ -1,0 +1,14 @@
+-- TEST D2: Pending payment not counted
+-- SQL run:
+START TRANSACTION;
+SET @a = (SELECT MIN(assignment_id) FROM Project_Assignment WHERE assignment_status = 'Active');
+INSERT INTO Payment (assignment_id, amount_paid, payment_status) VALUES (@a, 1.00, 'Pending');
+SELECT assignment_id, payment_progress_status FROM Project_Assignment WHERE assignment_id = @a;
+ROLLBACK;
+
+-- RESULT:
++---------------+-------------------------+
+| assignment_id | payment_progress_status |
++---------------+-------------------------+
+|             2 | Partially Paid          |
++---------------+-------------------------+

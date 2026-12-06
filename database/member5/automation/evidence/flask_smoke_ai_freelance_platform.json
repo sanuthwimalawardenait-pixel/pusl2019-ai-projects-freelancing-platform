@@ -1,0 +1,77 @@
+{
+  "database": "ai_freelance_platform",
+  "results": [
+    {
+      "id": "PAGE/",
+      "title": "Page / opens without a database error",
+      "passed": true,
+      "observed": "HTTP 200"
+    },
+    {
+      "id": "PAGE/payments",
+      "title": "Page /payments opens without a database error",
+      "passed": true,
+      "observed": "HTTP 200"
+    },
+    {
+      "id": "PAGE/payments/new",
+      "title": "Page /payments/new opens without a database error",
+      "passed": true,
+      "observed": "HTTP 200"
+    },
+    {
+      "id": "PAGE/reviews",
+      "title": "Page /reviews opens without a database error",
+      "passed": true,
+      "observed": "HTTP 200"
+    },
+    {
+      "id": "PAGE/reviews/new",
+      "title": "Page /reviews/new opens without a database error",
+      "passed": true,
+      "observed": "HTTP 200"
+    },
+    {
+      "id": "PAGE/ratings",
+      "title": "Page /ratings opens without a database error",
+      "passed": true,
+      "observed": "HTTP 200"
+    },
+    {
+      "id": "PAGE-FEE",
+      "title": "Payment history has the Platform fee column",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "id": "APP-OVERPAY",
+      "title": "App shows 'Overpayment rejected' (fully paid assignment 1)",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "id": "INT-09",
+      "title": "App shows the database message 'Review rejected' (Active assignment 2)",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "id": "INT-10",
+      "title": "Fee for 1000 comes from the database function",
+      "passed": true,
+      "observed": "{'fee': '100.00'}"
+    },
+    {
+      "id": "INT-11",
+      "title": "Rating page shows values from fn_freelancer_average_rating",
+      "passed": true,
+      "observed": ""
+    },
+    {
+      "id": "INT-08",
+      "title": "Freelancer role cannot record a payment (demo switch only)",
+      "passed": true,
+      "observed": ""
+    }
+  ]
+}

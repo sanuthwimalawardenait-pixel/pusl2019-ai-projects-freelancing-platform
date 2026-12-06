@@ -1,0 +1,10 @@
+-- TEST UDF-06: Rating UDF, a second freelancer with Completed work
+-- SQL run:
+SET @f1 = (SELECT freelancer_id FROM Project_Assignment WHERE assignment_status = 'Completed' ORDER BY assignment_id LIMIT 1); SET @f2 = (SELECT freelancer_id FROM Project_Assignment WHERE assignment_status = 'Completed' AND freelancer_id <> @f1 ORDER BY assignment_id LIMIT 1); SELECT @f2 AS freelancer_id, fn_freelancer_average_rating(@f2) AS udf_result, (SELECT ROUND(AVG(r.rating),2) FROM Review r JOIN Project_Assignment pa ON pa.assignment_id=r.assignment_id WHERE pa.freelancer_id=@f2 AND r.reviewer_type='Client') AS plain_average;
+
+-- RESULT:
++---------------+------------+---------------+
+| freelancer_id | udf_result | plain_average |
++---------------+------------+---------------+
+|             1 |       3.00 |          3.00 |
++---------------+------------+---------------+

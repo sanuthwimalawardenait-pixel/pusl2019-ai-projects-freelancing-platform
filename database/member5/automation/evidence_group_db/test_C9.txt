@@ -1,0 +1,6 @@
+-- TEST C9: Fee UDF negative amount rejected
+-- SQL run:
+SELECT fn_calculate_platform_fee(-1.00);
+
+-- RESULT:
+ERROR 1644 (45000) at line 2: Amount cannot be negative
