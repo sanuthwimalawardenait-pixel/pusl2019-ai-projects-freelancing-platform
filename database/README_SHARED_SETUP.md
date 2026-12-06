@@ -30,7 +30,7 @@ This status is based on files currently in the repository. It does not mean the 
 | **Member 3 – Chandimal** | Catalogue schema/data and application files are present. | Re-run module checks after Member 1's freelancer schema is approved and loaded. |
 | **Member 4 – Umal** | Project/assignment SQL and application files are present. | Verify the required Member 1/2/3 columns, then run the project flow against the combined database. |
 | **Member 5 – Chamath** | Payment/review SQL, app, docs and evidence are present; the integration schema includes a staging correction. | Review that correction, confirm the payment/review rules with the group, then test against Member 4's final assignment table. |
-| **Member 6 – Sanuth** | Admin table, two reporting views, report procedure and Flask screens are prepared in numbered files. | Run them on the approved combined schema, resolve any runtime conflicts, then capture real evidence. |
+| **Member 6 – Sanuth** | Admin/reporting SQL, Flask screens and a technical summary are prepared. | Run them on the approved combined schema, resolve runtime conflicts, then capture real evidence. |
 | **Group** | No successful combined database run is recorded here. | Load modules in order on a disposable database, resolve conflicts with the owners, and capture integration evidence. |
 
 ## Test scripts
