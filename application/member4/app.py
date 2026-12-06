@@ -294,6 +294,39 @@ def requirements_editor(project_id):
                     else:
                         flash(f"Database error: {e.msg}", "error")
 
+        elif action == "edit":
+            # Edit an existing requirement (only if it belongs to this project)
+            req_id = request.form.get("requirement_id")
+            skill_id = request.form.get("skill_id") or None
+            service_id = request.form.get("service_id") or None
+            minimum_level = request.form.get("minimum_level", "").strip() or None
+            notes = request.form.get("notes", "").strip() or None
+            current = db.query(
+                "SELECT skill_id, service_id FROM Project_Requirement "
+                "WHERE requirement_id = %s AND project_id = %s",
+                (req_id, project_id), fetchone=True)
+            if not current:
+                flash("Requirement not found.", "error")
+            elif not skill_id and not service_id:
+                flash("At least one of Skill or Service is required.", "error")
+            elif (skill_id and str(skill_id) != str(current["skill_id"]) and not db.query(
+                    "SELECT 1 FROM ai_skill WHERE skill_id = %s AND is_active = 1",
+                    (skill_id,), fetchone=True)) or (service_id and str(service_id) != str(current["service_id"]) and not db.query(
+                    "SELECT 1 FROM ai_service WHERE service_id = %s AND is_active = 1",
+                    (service_id,), fetchone=True)):
+                # A changed skill/service must be active (an unchanged one is left as it was)
+                flash("That skill or service is no longer available.", "error")
+            else:
+                try:
+                    db.execute("""
+                        UPDATE Project_Requirement
+                        SET skill_id = %s, service_id = %s, minimum_level = %s, notes = %s
+                        WHERE requirement_id = %s AND project_id = %s
+                    """, (skill_id, service_id, minimum_level, notes, req_id, project_id))
+                    flash("Requirement updated.", "success")
+                except mysql.connector.Error as e:
+                    flash(f"Could not update requirement: {e.msg}", "error")
+
         elif action == "delete":
             req_id = request.form.get("requirement_id")
             if req_id:
@@ -324,9 +357,18 @@ def requirements_editor(project_id):
     skills = db.query("SELECT skill_id, skill_name FROM ai_skill WHERE is_active = 1 ORDER BY skill_name", fetchall=True)
     services = db.query("SELECT service_id, service_name FROM ai_service WHERE is_active = 1 ORDER BY service_name", fetchall=True)
 
+    # ?edit=<id> shows the form pre-filled so the requirement can be changed
+    editing = None
+    edit_id = request.args.get("edit")
+    if edit_id:
+        editing = db.query(
+            "SELECT requirement_id, skill_id, service_id, minimum_level, notes "
+            "FROM Project_Requirement WHERE requirement_id = %s AND project_id = %s",
+            (edit_id, project_id), fetchone=True)
+
     return render_template("requirements_editor.html",
                            project=project, requirements=requirements,
-                           skills=skills, services=services)
+                           skills=skills, services=services, editing=editing)
 
 
 # ===========================================================================
