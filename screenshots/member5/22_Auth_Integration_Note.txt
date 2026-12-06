@@ -1,0 +1,12 @@
+Authentication / authorisation note (Member 5 module)
+
+The Client / Freelancer switch in the page header is a DEMO ONLY. It is not a real login.
+Anyone can pick either role, so it must not be described as secure access control.
+
+Still to agree with the member responsible for account access:
+- the real login session (which user is logged in, and whether they are a Client or a Freelancer)
+- ownership checks: only the Client of an assignment may record its payments and write the Client review,
+  and only the assigned Freelancer may write the Freelancer review
+- the session field names the Member 5 pages should read instead of the demo switch
+
+Until that is done, this module is a standalone demo and the role switch stays labelled "Demo role".
