@@ -131,4 +131,4 @@ def ratings():
 @app.template_filter("money")
 def money(v): return f"{Decimal(str(v)):.2f}"
 
-if __name__=="__main__": app.run(debug=True)
+if __name__=="__main__": app.run(debug=True, port=5005)  # distinct port per module so all can run together

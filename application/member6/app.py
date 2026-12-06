@@ -229,6 +229,15 @@ def reports():
                 if cur.with_rows:
                     columns = [item[0] for item in cur.description]
                     results = cur.fetchall()
+        except mysql.connector.Error as error:
+            # SQLSTATE 45000 is a validation SIGNAL raised by sp_generate_report; show its message.
+            if error.sqlstate != "45000":
+                raise
+            flash(error.msg, "error")
+            return render_template(
+                "reports.html", results=[], columns=[], report_type=report_type,
+                start_date=start_text, end_date=end_text, status=status or "",
+            ), 400
         finally:
             cur.close()
             conn.close()
@@ -245,4 +254,4 @@ def database_error(error):
 
 
 if __name__ == "__main__":
-    app.run(debug=os.getenv("FLASK_DEBUG", "0") == "1")
+    app.run(debug=os.getenv("FLASK_DEBUG", "0") == "1", port=5006)  # distinct port per module

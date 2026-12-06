@@ -216,4 +216,4 @@ def post_project():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5002)  # distinct port per module so all can run together

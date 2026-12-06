@@ -39,7 +39,7 @@ LEFT JOIN (
 LEFT JOIN (
     SELECT
         pa.freelancer_id,
-        AVG(r.rating) AS average_client_rating,
+        ROUND(AVG(r.rating), 2) AS average_client_rating,  -- 2 dp, same as Member 5's fn_freelancer_average_rating
         COUNT(r.review_id) AS client_review_count
     FROM Project_Assignment AS pa
     JOIN Review AS r

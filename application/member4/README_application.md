@@ -89,9 +89,9 @@ application/member4/
    SECRET_KEY=any-long-random-text
    ```
    Do not commit `.env`.
-4. Start the app and open http://127.0.0.1:5000
+4. Start the app and open http://127.0.0.1:5004
    ```
-   flask --app app run --debug
+   flask --app app run --debug --port 5004
    ```
 
 ## Quick test walk-through
@@ -109,7 +109,7 @@ Failure cases to try: submit a second proposal as the same freelancer, submit as
 |---|---|
 | "Database problem" page or Access denied | Check `DB_USER`, `DB_PASSWORD` and `DB_NAME` in `.env`, and that MariaDB is running |
 | `flask: command not found` | Activate the virtual environment first |
-| Port 5000 in use | `flask --app app run --debug --port 5001` |
+| Port 5004 in use | `flask --app app run --debug --port 5014` |
 | Empty drop-downs or missing clients | The catalogue and client tables must contain rows (load the sample or stand-in data) |
 
 ## AI use

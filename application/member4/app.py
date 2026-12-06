@@ -879,4 +879,4 @@ def server_error(e):
 # Run (development)
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5004)  # distinct port per module so all can run together

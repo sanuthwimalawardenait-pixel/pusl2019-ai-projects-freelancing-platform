@@ -23,7 +23,7 @@ This folder contains the Flask application for the Payment and Review module. Th
    py app.py
    ```
 
-3. Open http://127.0.0.1:5000.
+3. Open http://127.0.0.1:5005.
 
 Configure the database connection with `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` environment variables. Do not commit passwords or populated environment files.
 

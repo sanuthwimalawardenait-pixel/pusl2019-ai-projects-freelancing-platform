@@ -20,7 +20,7 @@ From this directory, create a virtual environment, install `requirements.txt`, c
 python create_admin.py
 ```
 
-The password is entered interactively and stored as a Werkzeug password hash. It is never printed or written into SQL. Start the app with `flask --app app run`; set `FLASK_DEBUG=1` only for local development.
+The password is entered interactively and stored as a Werkzeug password hash. It is never printed or written into SQL. Start the app with `flask --app app run --port 5006`; set `FLASK_DEBUG=1` only for local development.
 
 ## Scope and status
 
