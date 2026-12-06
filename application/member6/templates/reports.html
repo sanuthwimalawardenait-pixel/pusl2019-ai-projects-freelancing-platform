@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<p class="eyebrow">Decision support</p><h1>Reports</h1>
+<section class="panel"><form method="post" class="filters"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Report<select name="report_type"><option value="PROJECTS" {% if report_type == 'PROJECTS' %}selected{% endif %}>Projects</option><option value="PAYMENTS" {% if report_type == 'PAYMENTS' %}selected{% endif %}>Payments</option><option value="FREELANCERS" {% if report_type == 'FREELANCERS' %}selected{% endif %}>Freelancers</option></select></label>
+<label>Start date<input type="date" name="start_date" value="{{ start_date }}"></label>
+<label>End date<input type="date" name="end_date" value="{{ end_date }}"></label>
+<label>Status (optional)<input type="text" name="status" value="{{ status }}" placeholder="e.g. Completed"></label>
+<button type="submit">Generate report</button></form></section>
+{% if columns %}<section class="panel"><h2>{{ report_type|title }} results ({{ results|length }})</h2><div class="table-wrap"><table><thead><tr>{% for col in columns %}<th>{{ col|replace('_',' ')|title }}</th>{% endfor %}</tr></thead><tbody>{% for row in results %}<tr>{% for col in columns %}<td>{{ row[col] }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Platform Admin{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if session.get('admin_id') %}
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">Platform Admin</a>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Overview</a>
+      <a href="{{ url_for('accounts', kind='freelancers') }}">Freelancers</a>
+      <a href="{{ url_for('accounts', kind='clients') }}">Clients</a>
+      <a href="{{ url_for('projects') }}">Projects</a>
+      <a href="{{ url_for('payments') }}">Payments</a>
+      <a href="{{ url_for('reports') }}">Reports</a>
+    </nav>
+    <span class="admin-name">{{ session.get('admin_name') }}</span>
+    <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link-button">Sign out</button></form>
+  </header>
+  {% endif %}
+  <main class="container">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="notice {{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Administration and reporting · PUSL2019 Coursework C1</footer>
+</body>
+</html>

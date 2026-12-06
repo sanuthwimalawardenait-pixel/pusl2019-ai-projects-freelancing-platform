@@ -1,4 +1,7 @@
-
+-- Member 6 report procedure - MySQL/MariaDB
+-- Prepared by Sanuth (Member 6) as integration support. Run after the views
+-- in 02_reporting_views.sql on the approved integrated test database.
+USE ai_freelance_platform;
 
 DROP PROCEDURE IF EXISTS sp_generate_report;
 
@@ -77,7 +80,7 @@ BEGIN
         END IF;
 
         SELECT
-            freelancer_id, proposal_count, assignment_count,
+            freelancer_id, freelancer_name, proposal_count, assignment_count,
             active_assignment_count, completed_assignment_count,
             total_agreed_amount, average_client_rating,
             client_review_count, latest_assignment_start

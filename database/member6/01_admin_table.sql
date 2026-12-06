@@ -1,7 +1,9 @@
--- MEMBER 6 ADMIN TABLE - MySQL/MariaDB DRAFT DDL
--- Table design finalized against the Member 6 guide.
--- This dialect is provisional until the group resolves the SQL Server/MySQL mismatch.
--- Generate password_hash with PHP password_hash(); never insert a plain-text password.
+-- Member 6 Admin table - MySQL/MariaDB
+-- Prepared by Sanuth (Member 6). The integration team should use this table
+-- after confirming that MySQL/MariaDB is the group's final database engine.
+-- No default credentials or plaintext passwords are stored in this file.
+
+USE ai_freelance_platform;
 
 CREATE TABLE IF NOT EXISTS `admin` (
     admin_id       INT NOT NULL AUTO_INCREMENT,

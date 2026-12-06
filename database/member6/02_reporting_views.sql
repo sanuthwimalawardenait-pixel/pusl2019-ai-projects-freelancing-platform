@@ -1,6 +1,12 @@
+-- Member 6 reporting views - MySQL/MariaDB
+-- Prepared by Sanuth (Member 6) as integration support. Requires the approved
+-- Members 1-5 schema; run only on a disposable integrated test database.
+USE ai_freelance_platform;
+
 CREATE OR REPLACE VIEW vw_freelancer_project_summary AS
 SELECT
     f.freelancer_id,
+    CONCAT(f.first_name, ' ', f.last_name) AS freelancer_name,
     COALESCE(prop.proposal_count, 0) AS proposal_count,
     COALESCE(assigns.assignment_count, 0) AS assignment_count,
     COALESCE(assigns.active_assignment_count, 0) AS active_assignment_count,
@@ -9,7 +15,7 @@ SELECT
     ratings.average_client_rating,
     COALESCE(ratings.client_review_count, 0) AS client_review_count,
     assigns.latest_assignment_start
-FROM Freelancer AS f
+FROM freelancer AS f
 LEFT JOIN (
     SELECT freelancer_id, COUNT(*) AS proposal_count
     FROM Proposal
@@ -63,9 +69,7 @@ SELECT
     END AS outstanding_amount,
     CASE
         WHEN pa.assignment_id IS NULL THEN 'No Assignment'
-        WHEN COALESCE(pay.total_paid, 0.00) <= 0 THEN 'Unpaid'
-        WHEN COALESCE(pay.total_paid, 0.00) < pa.agreed_amount THEN 'Partially Paid'
-        ELSE 'Paid'
+        ELSE pa.payment_progress_status
     END AS payment_progress_status
 FROM Project AS p
 LEFT JOIN Project_Assignment AS pa

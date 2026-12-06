@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}{{ kind|title }}{% endblock %}
+{% block content %}
+<p class="eyebrow">Account monitoring</p><h1>{{ kind|title }}</h1>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Status</th><th>Update status</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row[key] }}</td><td>{{ row.first_name }} {{ row.last_name }}</td><td>{{ row.email }}</td><td><span class="badge">{{ row.account_status }}</span></td><td><form class="inline-form" method="post" action="{{ url_for('update_account_status', kind=kind, record_id=row[key]) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="account_status">{% for value in ['Active','Suspended','Inactive'] %}<option value="{{ value }}" {% if row.account_status == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select><button class="secondary">Save</button></form></td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

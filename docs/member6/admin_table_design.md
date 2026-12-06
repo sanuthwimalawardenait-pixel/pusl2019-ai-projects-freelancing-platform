@@ -2,7 +2,7 @@
 
 ## Design status
 
-The table design follows the Member 6 guide. The SQL file is currently written for MySQL/MariaDB because the available Member 3 screenshots and Member 4 SQL use that dialect. Member 1's submitted SQL uses SQL Server, so the group must agree on one database engine before this DDL is treated as final integration SQL.
+The Admin table DDL and Flask administration/reporting screens are prepared for MySQL/MariaDB because the available Member 2–5 SQL uses that dialect. Member 1's database script remains a MySQL review draft based on the SQL Server version, so the group still needs to approve one shared engine and run the module on the integrated database. The Member 6 SQL and app are not yet combined-database tested.
 
 ## Data dictionary
 
@@ -28,8 +28,8 @@ The table stores one administrator per row, with atomic values and no repeating 
 
 - Complaints/disputes are omitted unless the group implements them.
 - Email-format validation and password hashing/verification are handled by the application layer.
-- No sample administrator account is included yet; add one only with an application-generated password hash and an agreed sample-data policy.
-- The DDL's database dialect, table-name casing, and account status list must be reconciled with the final group schema.
+- No sample administrator account is inserted by the schema file. Use `application/member6/create_admin.py` to create an account with an application-generated password hash.
+- The DDL's database dialect, table-name casing, and account status list must be confirmed against the approved group schema.
 
 ## AI assistance note
 
