@@ -13,6 +13,7 @@ member2/01_ddl.sql
 integration_drafts/02_member2_full_name_compatibility.sql
 member2/02_sample_data.sql
 member2/03_test_accounts.sql
+member2/04_enforce_client_type_rule.sql
 member3/03_m3_catalogue_schema.sql
 member3/03_m3_catalogue_data.sql
 member4/01_ddl.sql
