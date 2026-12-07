@@ -61,7 +61,7 @@ def switch_user():
         if user_type == "client" and user_id:
             # Fetch client name from database
             row = db.query(
-                "SELECT full_name, account_status FROM client WHERE client_id = %s",
+                "SELECT CONCAT(first_name, ' ', last_name) AS full_name, account_status FROM client WHERE client_id = %s",
                 (user_id,), fetchone=True
             )
             if row:
@@ -91,7 +91,7 @@ def switch_user():
 
     # GET – load all clients and freelancers for the dropdowns
     clients = db.query(
-        "SELECT client_id, full_name, account_status FROM client ORDER BY full_name",
+        "SELECT client_id, CONCAT(first_name, ' ', last_name) AS full_name, account_status FROM client ORDER BY first_name, last_name",
         fetchall=True
     )
     freelancers = db.query(
@@ -132,6 +132,14 @@ def require_role(role):
 # ---------------------------------------------------------------------------
 # Home page – redirect based on role
 # ---------------------------------------------------------------------------
+
+@app.before_request
+def normalise_login_session():
+    """The group login may store the role as 'Client'/'Freelancer'; this app expects lower case."""
+    if session.get("role"):
+        session["role"] = str(session["role"]).strip().lower()
+
+
 @app.route("/")
 def index():
     """Redirect to the appropriate landing page based on role."""
@@ -460,7 +468,7 @@ def project_detail(project_id):
 
     # Fetch project
     project = db.query(
-        "SELECT p.*, c.full_name AS client_name FROM Project p JOIN client c ON p.client_id = c.client_id WHERE p.project_id = %s",
+        "SELECT p.*, CONCAT(c.first_name, ' ', c.last_name) AS client_name FROM Project p JOIN client c ON p.client_id = c.client_id WHERE p.project_id = %s",
         (project_id,), fetchone=True
     )
     if not project:
@@ -756,7 +764,7 @@ def project_status(project_id):
 
     # Fetch project with client name
     project = db.query("""
-        SELECT p.*, c.full_name AS client_name
+        SELECT p.*, CONCAT(c.first_name, ' ', c.last_name) AS client_name
         FROM Project p JOIN client c ON p.client_id = c.client_id
         WHERE p.project_id = %s
     """, (project_id,), fetchone=True)
@@ -879,4 +887,4 @@ def server_error(e):
 # Run (development)
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
-    app.run(debug=True, port=5004)  # distinct port per module so all can run together
+    app.run(debug=True)
