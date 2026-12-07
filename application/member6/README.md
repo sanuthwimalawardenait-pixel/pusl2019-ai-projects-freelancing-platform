@@ -10,7 +10,7 @@ Use MySQL/MariaDB with the shared database name `ai_freelance_platform`. Run the
 2. `database/member6/02_reporting_views.sql`
 3. `database/member6/03_report_procedure.sql`
 
-The reporting SQL assumes the column names currently present in the repository schemas. Member 1's freelancer SQL is still an integration-review draft, so confirm the final schema and rerun the database integration before treating this app as group-ready. No database is bundled with the source.
+The reporting SQL uses the column names in `database/full_install.sql`. Load that file first; no database is bundled with the source.
 
 ## Start locally
 

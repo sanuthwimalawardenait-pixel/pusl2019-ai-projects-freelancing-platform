@@ -1294,8 +1294,7 @@ USE ai_freelance_platform;  -- keep the database selected for the next file
 -- SOURCE: database/member6/01_admin_table.sql
 -- ======================================================================
 -- Member 6 Admin table - MySQL/MariaDB
--- Prepared by Sanuth (Member 6). The integration team should use this table
--- after confirming that MySQL/MariaDB is the group's final database engine.
+-- Prepared by Sanuth (Member 6). Loaded by full_install.sql after the other members' tables.
 -- No default credentials or plaintext passwords are stored in this file.
 
 USE ai_freelance_platform;

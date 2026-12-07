@@ -12,7 +12,7 @@ The Admin table and the Flask administration/reporting screens use MySQL, like t
 | `full_name` | `VARCHAR(100)` | Not null; trimmed value must not be blank | Administrator's display name. |
 | `email` | `VARCHAR(100)` | Not null, unique; trimmed value must not be blank | Sign-in/contact email. Uniqueness follows the database collation; the application should normalize email consistently. |
 | `password_hash` | `VARCHAR(255)` | Not null | Salted password hash produced and verified by the application. Plain-text passwords must not be stored. |
-| `admin_role` | `VARCHAR(30)` | Not null; defaults to `Platform Admin`; constrained to `Platform Admin`, `Support`, or `Finance` | Administrator's responsibility within the platform. These role values are proposed for this design. |
+| `admin_role` | `VARCHAR(30)` | Not null; defaults to `Platform Admin`; constrained to `Platform Admin`, `Support`, or `Finance` | Administrator's responsibility within the platform. |
 | `created_date` | `DATE` | Not null; defaults to the current date | Date the administrator account was created. |
 | `account_status` | `VARCHAR(20)` | Not null; defaults to `Active`; constrained to `Active`, `Suspended`, or `Inactive` | Whether the administrator account may be used. |
 
@@ -30,6 +30,6 @@ The table stores one administrator per row, with atomic values and no repeating 
 - Email-format validation and password hashing/verification are handled by the application layer.
 - Ten sample administrators are in `database/member6/04_admin_sample_data.sql`, stored as Werkzeug password hashes of a documented demo password. `application/member6/create_admin.py` creates further accounts.
 
-## AI assistance note
+## AI assistance
 
-This initial design text and SQL draft were prepared with AI assistance. Member 6 should review, understand, and accurately disclose that assistance in the group's required AI-use declaration.
+The first draft of this design and its SQL was written with AI assistance (Claude, Anthropic, 5-6 Dec 2026). I reviewed and tested it, and it is declared in the Generative AI Declaration.
