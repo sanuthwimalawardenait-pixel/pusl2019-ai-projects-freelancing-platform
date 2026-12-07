@@ -7,7 +7,8 @@ DROP TABLE IF EXISTS client, freelancer, ai_skill, ai_service;
 
 CREATE TABLE client (
   client_id       INT PRIMARY KEY AUTO_INCREMENT,
-  full_name       VARCHAR(100) NOT NULL,
+  first_name      VARCHAR(60)  NOT NULL,
+  last_name       VARCHAR(60)  NOT NULL,
   email           VARCHAR(150) NOT NULL UNIQUE,
   account_status  VARCHAR(20)  NOT NULL DEFAULT 'Active'
     CHECK (account_status IN ('Active','Suspended'))
@@ -36,11 +37,11 @@ CREATE TABLE ai_service (
 );
 
 -- Stand-in sample rows (TEST ONLY)
-INSERT INTO client (full_name, email, account_status) VALUES
-('TechNova Solutions',      'hello@technova.lk',      'Active'),
-('GreenLeaf AgriTech',      'info@greenleaf.lk',      'Active'),
-('Lanka Digital Services',  'contact@lankadigital.lk', 'Active'),
-('Suspended Client Co',     'suspended@example.com',  'Suspended');
+INSERT INTO client (first_name, last_name, email, account_status) VALUES
+('TechNova', 'Solutions', 'hello@technova.lk', 'Active'),
+('GreenLeaf', 'AgriTech', 'info@greenleaf.lk', 'Active'),
+('Lanka', 'Digital Services', 'contact@lankadigital.lk', 'Active'),
+('Suspended', 'Client Co', 'suspended@example.com', 'Suspended');
 
 INSERT INTO freelancer (full_name, email, account_status) VALUES
 ('Kasun Perera',        'kasun.p@example.lk',    'Active'),
