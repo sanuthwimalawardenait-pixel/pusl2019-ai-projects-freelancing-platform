@@ -1,8 +1,7 @@
--- INTEGRATION REVIEW DRAFT prepared by Member 6 from Member 1's SQL Server schema.
--- Do not treat this as Shenal's final SQL until he reviews and approves it.
--- Requires a clean ai_freelance_platform database and MySQL/MariaDB.
--- Member 1's PHP application still uses SQL Server/SQLSRV and also needs conversion
--- before it can run against this MySQL database.
+-- Member 1 (Shenal): Freelancer Management - freelancer and freelancer_profile tables.
+-- Table design, constraints and sample data are Shenal's (his SQL Server script SQLQuery1.sql).
+-- Member 6 (Sanuth) converted it to MySQL for the shared database and added freelancers 11 and 12,
+-- which Member 3's catalogue data links to. Load it first, on a clean ai_freelance_platform database.
 USE ai_freelance_platform;
 
 CREATE TABLE IF NOT EXISTS freelancer (

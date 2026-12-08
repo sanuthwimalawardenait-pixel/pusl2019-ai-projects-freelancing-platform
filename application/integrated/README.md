@@ -31,8 +31,5 @@ python run.py
 
 ## Known limits
 
-- **No single sign-in yet.** Each module keeps its own entry: Member 2 client sign-in, Member 4 and Member 5 demo user switches, Member 6 administrator sign-in. Each module has its own session cookie, so they don't interfere.
-- **Member 1 (Freelancer Management) has no application in the repository.**
-- Member 2 writes some links as `"/page"` instead of `url_for()`. `run.py` adds the module path to those links. Once Member 2 switches to `url_for()`, that rewrite can be removed. (Member 5 switched on 6 Dec.)
-- Member 2's database connection uses `localhost` with user `root` and doesn't read `DB_HOST`, `DB_PORT` or `DB_USER`, so it needs MySQL on the default port.
+- **No single sign-in yet.** Each module keeps its own entry: Member 1 freelancer sign-in, Member 2 client sign-in, Member 4 and Member 5 demo user switches, Member 6 administrator sign-in. Each module has its own session cookie, so they don't interfere.
 - The member pages don't link back to this home page. Use the browser's address bar or the Back button.

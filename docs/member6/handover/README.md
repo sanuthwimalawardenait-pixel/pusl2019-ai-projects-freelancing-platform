@@ -22,25 +22,16 @@ Deadline: **10 Dec 2026, 16:00 Sri Lanka time**. Please send Member 6 your final
 
 ## Member 1: Freelancer Management
 
-The repository has **no Member 1 files**: no SQL, no app, no technical summary and no screenshots. The freelancer tables used now come from Member 6's MySQL port of the SQL Server schema Member 1 sent: [`database/integration_drafts/01_member1_mysql_schema_review.sql`](../../../database/integration_drafts/01_member1_mysql_schema_review.sql). Member 1's PHP app uses SQL Server and isn't in the repository.
+Shenal's SQL is in [`database/member1/`](../../../database/member1/), converted from SQL Server to MySQL by Member 6 and loaded first in `full_install.sql`. His PHP pages were ported to Flask in [`application/member1/`](../../../application/member1/) and open at `/freelancers/` in the combined app. `02_freelancer_tests.sql` passes on the shared database.
 
-- [ ] Review the test draft [`database/integration_drafts/04_member1_freelancer_tests.sql`](../../../database/integration_drafts/04_member1_freelancer_tests.sql) (Member 6, 7 Dec, AI-assisted testing support). It covers M1-T1 to M1-T8 on the database side; all 14 checks pass on `full_install.sql` and it rolls everything back. Run it yourself and take your own screenshots. The schema has no email format CHECK (your guide asks for one "where supported"); decide whether to add one.
-- [ ] Review that draft. Either approve it, or send your own SQL to replace it in `database/member1/`. Freelancers 11 and 12 were added so Member 3's data loads; keep them or tell Member 6.
-- [ ] Add your app to `application/member1/` and point it at the shared MySQL database `ai_freelance_platform` instead of SQL Server. Your pages should cover registration, sign-in, profile, and the average rating from Member 5's `fn_freelancer_average_rating`.
-- [ ] The combined app is Flask, so it can't load a PHP app. Either run the PHP app next to it and link to it from the home page, or rebuild the pages in Flask. Agree which with Member 6.
-- [ ] Technical summary (15 headings), screenshots and a file list.
+- [ ] Technical summary (15 headings), screenshots from the shared database and a file list.
+- [ ] Still yours (see "Everyone"): your commits and your part of the presentation.
 
 ## Member 2: Client Management
 
-Your app works in the combined app at `/clients/`. Client sign-in, dashboard, profile and organisation pages all open.
+Your app works in the combined app at `/clients/`: sign-in, dashboard, profile, organisation, and "Post a new project", which now opens Member 4's page. On 8 Dec Member 6 made it read the `DB_*` settings and build its links with `url_for()`, and filled sections 10 to 14 of your technical summary from your files, your commits and the test results you sent. Read the summary and correct anything that is wrong.
 
-- [ ] Apply [`patches/member2_db_settings_and_links.patch`](patches/member2_db_settings_and_links.patch). It does three things:
-  1. It reads `DB_HOST`, `DB_PORT`, `DB_USER` and `DB_NAME` like the other modules. Right now `localhost`, `root` and the database name are fixed in the code.
-  2. It builds menu links with `url_for()`, so they work under `/clients/`.
-  3. It sends "Post a project" to Member 4's page at `/projects/projects/new` instead of the placeholder `/member4-post-project-page`.
-- [ ] After applying it, tell Member 6, so `run.py` can stop rewriting your links.
-- [ ] Your screenshots are in `database/member2/evidence/`, while everyone else uses `screenshots/memberN/`. Move them only if the group agrees; otherwise just say where they are.
-- [ ] `docs/member2/Member_2_Design_Notes_Review_Draft.md` still says "Review Draft". Finalise it or delete it.
+- [ ] Still yours (see "Everyone"): your part of the presentation.
 
 ## Member 3: AI Skills and Services
 
@@ -54,7 +45,6 @@ Your app works at `/projects/` (demo user switch, my projects, browse, my assign
 
 - [ ] **`06_tests.sql`**: Member 6 applied the test fix on 7 Dec (note at the top of the file). It now suspends freelancer 6 inside a rolled-back transaction and looks the proposal ID up. Please review it.
 - [x] **Completed assignments for Member 5's reviews**: your own `07_review_test_data.sql` (assignments 1, 4 and 7) is now in `full_install.sql`, and Member 6's draft was removed. Reviews: 10.
-- [ ] Your README's step 3 now describes `07_assignment_guard_test.sql` as "integration data for Member 5's review tests"; that description belongs to `07_review_test_data.sql`. Please fix the wording.
 - [ ] `06_tests.sql` keeps the test rows it creates. Run it on a copy, not on the shared database everyone uses.
 - [ ] Still yours (see "Everyone"): screenshots from the shared database, your commits, and your part of the presentation.
 

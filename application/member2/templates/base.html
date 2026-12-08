@@ -18,13 +18,13 @@
 <body>
   <nav>
     {% if session.client_id %}
-      <a href="/dashboard">Dashboard</a>
-      <a href="/profile">Profile</a>
-      <a href="/organization">Organization</a>
-      <a href="/logout">Logout</a>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
+      <a href="{{ url_for('organization') }}">Organization</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
     {% else %}
-      <a href="/register">Register</a>
-      <a href="/login">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+      <a href="{{ url_for('login') }}">Login</a>
     {% endif %}
   </nav>
   {% with messages = get_flashed_messages() %}

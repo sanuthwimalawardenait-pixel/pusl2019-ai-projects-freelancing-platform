@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Freelancer Account</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body><main class="auth-card">
+<p class="eyebrow">FREELANCE PLATFORM</p><h1>Create your account</h1><p class="muted">Join the platform and build your freelancer profile.</p>
+{% include "_messages.html" %}
+<form method="POST" action="{{ url_for('register') }}" class="form-grid">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>First name<input type="text" name="fname" maxlength="50" autocomplete="given-name" required></label>
+<label>Last name<input type="text" name="lname" maxlength="50" autocomplete="family-name" required></label>
+<label class="full">Email address<input type="email" name="email" maxlength="100" autocomplete="email" required></label>
+<label class="full">Password<input type="password" name="password" minlength="8" autocomplete="new-password" required><small>Use at least 8 characters.</small></label>
+<label>Phone<input type="tel" name="phone" maxlength="15" autocomplete="tel"></label>
+<label>Country<input type="text" name="country" maxlength="50" autocomplete="country-name"></label>
+<button class="full" type="submit">Create account</button>
+</form><p class="muted center">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</main></body></html>

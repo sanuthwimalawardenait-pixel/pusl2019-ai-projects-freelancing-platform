@@ -46,3 +46,4 @@ M2_Fig12_Join_clients_projects.png : JOIN query - clients with organization and 
 M2_Fig17_UI_dashboard.png : Client dashboard with several projects for one client (needs Member 4's sample projects)
 Test-case table with actual results
 GitHub commit history (filtered to my account)
+M2_Fig22_Test_client_type_rule.png : client type rule (04_enforce_client_type_rule.sql) - an Individual with an organization, or an Organization client without one, is rejected

@@ -13,10 +13,11 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 def get_db():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
+        host=os.environ.get("DB_HOST", "localhost"),
+        port=int(os.environ.get("DB_PORT", "3306")),
+        user=os.environ.get("DB_USER", "root"),
         password=os.environ.get("DB_PASSWORD", ""),  # never type your password in this file
-        database="ai_freelance_platform",
+        database=os.environ.get("DB_NAME", "ai_freelance_platform"),
     )
 
 
@@ -212,7 +213,8 @@ def post_project():
     if row["account_status"] != "Active":
         flash("Your account is not active, so you cannot post projects.")
         return redirect(url_for("dashboard"))
-    return redirect("/member4-post-project-page")  # replace with Member 4's real page address
+    # Member 4's "Post a project" page in the combined app (application/integrated/run.py)
+    return redirect(os.environ.get("MEMBER4_POST_PROJECT_URL", "/projects/projects/new"))
 
 
 if __name__ == "__main__":

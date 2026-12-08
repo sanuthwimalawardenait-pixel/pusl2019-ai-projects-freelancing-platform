@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Freelancer Login</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="auth-card"><p class="eyebrow">FREELANCE PLATFORM</p><h1>Welcome back</h1><p class="muted">Log in to manage your freelancer profile.</p>
+{% include "_messages.html" %}
+<form method="POST" action="{{ url_for('login') }}" class="form-grid single">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="full">Email address<input type="email" name="email" autocomplete="email" required></label>
+<label class="full">Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button class="full" type="submit">Log in</button></form>
+<p class="muted center">New here? <a href="{{ url_for('register') }}">Create an account</a></p></main></body></html>

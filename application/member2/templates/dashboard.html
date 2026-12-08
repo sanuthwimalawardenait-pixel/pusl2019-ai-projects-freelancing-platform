@@ -13,5 +13,5 @@
     <tr><td colspan="3">No projects yet.</td></tr>
   {% endfor %}
 </table>
-<p><a href="/post-project"><button>Post a new project</button></a></p>
+<p><a href="{{ url_for('post_project') }}"><button>Post a new project</button></a></p>
 {% endblock %}

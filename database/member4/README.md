@@ -13,7 +13,7 @@ Database: `ai_freelance_platform` (shared group database).
 ## Run order
 1. Run the other members' scripts first (they own `client`, `freelancer`, `ai_skill`, `ai_service`).
 2. Run `01_ddl.sql`, `02_stored_procedure1.sql`, `03_trigger1.sql`, `04_guard_triggers.sql`, then `05_sample_data.sql`.
-3. Optionally run `07_assignment_guard_test.sql` after `05` — optional integration data for Member 5's review tests. It checks that an assignment cannot point to a proposal for a different freelancer,     uses a transaction, and rolls back its test data.
+3. Run `07_review_test_data.sql` after `05`. It completes assignments 1, 4 and 7 so Member 5's review tests have data (it is part of `full_install.sql`). Optionally run `07_assignment_guard_test.sql` too: it checks that an assignment cannot use a proposal from a different freelancer, runs in a transaction and rolls back its test data.
 4. `06_tests.sql` contains additional tests and changes data; use a fresh database for clean screenshots.
 
 ## Dependencies on other members

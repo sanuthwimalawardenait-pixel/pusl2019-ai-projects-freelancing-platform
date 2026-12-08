@@ -25,7 +25,7 @@ Group coursework repository for the PUSL2019 AI Projects and Services Freelancin
 
 | Member | Module | SQL | App path in the combined app |
 |---|---|---|---|
-| 1 | Freelancer Management | draft port in `database/integration_drafts/` (needs Member 1's approval) | none yet |
+| 1 | Freelancer Management | `database/member1/` | `/freelancers/` |
 | 2 | Client Management | `database/member2/` | `/clients/` |
 | 3 | AI Skills and Services | `database/member3/` | `/skills/` |
 | 4 | Projects and Proposals | `database/member4/` | `/projects/` |

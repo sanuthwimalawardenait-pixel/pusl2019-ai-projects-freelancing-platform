@@ -107,7 +107,7 @@ Actual results below are from running `05_member6_tests.sql` after `full_install
 
 - Admin table, Views 1–2, Stored Procedure 2, admin sample data and the Member 6 test script.
 - Flask administration and reporting module (`application/member6/`), including the fix that shows report validation messages instead of an error page.
-- Integration: shared setup guide, the one-file `full_install.sql` and its builder, the Member 1 MySQL port draft (pending Member 1's approval), the combined ERD and the implemented database diagram.
+- Integration: shared setup guide, the one-file `full_install.sql` and its builder, the MySQL conversion of Member 1's SQL and his Flask pages, the combined ERD and the implemented database diagram.
 - Combined application (`application/integrated/`): one server and home page that loads each member's Flask module unchanged under its own path, with a smoke test that opens every module's main pages.
 - Handover checklists with tested draft fixes for Members 2, 4 and 5 (`docs/member6/handover/`), for the owners to review and commit themselves.
 - Final group report compilation (in progress).

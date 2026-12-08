@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 
 FILES="
 00_create_shared_database.sql
-integration_drafts/01_member1_mysql_schema_review.sql
+member1/01_freelancer_schema_and_data.sql
 member2/01_ddl.sql
 integration_drafts/02_member2_full_name_compatibility.sql
 member2/02_sample_data.sql

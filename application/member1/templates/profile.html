@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Freelancer Profile</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="app-shell"><header class="topbar"><div><p class="eyebrow">FREELANCE PLATFORM</p><strong>My profile</strong></div><nav><a href="{{ url_for('dashboard') }}">Dashboard</a><a class="logout-link" href="{{ url_for('logout') }}">Log out</a></nav></header>
+<main class="content narrow"><section class="page-heading"><p class="eyebrow">PROFILE SETTINGS</p><h1>Build your freelancer profile</h1><p class="muted">Keep your information clear and up to date for potential clients.</p></section>
+{% include "_messages.html" %}
+<section class="panel form-panel"><div class="identity"><div class="avatar">{{ (data.first_name[:1] ~ data.last_name[:1])|upper }}</div><div><h2>{{ data.first_name }} {{ data.last_name }}</h2><p class="muted">{{ data.email }}</p></div></div>
+<form method="POST" action="{{ url_for('profile') }}" class="form-grid single">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="full">Professional headline<input type="text" name="headline" maxlength="150" value="{{ data.headline or '' }}" required></label>
+<label class="full">Biography<textarea name="biography" rows="6" maxlength="5000" placeholder="Describe your skills, experience and services...">{{ data.biography or '' }}</textarea></label>
+<div class="form-grid two full"><label>Years of experience<input type="number" name="experience" min="0" max="60" value="{{ data.years_experience or 0 }}" required></label><label>Hourly rate (Rs.)<input type="number" name="rate" min="0" max="99999999" step="0.01" value="{{ data.hourly_rate or 0 }}" required></label></div>
+<label class="full">Availability<select name="status" required>{% for option in options %}<option value="{{ option }}" {{ 'selected' if (data.availability_status or 'Available') == option }}>{{ option }}</option>{% endfor %}</select></label>
+<label class="full">Portfolio details<textarea name="portfolio_details" rows="3" maxlength="5000">{{ data.portfolio_details or '' }}</textarea></label>
+<button class="full" type="submit">Save profile changes</button></form></section></main></div></body></html>

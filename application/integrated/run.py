@@ -8,7 +8,6 @@ Run:  python run.py        ->  http://127.0.0.1:5000
 """
 import importlib.util
 import os
-import re
 import sys
 from pathlib import Path
 
@@ -20,6 +19,7 @@ APP_DIR = Path(__file__).resolve().parent.parent
 
 # (mount path, member folder, module title, owner, how users get in)
 MODULES = [
+    ("/freelancers", "member1", "Freelancer Management", "Member 1", "Freelancer sign-in and registration"),
     ("/clients", "member2", "Client Management", "Member 2", "Client sign-in and registration"),
     ("/skills", "member3", "AI Skills and Services", "Member 3", "Catalogue, freelancer skills and services"),
     ("/projects", "member4", "Projects and Proposals", "Member 4", "Demo user switch (pick a client or freelancer)"),
@@ -44,48 +44,10 @@ def load_member_app(folder):
     finally:
         sys.path.remove(str(path))
     member_app = module.app
-    # One browser talks to five apps: give each its own session cookie so signing in
+    # One browser talks to six apps: give each its own session cookie so signing in
     # to one module does not overwrite another module's session.
     member_app.config["SESSION_COOKIE_NAME"] = f"session_{folder}"
     return member_app
-
-
-class PrefixLinks:
-    """Add the mount path to links a member wrote as "/page" instead of url_for().
-
-    shortcut: rewrites href/action/src, fetch() paths and redirect targets in the HTML text;
-    remove once member 2 builds their links with url_for().
-    """
-
-    def __init__(self, app, prefix):
-        self.app, self.prefix = app, prefix
-        # links in HTML attributes and in fetch('/...') calls inside page scripts
-        self.pattern = re.compile(rf"""((?:href|action|src)="|fetch\(')/(?!{re.escape(prefix[1:])}/|/)""".encode())
-
-    def __call__(self, environ, start_response):
-        captured = {}
-
-        def capture(status, headers, exc_info=None):
-            captured["status"], captured["headers"] = status, headers
-            return lambda data: None
-
-        result = self.app(environ, capture)
-        try:
-            body = b"".join(result)
-        finally:
-            if hasattr(result, "close"):
-                result.close()
-        headers = []
-        for key, value in captured["headers"]:
-            if key.lower() == "location" and value.startswith("/") and not value.startswith(self.prefix + "/"):
-                value = self.prefix + value
-            if key.lower() != "content-length":
-                headers.append((key, value))
-        if any(k.lower() == "content-type" and v.startswith("text/html") for k, v in headers):
-            body = self.pattern.sub(rb"\1" + self.prefix.encode() + b"/", body)
-        headers.append(("Content-Length", str(len(body))))
-        start_response(captured["status"], headers)
-        return [body]
 
 
 home = Flask(__name__)
@@ -99,9 +61,7 @@ def index():
 def build():
     mounts = {}
     for prefix, folder, *_ in MODULES:
-        member_app = load_member_app(folder)
-        needs_rewrite = folder == "member2"  # still uses hard-coded "/page" links
-        mounts[prefix] = PrefixLinks(member_app, prefix) if needs_rewrite else member_app
+        mounts[prefix] = load_member_app(folder)
     return DispatcherMiddleware(home, mounts)
 
 

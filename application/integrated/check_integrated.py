@@ -31,13 +31,30 @@ def csrf(body):
 
 get("/", contains="Platform modules")
 
+
+def post(path, data, location):
+    resp = client.post(path, data=data)
+    ok = resp.status_code == 302 and location in resp.headers.get("Location", "")
+    print(f"{'PASS' if ok else 'FAIL'}  POST {path} -> {resp.status_code} {resp.headers.get('Location')}")
+    if not ok:
+        failures.append("POST " + path)
+
+
+# Member 1: freelancer sign-in (demo password is documented in database/member1/01_freelancer_schema_and_data.sql)
+seed = open(run.APP_DIR.parent / "database/member1/01_freelancer_schema_and_data.sql").read()
+password = re.search(r"Demo password for these sample accounts: (\S+)", seed).group(1)
+body = get("/freelancers/login", contains='action="/freelancers/login"')
+post("/freelancers/login", {"email": "john@gmail.com", "password": password, "csrf_token": csrf(body)}, "/freelancers/dashboard")
+get("/freelancers/dashboard", contains="Average client rating")
+get("/freelancers/profile", contains="Build your freelancer profile")
+
 # Member 2: client sign-in (test account from database/member2/03_test_accounts.sql)
 body = get("/clients/login")
-assert 'action="/clients/login"' in body or "/clients/" in body, "Member 2 links were not prefixed"
-resp = client.post("/clients/login", data={"email": "amara.perera@nexora-ai.example", "password": "Test@1234"})
-print(f"{'PASS' if resp.status_code == 302 and '/clients/dashboard' in resp.headers['Location'] else 'FAIL'}  "
-      f"POST /clients/login -> {resp.status_code} {resp.headers.get('Location')}")
-get("/clients/dashboard")
+assert 'href="/clients/register"' in body, "Member 2 links do not include /clients/"
+post("/clients/login", {"email": "amara.perera@nexora-ai.example", "password": "Test@1234"}, "/clients/dashboard")
+get("/clients/dashboard", contains='href="/clients/post-project"')
+resp = client.get("/clients/post-project")
+print(f"{'PASS' if resp.headers.get('Location') == '/projects/projects/new' else 'FAIL'}  GET /clients/post-project -> {resp.headers.get('Location')}")
 get("/clients/profile")
 get("/clients/organization")
 
@@ -72,8 +89,9 @@ print(f"{'PASS' if resp.status_code == 302 else 'FAIL'}  POST /admin/login -> {r
 for page in ("/admin/", "/admin/accounts/freelancers", "/admin/projects", "/admin/payments", "/admin/reports"):
     get(page)
 
-# Sessions are separate: still signed in to Member 2 after using the other modules.
+# Sessions are separate: still signed in to Members 1 and 2 after using the other modules.
 get("/clients/dashboard")
+get("/freelancers/dashboard", contains="Average client rating")
 
 print("\nAll pages loaded." if not failures else f"\n{len(failures)} failed: {failures}")
 raise SystemExit(1 if failures else 0)

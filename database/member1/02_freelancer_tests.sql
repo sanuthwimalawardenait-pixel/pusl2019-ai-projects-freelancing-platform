@@ -1,8 +1,8 @@
--- INTEGRATION REVIEW DRAFT by Member 6 (Sanuth), 7 Dec 2026, for Member 1 (Shenal) to review.
--- Not Member 1's own work. Drafted with AI assistance (Claude, Anthropic) as testing support;
+-- Tests for Member 1's freelancer tables. Written by Member 6 (Sanuth), 7 Dec 2026, from the
+-- test list in the Member 1 guide. Drafted with AI assistance (Claude, Anthropic);
 -- run and checked by Member 6 on a database built from database/full_install.sql.
 --
--- Tests the freelancer tables from 01_member1_mysql_schema_review.sql against the test list in
+-- Tests the freelancer tables from 01_freelancer_schema_and_data.sql against the test list in
 -- the Member 1 guide (M1-T1 to M1-T8, database side). Every test prints expected vs actual and a
 -- PASS/FAIL column. All changes run inside one transaction that is rolled back at the end,
 -- so the shared data is not changed.

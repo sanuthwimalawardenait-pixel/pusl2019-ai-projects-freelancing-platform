@@ -1,12 +1,12 @@
 -- PUSL2019 Coursework C1 - Member 5: Payment and Review Management
 -- Database: ai_freelance_platform
--- This is an evidence/reference script, NOT a one-click rerun script.
--- The corresponding tables, data, functions and triggers already exist in
--- the user's working database. Re-running CREATE/INSERT statements blindly
--- will cause duplicate-object or duplicate-data errors.
+-- Earlier evidence script (4 Dec 2026), written for Member 5's own test database
+-- before the shared database existed. The current scripts are in integration/.
+-- Do not run it on ai_freelance_platform: its tables and functions already exist there,
+-- so re-running the CREATE/INSERT statements gives duplicate-object and duplicate-data errors.
 --
 -- DEMO DATA: These sample assignments, payments and reviews are not real.
--- WORKING ASSUMPTION: Platform fee is 10%; confirm with the group.
+-- Platform fee is 10%, as agreed by the group (same as integration/01_Member_5_Schema.sql).
 -- RATING UDF: Calculates the average CLIENT review rating across all
 -- assignments belonging to the supplied freelancer_id.
 -- INTEGRATION NOTE: Project_Assignment must contain freelancer_id and
@@ -110,7 +110,7 @@ VALUES
 (5, 'Freelancer', 4, 'Professional client.', '2026-11-29');
 
 -- ============================================================
--- 4. UDF 1: Platform fee (10% working assumption)
+-- 4. UDF 1: Platform fee (10%)
 -- ============================================================
 DELIMITER //
 CREATE FUNCTION fn_calculate_platform_fee(
