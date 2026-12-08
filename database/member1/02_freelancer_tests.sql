@@ -71,6 +71,8 @@ CALL m1_try('M1-T6e', 'second profile for freelancer 1 rejected (1:1, uq_freelan
   "INSERT INTO freelancer_profile (freelancer_id, headline) VALUES (1, 'Second profile')");
 CALL m1_try('M1-T6f', 'profile for freelancer 9999 rejected (fk_profile_freelancer)',
   "INSERT INTO freelancer_profile (freelancer_id, headline) VALUES (9999, 'No owner')");
+CALL m1_try('M1-T6g', 'email without @ rejected (chk_freelancer_email)',
+  "UPDATE freelancer SET email = 'john.gmail.com' WHERE freelancer_id = 1");
 
 -- M1-T7 A Suspended freelancer cannot submit a proposal (Member 4's trg_proposal_guard).
 UPDATE freelancer SET account_status = 'Suspended' WHERE freelancer_id = 1;

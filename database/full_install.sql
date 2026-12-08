@@ -22,8 +22,10 @@ USE ai_freelance_platform;  -- keep the database selected for the next file
 -- ======================================================================
 -- Member 1 (Shenal): Freelancer Management - freelancer and freelancer_profile tables.
 -- Table design, constraints and sample data are Shenal's (his SQL Server script SQLQuery1.sql).
--- Member 6 (Sanuth) converted it to MySQL for the shared database and added freelancers 11 and 12,
--- which Member 3's catalogue data links to. Load it first, on a clean ai_freelance_platform database.
+-- Shenal also wrote his own MySQL version (schema_member1_mysql.sql, 8 Dec); his email format check
+-- (chk_freelancer_email) is taken from it. Member 6 (Sanuth) merged it with the shared-database version
+-- and added freelancers 11 and 12, which Member 3's catalogue data links to.
+-- Load it first, on a clean ai_freelance_platform database.
 USE ai_freelance_platform;
 
 CREATE TABLE IF NOT EXISTS freelancer (
@@ -40,7 +42,9 @@ CREATE TABLE IF NOT EXISTS freelancer (
   CONSTRAINT pk_freelancer PRIMARY KEY (freelancer_id),
   CONSTRAINT uq_freelancer_email UNIQUE (email),
   CONSTRAINT chk_freelancer_status
-    CHECK (account_status IN ('Active', 'Suspended', 'Inactive'))
+    CHECK (account_status IN ('Active', 'Suspended', 'Inactive')),
+  CONSTRAINT chk_freelancer_email
+    CHECK (email REGEXP '^[^@ ]+@[^@ ]+\\.[^@ ]+$')
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS freelancer_profile (
