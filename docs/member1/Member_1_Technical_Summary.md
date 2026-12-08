@@ -124,4 +124,4 @@ The combined-app check (`application/integrated/check_integrated.py`) also signs
 - Flask 3 documentation. Pallets. Available at: https://flask.palletsprojects.com/
 - PHP manual: `password_hash` and `password_verify`. Available at: https://www.php.net/manual/en/
 
-**AI use (for the Generative AI Declaration):** Member 6 used Claude (Anthropic) on 7–8 Dec 2026 to help convert the SQL to MySQL, port the PHP pages to Flask, write the test script, make the screenshots and draft this summary. Each AI-assisted file says so in its header. Shenal should add any AI tools he used for his own SQL and PHP.
+**AI use (for the Generative AI Declaration):** Member 6 used Claude (Anthropic) on 7–8 Dec 2026 to help convert the SQL to MySQL, port the PHP pages to Flask, write the test script, make the screenshots and draft this summary. Each AI-assisted file says so in its header. Shenal also used Claude (Anthropic) while writing his own SQL and PHP pages.

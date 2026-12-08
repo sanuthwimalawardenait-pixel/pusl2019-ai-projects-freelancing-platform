@@ -24,7 +24,7 @@ Deadline: **10 Dec 2026, 16:00 Sri Lanka time**. Please send Member 6 your final
 
 Shenal's SQL is in [`database/member1/`](../../../database/member1/), converted from SQL Server to MySQL by Member 6 and loaded first in `full_install.sql`. On 8 Dec the email format check from Shenal's own MySQL script (`chk_freelancer_email`) was added, with test M1-T6g. His PHP pages were ported to Flask in [`application/member1/`](../../../application/member1/) and open at `/freelancers/` in the combined app. `02_freelancer_tests.sql` passes on the shared database.
 
-- [x] Technical summary: [`docs/member1/Member_1_Technical_Summary.md`](../../member1/Member_1_Technical_Summary.md), drafted by Member 6 from Shenal's files on 8 Dec. Shenal to read and correct it, and add the AI tools he used.
+- [x] Technical summary: [`docs/member1/Member_1_Technical_Summary.md`](../../member1/Member_1_Technical_Summary.md), drafted by Member 6 from Shenal's files on 8 Dec. Shenal to read and correct it. His AI use (Claude) is recorded in section 15.
 - [x] Screenshots from the shared database: [`screenshots/member1/`](../../../screenshots/member1/) (Fig01–Fig15), taken by Member 6 on 8 Dec.
 - [ ] Still yours (see "Everyone"): your part of the presentation. You have no commits in the repository, so there is no commit-history screenshot for you.
 
