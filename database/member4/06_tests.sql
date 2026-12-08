@@ -47,8 +47,14 @@ VALUES (2, 4, 'late', 1000, 10);
 
 UPDATE Project SET status = 'Open' WHERE project_id = 4;
 
+-- Second suspended-freelancer test (project 1): freelancer 6 is Active in the shared data, so suspend
+-- him inside a transaction and roll back, as in the first test. Otherwise the insert succeeds and
+-- leaves a stray proposal behind.
+START TRANSACTION;
+UPDATE freelancer SET account_status = 'Suspended' WHERE freelancer_id = 6;
 INSERT INTO Proposal (project_id, freelancer_id, cover_letter, proposed_amount, estimated_days)
 VALUES (1, 6, 'X', 1000, 10);
+ROLLBACK;
 
 CALL sp_create_project(4, 'X', 'Y', 1000.00, DATE_ADD(CURDATE(), INTERVAL 30 DAY), @x);
 
