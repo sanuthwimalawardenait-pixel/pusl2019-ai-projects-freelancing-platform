@@ -11,8 +11,6 @@ The Client and Organization module creates the demand side of the platform. It s
 
 ## 2. Features implemented
 
-> Only keep the lines you have actually built and tested.
-
 - Client registration (individual, or linked to an organization); duplicate emails are rejected.
 - Login and logout with bcrypt-hashed passwords and sessions.
 - Client profile viewing and editing (name, phone, country).
@@ -96,11 +94,9 @@ Problem: if five staff belong to one company, the company's name, industry, webs
 
 Final tables: `organization` (key `organization_id`) and `client` (key `client_id`, candidate key `email`). Both are in 3NF.
 
-**Deliberate redundancy.** `client_type` can be worked out from whether `organization_id` is NULL. I kept it because the agreed design includes it and it makes filtering and reporting simpler. The application sets it consistently when a client registers or creates an organization. The database CHECK only restricts the allowed values; it does not force `client_type` to match `organization_id`.
+**Deliberate redundancy.** `client_type` can be worked out from whether `organization_id` is NULL. I kept it because the agreed design includes it and it makes filtering and reporting simpler. The application sets it consistently when a client registers or creates an organization, and the CHECK constraint `chk_client_type_org` enforces that an Individual has no organization and an Organization client has one.
 
 ## 9. Data dictionary
-
-> Field-by-field descriptions. Section 4 lists types and constraints; this adds the meaning of each field.
 
 **organization**
 
@@ -160,6 +156,7 @@ Database screenshots (all in `database/member2/evidence/`, listed in `file_list.
 - `M2_Fig15_UI_profile.png`: profile page after saving an edit
 - `M2_Fig16_UI_organization_form.png`: organization form
 - `M2_Fig18_UI_duplicate_email.png`: registering an existing email shows an error
+- `M2_Fig21_UI_dashboard_projects.png`: Amara Perera's dashboard with her 7 projects
 - `M2_Fig20_UI_suspended_blocked.png`: a Suspended client is blocked from posting a project
 
 ## 13. Test cases and actual results
@@ -171,13 +168,13 @@ Database screenshots (all in `database/member2/evidence/`, listed in `file_list.
 | M2-T3 | Duplicate email | Existing email | Rejected | Pass: rejected, error 1062 (Fig07, Fig18) |
 | M2-T4 | Invalid organization | organization_id not in table | Rejected by foreign key | Pass: organization 999 rejected, error 1452 (Fig08) |
 | M2-T5 | Edit client profile | Change phone and country | Database updated | Pass: profile edit saved (Fig15, Fig19) |
-| M2-T6 | Client with many projects | Client owning 3 projects | Dashboard lists all 3 with correct status | Pass: Amara Perera's dashboard lists all 7 of her projects with their status (checked by Member 6 on the shared database, 8 Dec) |
+| M2-T6 | Client with many projects | Client owning several projects | Dashboard lists all of them with correct status | Pass: Amara Perera's dashboard lists all 7 of her projects with their status (Fig21; checked on 8 Dec) |
 | M2-T7 | Suspended client posts project | Status Suspended | Blocked | Pass: blocked with a message (Fig20) |
 | M2-T8 | Invalid client_type | Value "Other" | Rejected by CHECK | Pass: client type "Other" rejected, error 3819 (Fig09) |
 
 ## 14. Individual contribution
 
-Files I wrote: everything in `database/member2/` (SQL, `make_test_accounts.py`, evidence screenshots), the client application in `application/member2/` (`app.py` and its templates), and this summary.
+Files I wrote: everything in `database/member2/` (SQL, `make_test_accounts.py`, evidence screenshots), the client application in `application/member2/` (`app.py` and its templates), and this summary (Member 6 filled in parts of sections 10 to 15).
 
 My commits on GitHub:
 
@@ -194,5 +191,5 @@ On 8 Dec Member 6 changed `app.py` and two templates so the module runs inside t
 
 ## 15. Relevant references and AI use
 
-- AI tool used: Claude (Anthropic), 5 and 6 December 2026. Used for: reviewing and drafting the SQL table design and sample data, drafting the Flask application routes and page templates, a script to generate bcrypt test hashes, the client type rule in `04_enforce_client_type_rule.sql`, and drafting documentation sections (normalization, mapping, data dictionary).
+- AI tool used: Claude (Anthropic), from 5 to 8 December 2026. It helped draft and review parts of the SQL (including the client type rule), the web app and its integration with Member 4's pages, test scripts, the documentation and my video script.
 - I ran, tested and checked the SQL and application myself on the shared database, and I understand the code I am submitting.

@@ -27,6 +27,7 @@ M2_Fig08_Test_invalid_organization.png : Test M2-T4 - organization_id 999 is rej
 M2_Fig09_Test_invalid_client_type.png : Test M2-T8 - client_type 'Other' is rejected (CHECK, error 3819)
 M2_Fig10_Test_individual_client.png : Test M2-T1 - individual client inserted with NULL organization_id (succeeds)
 M2_Fig11_Test_invalid_org_email.png : Extra test - invalid organization contact_email is rejected (CHECK, error 3819)
+M2_Fig22_Test_client_type_rule.png : Client type rule (04_enforce_client_type_rule.sql) - an Individual with an organization, or an Organization client without one, is rejected
 
 ---------------------------------------------------------------------
 USER INTERFACE AND APPLICATION TESTS
@@ -37,13 +38,5 @@ M2_Fig15_UI_profile.png : Client profile page after saving an edit (Test M2-T5)
 M2_Fig16_UI_organization_form.png : Organization form page
 M2_Fig18_UI_duplicate_email.png : Test M2-T3 in the application - registering an existing email shows an error message
 M2_Fig19_Test_profile_update_db.png : Test M2-T5 - SELECT showing the edited phone and country saved in the database
-M2_Fig20_UI_suspended_blocked.png : Test M2-T7 (partial) - Suspended client is blocked when clicking Post a new project
-
----------------------------------------------------------------------
-STILL TO ADD LATER (move a line up here only after the screenshot exists)
----------------------------------------------------------------------
-M2_Fig12_Join_clients_projects.png : JOIN query - clients with organization and project count (needs Member 4's Project table)
-M2_Fig17_UI_dashboard.png : Client dashboard with several projects for one client (needs Member 4's sample projects)
-Test-case table with actual results
-GitHub commit history (filtered to my account)
-M2_Fig22_Test_client_type_rule.png : client type rule (04_enforce_client_type_rule.sql) - an Individual with an organization, or an Organization client without one, is rejected
+M2_Fig20_UI_suspended_blocked.png : Test M2-T7 - Suspended client is blocked when clicking Post a new project
+M2_Fig21_UI_dashboard_projects.png : Test M2-T6 - Amara Perera's dashboard lists her 7 projects with their status
