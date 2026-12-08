@@ -34,7 +34,7 @@ Group coursework repository for the PUSL2019 AI Projects and Services Freelancin
 
 ## Notes
 
-- Files under `test_only/` and `test_only_mock/` are for separate test databases only. Never run them on the shared database.
+- Files under `test_only/` are for separate test databases only. Never run them on the shared database.
 - Some member scripts delete or change sample data. Read each folder's README before running them on a database other people use.
 - Each member's original work stays credited to its author. Integration files (`full_install.sql`, `integration_drafts/`, `application/integrated/`) are by Member 6 and say so in their headers.
 - No passwords or keys are stored in the repository. Set the database password in the `DB_PASSWORD` environment variable.

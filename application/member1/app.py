@@ -101,6 +101,9 @@ def register():
         if e.errno == 1062:
             flash("Registration failed. This email may already be registered.", "error")
             return render_template("register.html"), 400
+        if e.errno == 3819:  # CHECK failed, e.g. chk_freelancer_email on "a@b"
+            flash("Please check your details. The email must look like name@example.com.", "error")
+            return render_template("register.html"), 400
         raise
     finally:
         conn.close()

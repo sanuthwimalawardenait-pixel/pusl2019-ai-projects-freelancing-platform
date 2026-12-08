@@ -41,4 +41,4 @@ Every picture here is a **genuine browser screenshot taken on the shared databas
 
 Tests C1–C7 are wrapped in `START TRANSACTION ... ROLLBACK`, and D1b and the demo end with `ROLLBACK`, so nothing is saved. The red mark next to `SET @a = (SELECT ...)` in the editor comes from phpMyAdmin's syntax checker only; the query runs.
 
-Still to add after the push: `24_GitHub_Commit_History.png` (commit history filtered to Chamath's account).
+`24_GitHub_Commit_History.png`: Chamath's 16 commits on `main` (`git log --author`, filtered to his account), added by Member 6 on 8 Dec because GitHub's page was rate-limited when the screenshot was taken.

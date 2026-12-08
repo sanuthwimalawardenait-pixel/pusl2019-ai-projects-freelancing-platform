@@ -22,10 +22,11 @@ Deadline: **10 Dec 2026, 16:00 Sri Lanka time**. Please send Member 6 your final
 
 ## Member 1: Freelancer Management
 
-Shenal's SQL is in [`database/member1/`](../../../database/member1/), converted from SQL Server to MySQL by Member 6 and loaded first in `full_install.sql`. His PHP pages were ported to Flask in [`application/member1/`](../../../application/member1/) and open at `/freelancers/` in the combined app. `02_freelancer_tests.sql` passes on the shared database.
+Shenal's SQL is in [`database/member1/`](../../../database/member1/), converted from SQL Server to MySQL by Member 6 and loaded first in `full_install.sql`. On 8 Dec the email format check from Shenal's own MySQL script (`chk_freelancer_email`) was added, with test M1-T6g. His PHP pages were ported to Flask in [`application/member1/`](../../../application/member1/) and open at `/freelancers/` in the combined app. `02_freelancer_tests.sql` passes on the shared database.
 
-- [ ] Technical summary (15 headings), screenshots from the shared database and a file list.
-- [ ] Still yours (see "Everyone"): your commits and your part of the presentation.
+- [x] Technical summary: [`docs/member1/Member_1_Technical_Summary.md`](../../member1/Member_1_Technical_Summary.md), drafted by Member 6 from Shenal's files on 8 Dec. Shenal to read and correct it, and add the AI tools he used.
+- [x] Screenshots from the shared database: [`screenshots/member1/`](../../../screenshots/member1/) (Fig01–Fig15), taken by Member 6 on 8 Dec.
+- [ ] Still yours (see "Everyone"): your part of the presentation. You have no commits in the repository, so there is no commit-history screenshot for you.
 
 ## Member 2: Client Management
 
@@ -43,10 +44,11 @@ All 12 of your constraint tests are rejected as expected on the combined databas
 
 Your app works at `/projects/` (demo user switch, my projects, browse, my assignments). On the shared database, `06_tests.sql` and `07_assignment_guard_test.sql` both give the results you expect.
 
-- [ ] **`06_tests.sql`**: Member 6 applied the test fix on 7 Dec (note at the top of the file). It now suspends freelancer 6 inside a rolled-back transaction and looks the proposal ID up. Please review it.
+- [x] **`06_tests.sql`**: Member 6 applied the test fix on 7 Dec (note at the top of the file). It now suspends freelancer 6 inside a rolled-back transaction and looks the proposal ID up. Re-run on 8 Dec on a fresh install: every statement gives the result the file expects.
 - [x] **Completed assignments for Member 5's reviews**: your own `07_review_test_data.sql` (assignments 1, 4 and 7) is now in `full_install.sql`, and Member 6's draft was removed. Reviews: 10.
 - [ ] `06_tests.sql` keeps the test rows it creates. Run it on a copy, not on the shared database everyone uses.
-- [ ] Still yours (see "Everyone"): screenshots from the shared database, your commits, and your part of the presentation.
+- [x] Screenshots and commit history: in `screenshots/member4/`. On 8 Dec Member 6 renamed the second "Fig25" file, which was really the user-selector page, to `Application ss/MainDashboard.png`, as the README already listed it.
+- [ ] Still yours (see "Everyone"): your part of the presentation.
 
 ## Member 5: Payments and Reviews
 
@@ -56,9 +58,9 @@ Your test file was run on the combined database, and every check passes. Review 
   1. It builds links, the fee lookup (`/api/fee`) and the role-switch redirect with `url_for()`, so they work under `/payments/`.
   2. In the review trigger, it gives a missing assignment the clear message "Review rejected: assignment not found".
 - [ ] If you apply the SQL part, ask Member 6 to rebuild `full_install.sql` with `database/build_full_install.sh`.
-- [ ] Run file 03 on the shared database yourself and take the screenshots again. Your current ones come from your separate test database, which uses a mock copy of Member 4's table.
-- [ ] Update sections 11–14 of your technical summary. They still say "local test DB" and "group DB: not run yet".
-- [ ] Your GitHub commits. On the Member 5 folders, 21 commits are under Member 6's name and 11 under yours.
+- [x] File 03 was run on the shared database and the screenshots were retaken (6 Dec).
+- [x] Sections 11–14 of the technical summary now describe the shared-database run.
+- [x] Your GitHub commits are pushed from your own account (16 commits, 4 and 6 Dec).
 - [ ] The 10% fee, the overpayment rule and running file 02 on a fresh install are agreed. Keep the "Demo role" label until the group has a real login.
 
 ## Member 6: Administration, reporting and the report
