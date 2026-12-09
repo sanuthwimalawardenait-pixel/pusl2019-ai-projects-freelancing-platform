@@ -45,7 +45,7 @@ The screens use a temporary "act as" user selector until the integrated login fr
 
 | File | What it shows |
 |---|---|
-| SQL SS/fig24/ (24a.png to 24y.png, 23 files) | Output of `database/member4/06_tests.sql`, in test order (M4-T1 to M4-T13), captured in 23 crops |
+| SQL SS/fig24/ (M4_Fig24a_T1_valid_call_new_id.png to M4_Fig24y_T13_deadline_check.png, 25 files) | Output of `database/member4/06_tests.sql` on a fresh `full_install.sql`, in test order (M4-T1 to M4-T13), captured in 25 crops; each name gives the test |
 | SQL SS/M4_Fig25_GitHub_commits.png | GitHub commit history showing Member 4's contribution |
 
 ## Folder layout
