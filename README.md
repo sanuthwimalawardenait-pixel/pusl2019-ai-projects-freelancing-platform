@@ -2,6 +2,11 @@
 
 Group coursework repository for the PUSL2019 AI Projects and Services Freelancing Platform: one shared MySQL database and one combined Flask application.
 
+## Submission
+
+- Report: [docs/report/PUSL2019_Group_Report.pdf](docs/report/PUSL2019_Group_Report.pdf)
+- Group presentation video (14 min 58 s, OneDrive): [PUSL2019_Group_Video_FINAL.mp4](https://liveplymouthac-my.sharepoint.com/:f:/r/personal/27109087_students_plymouth_ac_uk/_layouts/15/onedrive.aspx?id=%2Fpersonal%2F27109087%5Fstudents%5Fplymouth%5Fac%5Fuk%2FDocuments%2FPUSL2019%5FGroup%5FVideo%5FFINAL&share=cgp1LoItjduQSY7zFgPMgH0eEgUBpFjGQUuUcWtI2XWFR56N5Q)
+
 ## Run it
 
 1. Create the whole database in one step (MySQL 8.0):
